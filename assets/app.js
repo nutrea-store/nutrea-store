@@ -74,19 +74,55 @@
   }
 
   /* ---------- المنتجات ---------- */
+  function cardHtml(p) {
+    return '<article class="card">' +
+      '<div class="card-media"><span class="badge">' + t("badge") + '</span>' +
+      '<img src="' + p.img + '" alt="' + pname(p) + '" loading="lazy"></div>' +
+      '<div class="card-body">' +
+      '<h3>' + pname(p) + '</h3>' +
+      '<p class="desc">' + pdesc(p) + '</p>' +
+      '<div class="card-foot"><span class="price">' + (p.price == null ? t("priceSoon") : money(p.price)) +
+      (p.note ? '<small>' + pnote(p) + '</small>' : '') + '</span>' +
+      '<button class="add-btn" data-add="' + p.id + '">' + t("addToCart") + '</button></div>' +
+      '</div></article>';
+  }
+
+  var HERO_ID = "p1";                  // البودي باتر
+  var BUNDLE_IDS = ["p1", "p4", "p6"]; // باتر + سكراب + ليب بالم
+
   function renderProducts() {
-    grid.innerHTML = shop.products.map(function (p) {
-      return '<article class="card">' +
-        '<div class="card-media"><span class="badge">' + t("badge") + '</span>' +
-        '<img src="' + p.img + '" alt="' + pname(p) + '" loading="lazy"></div>' +
-        '<div class="card-body">' +
-        '<h3>' + pname(p) + '</h3>' +
-        '<p class="desc">' + pdesc(p) + '</p>' +
-        '<div class="card-foot"><span class="price">' + (p.price == null ? t("priceSoon") : money(p.price)) +
-        (p.note ? '<small>' + pnote(p) + '</small>' : '') + '</span>' +
-        '<button class="add-btn" data-add="' + p.id + '">' + t("addToCart") + '</button></div>' +
-        '</div></article>';
-    }).join("");
+    var hero = find(HERO_ID) || shop.products[0];
+    var rest = shop.products.filter(function (p) { return p !== hero; });
+    grid.innerHTML = rest.map(cardHtml).join("");
+
+    var fw = document.getElementById("featuredProduct");
+    if (fw && hero) {
+      fw.innerHTML = '<figure class="featured-media"><span class="badge">' + t("badge") + '</span>' +
+        '<img src="' + hero.img + '" alt="' + pname(hero) + '" loading="lazy"></figure>' +
+        '<div class="featured-body">' +
+        '<p class="eyebrow">' + t("featuredLabel") + '</p>' +
+        '<h3>' + pname(hero) + '</h3>' +
+        '<p class="featured-desc">' + pdesc(hero) + '</p>' +
+        '<p class="featured-price">' + (hero.price == null ? t("priceSoon") : money(hero.price)) +
+        (hero.note ? ' <small>' + pnote(hero) + '</small>' : '') + '</p>' +
+        '<div class="featured-actions">' +
+        '<button class="btn btn-dark" data-add="' + hero.id + '">' + t("addToCart") + '</button>' +
+        '<a class="btn btn-line" href="' + waLink(t("askAbout") + " " + pname(hero)) + '" target="_blank" rel="noopener">' + t("featuredAsk") + '</a>' +
+        '</div></div>';
+    }
+
+    var bb = document.getElementById("bundleBlock");
+    if (bb) {
+      var items = BUNDLE_IDS.map(find).filter(Boolean);
+      bb.innerHTML = '<div class="bundle-inner">' +
+        '<p class="eyebrow">' + t("bundleEyebrow") + '</p>' +
+        '<h3>' + t("bundleTitle") + '</h3>' +
+        '<p class="muted">' + t("bundleDesc") + '</p>' +
+        '<ul class="bundle-list">' + items.map(function (p) { return '<li>' + pname(p) + '</li>'; }).join("") + '</ul>' +
+        '<p class="featured-price">' + t("priceSoon") + '</p>' +
+        '<button class="btn btn-dark" data-bundle="1">' + t("bundleAdd") + '</button>' +
+        '</div>';
+    }
   }
 
   /* ---------- السلة ---------- */
@@ -207,6 +243,7 @@
   function updateContact() {
     var href = waLink(t("waHello"));
     if (contactBtn) contactBtn.href = href;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-wa-order]"), function (a) { a.href = href; });
     var waNumber = document.getElementById("waNumber");
     if (waNumber) {
       waNumber.href = href;
@@ -214,12 +251,20 @@
     }
   }
 
-  grid.addEventListener("click", function (e) {
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
     var btn = e.target.closest("[data-add]");
-    if (!btn) return;
-    var id = btn.getAttribute("data-add");
-    cart[id] = (cart[id] || 0) + 1;
-    save(cart); renderCart(); openCart();
+    if (btn) {
+      var id = btn.getAttribute("data-add");
+      cart[id] = (cart[id] || 0) + 1;
+      save(cart); renderCart(); openCart();
+      return;
+    }
+    var bun = e.target.closest("[data-bundle]");
+    if (bun) {
+      BUNDLE_IDS.forEach(function (bid) { cart[bid] = (cart[bid] || 0) + 1; });
+      save(cart); renderCart(); openCart();
+    }
   });
 
   cartItems.addEventListener("click", function (e) {
