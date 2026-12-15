@@ -88,7 +88,7 @@
   }
 
   var HERO_ID = "p1";                  // البودي باتر
-  var BUNDLE_IDS = ["p1", "p4", "p6"]; // باتر + سكراب + ليب بالم
+  var BUNDLE_IDS = ["p1", "p3", "p4", "p6"]; // باتر + لوشن + سكراب + ليب بالم
 
   function renderProducts() {
     var hero = find(HERO_ID) || shop.products[0];
