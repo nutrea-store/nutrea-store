@@ -1,6 +1,26 @@
 (function () {
-  var shop = window.SHOP || { products: [], currency: "ج.م", whatsapp: "" };
-  var cur = shop.currency;
+  var shop = window.SHOP || { products: [], whatsapp: "" };
+  var D = window.I18N || { ar: {}, en: {} };
+  var LKEY = "nutrea-lang-v1";
+  var CKEY = "nutrea-cart-v1";
+
+  var lang = "ar";
+  try { var savedLang = localStorage.getItem(LKEY); if (savedLang === "en" || savedLang === "ar") lang = savedLang; } catch (e) {}
+
+  function t(k) {
+    var d = D[lang] || D.ar;
+    if (d && d[k] !== undefined) return d[k];
+    return (D.ar && D.ar[k] !== undefined) ? D.ar[k] : "";
+  }
+  function isRTL() { return document.documentElement.getAttribute("dir") !== "ltr"; }
+  function money(n) {
+    return isRTL() ? (n.toLocaleString("ar-EG") + " " + t("currency"))
+                   : (t("currency") + " " + n.toLocaleString("en-US"));
+  }
+  function pname(p) { return isRTL() ? p.name : (p.name_en || p.name); }
+  function pdesc(p) { return isRTL() ? p.desc : (p.desc_en || p.desc); }
+  function pnote(p) { return isRTL() ? p.note : (p.note_en || p.note); }
+
   var grid = document.getElementById("productGrid");
   var cartBtn = document.getElementById("cartBtn");
   var cartCount = document.getElementById("cartCount");
@@ -10,13 +30,13 @@
   var cartTotal = document.getElementById("cartTotal");
   var checkoutBtn = document.getElementById("checkoutBtn");
   var contactBtn = document.getElementById("contactBtn");
-  var KEY = "nutrea-cart-v1";
+  var langBtn = document.getElementById("langBtn");
+  var langLabel = document.getElementById("langLabel");
 
-  function money(n) { return n.toLocaleString("ar-EG") + " " + cur; }
   function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+    try { return JSON.parse(localStorage.getItem(CKEY)) || {}; } catch (e) { return {}; }
   }
-  function save(c) { localStorage.setItem(KEY, JSON.stringify(c)); }
+  function save(c) { try { localStorage.setItem(CKEY, JSON.stringify(c)); } catch (e) {} }
   var cart = load();
 
   function find(id) {
@@ -24,21 +44,51 @@
     return null;
   }
 
-  function renderProducts() {
-    var html = shop.products.map(function (p) {
-      return '<article class="card">' +
-        '<div class="card-media"><span class="badge">منتج تجريبي</span>' +
-        '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></div>' +
-        '<div class="card-body">' +
-        '<h3>' + p.name + '</h3>' +
-        '<p class="desc">' + p.desc + '</p>' +
-        '<div class="card-foot"><span class="price">' + money(p.price) + '<small>' + p.note + '</small></span>' +
-        '<button class="add-btn" data-add="' + p.id + '">أضف للسلة</button></div>' +
-        '</div></article>';
-    }).join("");
-    grid.innerHTML = html;
+  /* ---------- النصوص الثابتة ---------- */
+  function applyStatic() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-title]"), function (el) {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-alt]"), function (el) {
+      el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+    });
+    localizeStepNumbers();
+  }
+  function localizeStepNumbers() {
+    var ar = ["١", "٢", "٣", "٤", "٥", "٦"];
+    var en = ["1", "2", "3", "4", "5", "6"];
+    Array.prototype.forEach.call(document.querySelectorAll(".steps"), function (ol) {
+      Array.prototype.forEach.call(ol.querySelectorAll(".step-n"), function (el, i) {
+        el.textContent = isRTL() ? ar[i] : en[i];
+      });
+    });
   }
 
+  /* ---------- المنتجات ---------- */
+  function renderProducts() {
+    grid.innerHTML = shop.products.map(function (p) {
+      return '<article class="card">' +
+        '<div class="card-media"><span class="badge">' + t("badge") + '</span>' +
+        '<img src="' + p.img + '" alt="' + pname(p) + '" loading="lazy"></div>' +
+        '<div class="card-body">' +
+        '<h3>' + pname(p) + '</h3>' +
+        '<p class="desc">' + pdesc(p) + '</p>' +
+        '<div class="card-foot"><span class="price">' + money(p.price) + '<small>' + pnote(p) + '</small></span>' +
+        '<button class="add-btn" data-add="' + p.id + '">' + t("addToCart") + '</button></div>' +
+        '</div></article>';
+    }).join("");
+  }
+
+  /* ---------- السلة ---------- */
   function totals() {
     var count = 0, total = 0;
     Object.keys(cart).forEach(function (id) {
@@ -47,14 +97,13 @@
     });
     return { count: count, total: total };
   }
-
   function renderCart() {
-    var t = totals();
-    cartCount.textContent = t.count;
-    cartTotal.textContent = money(t.total);
+    var tt = totals();
+    cartCount.textContent = isRTL() ? tt.count.toLocaleString("ar-EG") : String(tt.count);
+    cartTotal.textContent = money(tt.total);
     var ids = Object.keys(cart).filter(function (id) { return find(id) && cart[id] > 0; });
     if (!ids.length) {
-      cartItems.innerHTML = '<p class="empty">السلة فاضية. اختار منتج وابدأ.</p>';
+      cartItems.innerHTML = '<p class="empty">' + t("cartEmpty") + '</p>';
       checkoutBtn.setAttribute("aria-disabled", "true");
       return;
     }
@@ -63,10 +112,10 @@
       var p = find(id);
       return '<div class="line">' +
         '<div class="line-thumb"><img src="' + p.img + '" alt=""></div>' +
-        '<div class="line-info"><strong>' + p.name + '</strong><span class="lp">' + money(p.price) + '</span>' +
-        '<div class="qty"><button data-dec="' + id + '" aria-label="تقليل">−</button>' +
-        '<span>' + cart[id] + '</span>' +
-        '<button data-inc="' + id + '" aria-label="زيادة">+</button></div></div></div>';
+        '<div class="line-info"><strong>' + pname(p) + '</strong><span class="lp">' + money(p.price) + '</span>' +
+        '<div class="qty"><button data-dec="' + id + '" aria-label="' + t("dec") + '">−</button>' +
+        '<span>' + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + '</span>' +
+        '<button data-inc="' + id + '" aria-label="' + t("inc") + '">+</button></div></div></div>';
     }).join("");
   }
 
@@ -83,6 +132,16 @@
 
   function waLink(text) {
     return "https://wa.me/" + shop.whatsapp + "?text=" + encodeURIComponent(text);
+  }
+
+  function updateContact() {
+    var href = waLink(t("waHello"));
+    if (contactBtn) contactBtn.href = href;
+    var waNumber = document.getElementById("waNumber");
+    if (waNumber) {
+      waNumber.href = href;
+      waNumber.textContent = "0" + String(shop.whatsapp).replace(/^20/, "");
+    }
   }
 
   grid.addEventListener("click", function (e) {
@@ -106,24 +165,18 @@
 
   checkoutBtn.addEventListener("click", function (e) {
     e.preventDefault();
-    var lines = ["طلب من موقع Nutréa:"];
+    var lines = [t("orderIntro")];
     var total = 0;
     Object.keys(cart).forEach(function (id) {
       var p = find(id); if (!p) return;
-      lines.push("• " + p.name + " × " + cart[id] + " = " + money(p.price * cart[id]));
+      lines.push("• " + pname(p) + " × " + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + " = " + money(p.price * cart[id]));
       total += p.price * cart[id];
     });
     if (lines.length === 1) return;
-    lines.push("الإجمالي: " + money(total));
+    lines.push(t("orderTotal") + money(total));
     window.open(waLink(lines.join("\n")), "_blank");
   });
 
-  contactBtn.href = waLink("أهلاً، عايز أسأل عن منتجات Nutréa");
-  var waNumber = document.getElementById("waNumber");
-  if (waNumber) {
-    waNumber.href = waLink("أهلاً، عايز أسأل عن منتجات Nutréa");
-    waNumber.textContent = "0" + String(shop.whatsapp).replace(/^20/, "");
-  }
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* لينكات السوشيال: لحد ما اللينكات الحقيقية توصل مش بتعمل تنقل */
@@ -152,16 +205,31 @@
     }
     return p.id;
   }
+  function labelDots() {
+    dots.forEach(function (d, i) {
+      d.setAttribute("aria-label", t("goTo") + " " + labelFor(panels[i]));
+    });
+  }
   if (dotsWrap) {
     panels.forEach(function (p, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "dot";
-      b.setAttribute("aria-label", "اذهب إلى " + labelFor(p));
       b.addEventListener("click", function () { goTo(i); });
       dotsWrap.appendChild(b);
       dots.push(b);
     });
+  }
+  function centerPill(a) {
+    if (!navBar) return;
+    if (isRTL()) {
+      var left = a.offsetLeft - (navBar.clientWidth - a.offsetWidth) / 2;
+      navBar.scrollTo({ left: left, behavior: "smooth" });
+    } else {
+      var nr = navBar.getBoundingClientRect(), ar = a.getBoundingClientRect();
+      var delta = (ar.left - nr.left) - (nr.width - ar.width) / 2;
+      navBar.scrollTo({ left: navBar.scrollLeft + delta, behavior: "smooth" });
+    }
   }
   function setActive(i) {
     if (i === current || !panels[i]) return;
@@ -171,10 +239,7 @@
     navLinks.forEach(function (a) {
       var on = a.getAttribute("data-sec") === id;
       a.classList.toggle("active", on);
-      if (on && navBar) {
-        var left = a.offsetLeft - (navBar.clientWidth - a.offsetWidth) / 2;
-        navBar.scrollTo({ left: left, behavior: "smooth" });
-      }
+      if (on) centerPill(a);
     });
     dots.forEach(function (d, k) {
       d.classList.toggle("active", k === i);
@@ -209,8 +274,10 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    var step = e.key === "ArrowLeft" ? 1 : -1;
+    var step;
+    if (e.key === "ArrowRight") step = isRTL() ? -1 : 1;
+    else if (e.key === "ArrowLeft") step = isRTL() ? 1 : -1;
+    else return;
     var base = current < 0 ? 0 : current;
     goTo(Math.max(0, Math.min(panels.length - 1, base + step)));
   });
@@ -220,8 +287,34 @@
     if (panels[i]) panels[i].scrollIntoView({ behavior: "auto", inline: "start", block: "nearest" });
   });
 
+  /* ================= اللغة ================= */
+  function setLang(l) {
+    lang = (l === "en") ? "en" : "ar";
+    try { localStorage.setItem(LKEY, lang); } catch (e) {}
+    var h = document.documentElement;
+    h.setAttribute("lang", lang);
+    h.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    document.title = t("pageTitle");
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t("metaDesc"));
+    applyStatic();
+    if (langLabel) langLabel.textContent = t("langLabel");
+    if (langBtn) langBtn.setAttribute("aria-label", t("langAria"));
+    renderProducts();
+    renderCart();
+    updateContact();
+    labelDots();
+    var i = current < 0 ? 0 : current;
+    requestAnimationFrame(function () {
+      if (panels[i]) panels[i].scrollIntoView({ behavior: "auto", inline: "start", block: "nearest" });
+      navLinks.forEach(function (a) { if (a.classList.contains("active")) centerPill(a); });
+    });
+  }
+  if (langBtn) {
+    langBtn.addEventListener("click", function () { setLang(isRTL() ? "en" : "ar"); });
+  }
+
   pager.classList.add("js-ready");
+  setLang(lang);
   setActive(0);
-  renderProducts();
-  renderCart();
 })();
