@@ -124,7 +124,7 @@
 
   var HERO_ID = "p1";                  // البودي باتر
   var bundlePick = {};                 // المقاس المختار جوه الباندل لكل منتج
-  var BUNDLE_IDS = ["p1", "p3", "p4", "p6"]; // باتر + لوشن + سكراب + ليب بالم
+  var BUNDLE_IDS = ["p4", "p1", "p3", "p2"]; // سكراب + باتر + لوشن + ميست
 
   function renderProducts() {
     var hero = find(HERO_ID) || shop.products[0];
@@ -152,7 +152,7 @@
     if (bb) {
       var items = BUNDLE_IDS.map(find).filter(Boolean);
       bb.innerHTML = '<div class="bundle-inner">' +
-        '<figure class="bundle-media"><img src="assets/img/bundle.jpg?v=3" alt="' + t("bundleAlt") + '" loading="lazy"></figure>' +
+        '<figure class="bundle-media"><img src="assets/img/bundle.jpg?v=4" alt="' + t("bundleAlt") + '" loading="lazy"></figure>' +
         '<div class="bundle-body">' +
         '<p class="eyebrow">' + t("bundleEyebrow") + '</p>' +
         '<h3>' + t("bundleTitle") + '</h3>' +
