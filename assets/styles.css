@@ -394,3 +394,9 @@ main.pager::-webkit-scrollbar{display:none}
   .footer-brand .brand-name{font-size:1.25rem}
   .footer-brand p{font-size:.72rem}
 }
+
+/* شريط تمرير رفيع جوه كل صفحة */
+.panel{scrollbar-width:thin;scrollbar-color:#dcccb6 transparent}
+.panel::-webkit-scrollbar{width:6px}
+.panel::-webkit-scrollbar-track{background:transparent}
+.panel::-webkit-scrollbar-thumb{background:#dcccb6;border-radius:999px}
