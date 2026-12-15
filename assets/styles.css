@@ -571,3 +571,7 @@ html[lang="en"] .pay-row{font-size:.8rem}
 }
 .size-opt.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .size-opt:hover{border-color:var(--ink)}
+
+/* شريط الطلب أول حاجة في الهيرو */
+.panel.hero > .strip-order{border-top:0;border-bottom:1px solid var(--line);margin-bottom:clamp(.6rem,1.6vw,1rem)}
+.panel.hero > .strip-order .strip-inner{padding:.6rem 0;font-size:.7rem}
