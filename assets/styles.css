@@ -310,3 +310,7 @@ section[id]{scroll-margin-top:124px}
   .section-nav a{font-size:.78rem;padding:.45rem .75rem}
   section[id]{scroll-margin-top:116px}
 }
+
+@media (min-width:901px){
+  .why-media img{max-height:560px;object-fit:cover;object-position:center 28%}
+}
