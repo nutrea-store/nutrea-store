@@ -288,3 +288,25 @@ html[dir="rtl"] .drawer.open{transform:translateX(0)}
   .faq-item summary{font-size:.92rem;padding:.95rem 0}
   .faq-item p{font-size:.86rem}
 }
+
+/* ---- شريط أقسام الصفحة (تحت اللوجو، بيلزق مع الهيدر) ---- */
+.section-nav-wrap{border-top:1px solid var(--line);background:rgba(247,241,232,.97)}
+.section-nav{
+  display:flex;gap:.45rem;padding:.5rem 0;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.section-nav::-webkit-scrollbar{display:none}
+.section-nav a{
+  flex:none;white-space:nowrap;font-size:.83rem;line-height:1;
+  padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink-soft);
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.section-nav a:hover{color:var(--ink);border-color:var(--ink)}
+.section-nav a.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+section[id]{scroll-margin-top:124px}
+@media (max-width:620px){
+  .section-nav{padding:.45rem 0;gap:.35rem}
+  .section-nav a{font-size:.78rem;padding:.45rem .75rem}
+  section[id]{scroll-margin-top:116px}
+}
