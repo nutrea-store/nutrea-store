@@ -8,39 +8,46 @@
 <meta property="og:title" content="Nutréa | نوتريا">
 <meta property="og:description" content="روتين قصير للعناية بالبشرة، بمكونات مختارة.">
 <meta property="og:image" content="assets/img/hero.jpg">
+<script>(function(){try{var l=localStorage.getItem("nutrea-lang-v1");if(l==="en"){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("dir","ltr");}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232a2320'/%3E%3Ctext x='50' y='68' font-size='54' font-family='Georgia,serif' fill='%23f7f1e8' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
 <div class="demo-bar" role="status">
-  <span><strong>نسخة تجريبية</strong> — المنتجات والأسعار والصور مؤقتة، وبتتغير لما تبعت القايمة والصور الحقيقية.</span>
+  <span data-i18n="demoBar">نسخة تجريبية — المنتجات والأسعار والصور مؤقتة، وبتتغير لما تبعت القايمة والصور الحقيقية.</span>
 </div>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="#hero" aria-label="Nutréa">
       <span class="brand-name">Nutréa</span>
-      <span class="brand-sub">نوتريا</span>
+      <span class="brand-sub" data-i18n="brandSub">نوتريا</span>
     </a>
-    <button class="cart-btn" id="cartBtn" aria-label="السلة">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2l1.8 9.2a2 2 0 0 0 2 1.6h6.6a2 2 0 0 0 2-1.6L20 8H7"/><circle cx="10.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
+    <div class="header-tools">
+      <button class="lang-btn" id="langBtn" type="button" data-i18n-aria="langAria" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg>
+        <span id="langLabel">EN</span>
+      </button>
+      <button class="cart-btn" id="cartBtn" data-i18n-aria="cartAria" aria-label="السلة">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2l1.8 9.2a2 2 0 0 0 2 1.6h6.6a2 2 0 0 0 2-1.6L20 8H7"/><circle cx="10.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
   </div>
   <div class="section-nav-wrap">
     <div class="wrap">
-      <nav class="section-nav" id="sectionNav" aria-label="أقسام الصفحة">
-        <a href="#hero" data-sec="hero" class="active">الرئيسية</a>
-        <a href="#why" data-sec="why">ليه نوتريا</a>
-        <a href="#products" data-sec="products">المنتجات</a>
-        <a href="#how" data-sec="how">طريقة الاستخدام</a>
-        <a href="#quote" data-sec="quote">رأي عميل</a>
-        <a href="#faq" data-sec="faq">أسئلة</a>
-        <a href="#contact" data-sec="contact">تواصل</a>
+      <nav class="section-nav" id="sectionNav" data-i18n-aria="navAria" aria-label="أقسام الصفحة">
+        <a href="#hero" data-sec="hero" class="active" data-i18n="navHero">الرئيسية</a>
+        <a href="#why" data-sec="why" data-i18n="navWhy">ليه نوتريا</a>
+        <a href="#products" data-sec="products" data-i18n="navProducts">المنتجات</a>
+        <a href="#how" data-sec="how" data-i18n="navHow">طريقة الاستخدام</a>
+        <a href="#quote" data-sec="quote" data-i18n="navQuote">رأي عميل</a>
+        <a href="#faq" data-sec="faq" data-i18n="navFaq">أسئلة</a>
+        <a href="#contact" data-sec="contact" data-i18n="navContact">تواصل</a>
       </nav>
     </div>
   </div>
@@ -48,191 +55,184 @@
 
 <main class="pager" id="home">
 
-  <!-- ١. الهيرو -->
   <section class="panel hero" id="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">عناية بالبشرة مدعومة بالعلم</p>
-        <h1>بشرة نضرة،<br>من غير مبالغة</h1>
-        <p class="lead">روتين قصير، مكونات مكتوبة بوضوح، ومعمول في مصر. تلات خطوات الصبح وتلات بالليل.</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">عناية بالبشرة مدعومة بالعلم</p>
+        <h1 data-i18n-html="heroTitleHtml">بشرة نضرة،<br>من غير مبالغة</h1>
+        <p class="lead" data-i18n="heroLead">روتين قصير، مكونات مكتوبة بوضوح، ومعمول في مصر. تلات خطوات الصبح وتلات بالليل.</p>
         <div class="hero-actions">
-          <a class="btn btn-dark" href="#products">اشتري دلوقتي</a>
-          <a class="btn btn-line" href="#how">اعرف الروتين</a>
+          <a class="btn btn-dark" href="#products" data-i18n="ctaShop">اشتري دلوقتي</a>
+          <a class="btn btn-line" href="#how" data-i18n="ctaRoutine">اعرف الروتين</a>
         </div>
         <ul class="hero-points">
-          <li>توصيل لكل المحافظات</li>
-          <li>الدفع عند الاستلام</li>
-          <li>استبدال خلال ١٤ يوم</li>
+          <li data-i18n="point1">توصيل لكل المحافظات</li>
+          <li data-i18n="point2">الدفع عند الاستلام</li>
+          <li data-i18n="point3">استبدال خلال ١٤ يوم</li>
         </ul>
       </div>
       <figure class="hero-media">
-        <img src="assets/img/hero.jpg" alt="بشرة نضرة في ضوء طبيعي" width="900" height="1125">
+        <img src="assets/img/hero.jpg" data-i18n-alt="heroAlt" alt="بشرة نضرة في ضوء طبيعي" width="900" height="1125">
       </figure>
     </div>
     <div class="strip">
       <div class="wrap strip-inner">
-        <span>مكونات مكتوبة بوضوح</span>
-        <span>بدون قسوة على الحيوانات</span>
-        <span>معمول في مصر</span>
-        <span>تغليف قابل لإعادة التدوير</span>
+        <span data-i18n="strip1">مكونات مكتوبة بوضوح</span>
+        <span data-i18n="strip2">بدون قسوة على الحيوانات</span>
+        <span data-i18n="strip3">معمول في مصر</span>
+        <span data-i18n="strip4">تغليف قابل لإعادة التدوير</span>
       </div>
     </div>
   </section>
 
-  <!-- ٢. ليه نوتريا -->
   <section class="panel why" id="why">
     <div class="wrap">
       <figure class="why-media">
-        <img src="assets/img/about.jpg" alt="روتين العناية بالبشرة في ضوء الصباح" width="960" height="720" loading="lazy">
+        <img src="assets/img/about.jpg" data-i18n-alt="whyAlt" alt="روتين العناية بالبشرة في ضوء الصباح" width="960" height="720" loading="lazy">
       </figure>
       <div class="why-inner">
         <div class="why-head">
-          <p class="eyebrow light">ليه نوتريا</p>
-          <h2>بدأنا بسؤال واحد</h2>
-          <p>عشر منتجات مش شرط. بدأنا بتلاتة، وبنضيف بس لما يبقى ليه لازمة.</p>
-          <p>المكونات والتحذير والوظيفة، كلها مكتوبة على العلبة.</p>
+          <p class="eyebrow light" data-i18n="whyEyebrow">ليه نوتريا</p>
+          <h2 data-i18n="whyTitle">بدأنا بسؤال واحد</h2>
+          <p data-i18n="whyP1">عشر منتجات مش شرط. بدأنا بتلاتة، وبنضيف بس لما يبقى ليه لازمة.</p>
+          <p data-i18n="whyP2">المكونات والتحذير والوظيفة، كلها مكتوبة على العلبة.</p>
         </div>
         <div class="why-grid">
           <article>
-            <h3>تركيبات بسيطة</h3>
-            <p>مكونات أقل، ووظيفة واحدة واضحة.</p>
+            <h3 data-i18n="whyG1T">تركيبات بسيطة</h3>
+            <p data-i18n="whyG1P">مكونات أقل، ووظيفة واحدة واضحة.</p>
           </article>
           <article>
-            <h3>مختبر على البشرة</h3>
-            <p>كل دفعة بتتجرب قبل ما تنزل.</p>
+            <h3 data-i18n="whyG2T">مختبر على البشرة</h3>
+            <p data-i18n="whyG2P">كل دفعة بتتجرب قبل ما تنزل.</p>
           </article>
           <article>
-            <h3>روتين قصير</h3>
-            <p>غسول، سيروم، مرطب. وبس.</p>
+            <h3 data-i18n="whyG3T">روتين قصير</h3>
+            <p data-i18n="whyG3P">غسول، سيروم، مرطب. وبس.</p>
           </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ٣. المنتجات -->
   <section class="panel products" id="products">
     <div class="wrap">
       <div class="products-head">
         <div class="section-head">
-          <p class="eyebrow">المجموعة</p>
-          <h2>المنتجات</h2>
-          <p class="muted">أسعار مؤقتة للعرض بس، لحد ما توصل القايمة النهائية.</p>
+          <p class="eyebrow" data-i18n="prodEyebrow">المجموعة</p>
+          <h2 data-i18n="prodTitle">المنتجات</h2>
+          <p class="muted" data-i18n="prodMuted">أسعار مؤقتة للعرض بس، لحد ما توصل القايمة النهائية.</p>
         </div>
         <figure class="products-head-media">
-          <img src="assets/img/story.jpg" alt="سيروم عناية بالبشرة في ضوء دافئ" width="1040" height="780" loading="lazy">
+          <img src="assets/img/story.jpg" data-i18n-alt="prodHeadAlt" alt="سيروم عناية بالبشرة في ضوء دافئ" width="1040" height="780" loading="lazy">
         </figure>
       </div>
       <div class="grid" id="productGrid"></div>
     </div>
   </section>
 
-  <!-- ٤. طريقة الاستخدام -->
   <section class="panel routine" id="how">
     <div class="wrap">
       <div class="routine-head section-head">
-        <p class="eyebrow">الروتين</p>
-        <h2>طريقة الاستخدام</h2>
-        <p class="muted">دقيقتين الصبح ودقيقتين بالليل. الترتيب اللي بيفرق، مش العدد.</p>
+        <p class="eyebrow" data-i18n="howEyebrow">الروتين</p>
+        <h2 data-i18n="howTitle">طريقة الاستخدام</h2>
+        <p class="muted" data-i18n="howMuted">دقيقتين الصبح ودقيقتين بالليل. الترتيب اللي بيفرق، مش العدد.</p>
       </div>
       <div class="routine-grid">
         <article class="routine-card">
-          <h3>الصبح</h3>
+          <h3 data-i18n="howAm">الصبح</h3>
           <ol class="steps">
-            <li><span class="step-n">١</span><strong>غسول لطيف</strong>غسلة خفيفة بمية فاترة، من غير فرك.</li>
-            <li><span class="step-n">٢</span><strong>سيروم فيتامين سي</strong>٣ نقط على بشرة جافة، واستنى دقيقة قبل اللي بعده.</li>
-            <li><span class="step-n">٣</span><strong>كريم مرطب</strong>طبقة رقيقة على الوش والرقبة.</li>
-            <li><span class="step-n">٤</span><strong>واقي شمس SPF 50</strong>آخر خطوة، وكل صبح حتى لو الدنيا مغيمة.</li>
+            <li><span class="step-n">1</span><strong data-i18n="s1t">غسول لطيف</strong><span data-i18n="s1d">غسلة خفيفة بمية فاترة، من غير فرك.</span></li>
+            <li><span class="step-n">2</span><strong data-i18n="s2t">سيروم فيتامين سي</strong><span data-i18n="s2d">٣ نقط على بشرة جافة، واستنى دقيقة قبل اللي بعده.</span></li>
+            <li><span class="step-n">3</span><strong data-i18n="s3t">كريم مرطب</strong><span data-i18n="s3d">طبقة رقيقة على الوش والرقبة.</span></li>
+            <li><span class="step-n">4</span><strong data-i18n="s4t">واقي شمس SPF 50</strong><span data-i18n="s4d">آخر خطوة، وكل صبح حتى لو الدنيا مغيمة.</span></li>
           </ol>
         </article>
         <article class="routine-card">
-          <h3>بالليل</h3>
+          <h3 data-i18n="howPm">بالليل</h3>
           <ol class="steps">
-            <li><span class="step-n">١</span><strong>غسول لطيف</strong>نفس الغسول، عشان يشيل واقي الشمس والتراب.</li>
-            <li><span class="step-n">٢</span><strong>ماسك ليلي</strong>مرة أو مرتين في الأسبوع، مش كل يوم.</li>
-            <li><span class="step-n">٣</span><strong>كريم مرطب</strong>تقفل الترطيب قبل النوم.</li>
+            <li><span class="step-n">1</span><strong data-i18n="n1t">غسول لطيف</strong><span data-i18n="n1d">نفس الغسول، عشان يشيل واقي الشمس والتراب.</span></li>
+            <li><span class="step-n">2</span><strong data-i18n="n2t">ماسك ليلي</strong><span data-i18n="n2d">مرة أو مرتين في الأسبوع، مش كل يوم.</span></li>
+            <li><span class="step-n">3</span><strong data-i18n="n3t">كريم مرطب</strong><span data-i18n="n3d">تقفل الترطيب قبل النوم.</span></li>
           </ol>
         </article>
       </div>
-      <p class="small muted routine-note">الخطوات دي متظبطة على المنتجات اللي فوق، وبتتغير مع القايمة النهائية.</p>
+      <p class="small muted routine-note" data-i18n="howNote">الخطوات دي متظبطة على المنتجات اللي فوق، وبتتغير مع القايمة النهائية.</p>
     </div>
   </section>
 
-  <!-- ٥. رأي عميل -->
   <section class="panel quote" id="quote">
     <div class="wrap">
-      <figure class="quote-media"><img src="assets/img/social.jpg" alt="ضحكة صافية وبشرة نضرة" width="1200" height="800" loading="lazy"></figure>
-      <blockquote>«أول مرة أحس إن روتيني مش محتاج أكتر من دقيقتين.»</blockquote>
-      <p class="quote-by">— رأي تجريبي، بيتغير لرأي عميل حقيقي</p>
+      <figure class="quote-media"><img src="assets/img/social.jpg" data-i18n-alt="quoteAlt" alt="ضحكة صافية وبشرة نضرة" width="1200" height="800" loading="lazy"></figure>
+      <blockquote data-i18n="quoteText">«أول مرة أحس إن روتيني مش محتاج أكتر من دقيقتين.»</blockquote>
+      <p class="quote-by" data-i18n="quoteBy">— رأي تجريبي، بيتغير لرأي عميل حقيقي</p>
     </div>
   </section>
 
-  <!-- ٦. أسئلة -->
   <section class="panel faq" id="faq">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">قبل ما تطلب</p>
-        <h2>أسئلة شائعة</h2>
+        <p class="eyebrow" data-i18n="faqEyebrow">قبل ما تطلب</p>
+        <h2 data-i18n="faqTitle">أسئلة شائعة</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>إزاي أطلب؟</summary>
-          <p>اختار المنتجات اللي عايزها، افتح السلة، واضغط «أكمل الطلب على واتساب». الرسالة بتتفتح جاهزة فيها المنتجات والإجمالي، تبعتلها وهنأكد الطلب معاك على نفس المحادثة.</p>
+          <summary data-i18n="q1">إزاي أطلب؟</summary>
+          <p data-i18n="a1">اختار المنتجات اللي عايزها، افتح السلة، واضغط «أكمل الطلب على واتساب». الرسالة بتتفتح جاهزة فيها المنتجات والإجمالي، تبعتلها وهنأكد الطلب معاك على نفس المحادثة.</p>
         </details>
         <details class="faq-item">
-          <summary>في دفع أونلاين على الموقع؟</summary>
-          <p>لأ. مفيش أي دفع على الموقع، والطلب بيتم على واتساب والدفع عند الاستلام.</p>
+          <summary data-i18n="q2">في دفع أونلاين على الموقع؟</summary>
+          <p data-i18n="a2">لأ. مفيش أي دفع على الموقع، والطلب بيتم على واتساب والدفع عند الاستلام.</p>
         </details>
         <details class="faq-item">
-          <summary>التوصيل بياخد قد إيه؟</summary>
-          <p>من يوم لثلاثة أيام عمل في القاهرة والجيزة، ومن يومين لأربعة أيام للمحافظات. المدة دي مؤقتة لحد ما نتأكد من شركة الشحن.</p>
+          <summary data-i18n="q3">التوصيل بياخد قد إيه؟</summary>
+          <p data-i18n="a3">من يوم لثلاثة أيام عمل في القاهرة والجيزة، ومن يومين لأربعة أيام للمحافظات. المدة دي مؤقتة لحد ما نتأكد من شركة الشحن.</p>
         </details>
         <details class="faq-item">
-          <summary>بتوصلوا لكل المحافظات؟</summary>
-          <p>أيوه، لكل محافظات مصر. مصاريف التوصيل بتتحدد معاك على واتساب قبل ما نأكد الطلب.</p>
+          <summary data-i18n="q4">بتوصلوا لكل المحافظات؟</summary>
+          <p data-i18n="a4">أيوه، لكل محافظات مصر. مصاريف التوصيل بتتحدد معاك على واتساب قبل ما نأكد الطلب.</p>
         </details>
         <details class="faq-item">
-          <summary>لو المنتج مش مناسب؟</summary>
-          <p>استبدال خلال ١٤ يوم من الاستلام لو العلبة لسه مقفولة زي ما وصلت. كلمنا على واتساب وهنرتبها.</p>
+          <summary data-i18n="q5">لو المنتج مش مناسب؟</summary>
+          <p data-i18n="a5">استبدال خلال ١٤ يوم من الاستلام لو العلبة لسه مقفولة زي ما وصلت. كلمنا على واتساب وهنرتبها.</p>
         </details>
         <details class="faq-item">
-          <summary>بشرتي حساسة، أبدأ بإيه؟</summary>
-          <p>ابعتلنا نوع بشرتك على واتساب وهنقترحلك أقل عدد منتجات تبدأ بيه. الأفضل تجرب حاجة واحدة كل مرة وتستنى أسبوعين قبل ما تضيف التانية.</p>
+          <summary data-i18n="q6">بشرتي حساسة، أبدأ بإيه؟</summary>
+          <p data-i18n="a6">ابعتلنا نوع بشرتك على واتساب وهنقترحلك أقل عدد منتجات تبدأ بيه. الأفضل تجرب حاجة واحدة كل مرة وتستنى أسبوعين قبل ما تضيف التانية.</p>
         </details>
       </div>
-      <p class="small muted faq-note">الأسعار والمدد المكتوبة هنا مؤقتة، وبتتأكد مع المورد قبل أول طلب حقيقي.</p>
+      <p class="small muted faq-note" data-i18n="faqNote">الأسعار والمدد المكتوبة هنا مؤقتة، وبتتأكد مع المورد قبل أول طلب حقيقي.</p>
     </div>
   </section>
 
-  <!-- ٧. تواصل واتساب + الفوتر -->
   <section class="panel contact" id="contact">
     <div class="wrap contact-inner">
-      <p class="eyebrow">محتاج مساعدة؟</p>
-      <h2>نختارلك الروتين المناسب</h2>
-      <p class="muted">ابعت نوع بشرتك والمشكلة اللي مضايقاك، وهنرد باقتراح بسيط.</p>
-      <a class="btn btn-dark" id="contactBtn" href="#" rel="noopener">كلّمنا على واتساب</a>
-      <p class="small muted">واتساب: <a id="waNumber" href="#" rel="noopener" dir="ltr"></a></p>
+      <p class="eyebrow" data-i18n="contactEyebrow">محتاج مساعدة؟</p>
+      <h2 data-i18n="contactTitle">نختارلك الروتين المناسب</h2>
+      <p class="muted" data-i18n="contactMuted">ابعت نوع بشرتك والمشكلة اللي مضايقاك، وهنرد باقتراح بسيط.</p>
+      <a class="btn btn-dark" id="contactBtn" href="#" rel="noopener" data-i18n="contactBtn">كلّمنا على واتساب</a>
+      <p class="small muted"><span data-i18n="waLabel">واتساب:</span> <a id="waNumber" href="#" rel="noopener" dir="ltr"></a></p>
     </div>
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div class="footer-brand">
           <span class="brand-name">Nutréa</span>
-          <p class="small muted">عناية بالبشرة، ببساطة.</p>
-          <p class="small muted">© <span id="year"></span> Nutréa — موقع تجريبي، المنتجات والأسعار للعرض.</p>
+          <p class="small muted" data-i18n="footerTagline">عناية بالبشرة، ببساطة.</p>
+          <p class="small muted">© <span id="year"></span> <span data-i18n="footerCopy">Nutréa — موقع تجريبي، المنتجات والأسعار للعرض.</span></p>
         </div>
-        <ul class="social" aria-label="حسابات نوتريا على السوشيال ميديا">
+        <ul class="social" data-i18n-aria="socialAria" aria-label="حسابات نوتريا على السوشيال ميديا">
           <li>
-            <a class="social-btn" href="#" data-social="facebook" aria-label="نوتريا على فيسبوك" aria-disabled="true" title="فيسبوك — اللينك لسه مش موجود">
+            <a class="social-btn" href="#" data-social="facebook" data-i18n-aria="socialFb" data-i18n-title="socialSoon" aria-label="نوتريا على فيسبوك" aria-disabled="true" title="فيسبوك — اللينك لسه مش موجود">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
           </li>
           <li>
-            <a class="social-btn" href="#" data-social="instagram" aria-label="نوتريا على إنستجرام" aria-disabled="true" title="إنستجرام — اللينك لسه مش موجود">
+            <a class="social-btn" href="#" data-social="instagram" data-i18n-aria="socialIg" data-i18n-title="socialSoon" aria-label="نوتريا على إنستجرام" aria-disabled="true" title="إنستجرام — اللينك لسه مش موجود">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
           </li>
           <li>
-            <a class="social-btn" href="#" data-social="tiktok" aria-label="نوتريا على تيك توك" aria-disabled="true" title="تيك توك — اللينك لسه مش موجود">
+            <a class="social-btn" href="#" data-social="tiktok" data-i18n-aria="socialTt" data-i18n-title="socialSoon" aria-label="نوتريا على تيك توك" aria-disabled="true" title="تيك توك — اللينك لسه مش موجود">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 12.6a3.4 3.4 0 1 0 3.4 3.4V3.6c.5 2.4 2.4 4.2 4.8 4.4"/></svg>
             </a>
           </li>
@@ -242,23 +242,24 @@
   </section>
 </main>
 
-<div class="pager-dots" id="pagerDots" aria-label="أقسام الصفحة"></div>
+<div class="pager-dots" id="pagerDots" data-i18n-aria="navAria" aria-label="أقسام الصفحة"></div>
 
 <div class="drawer-overlay" id="overlay" hidden></div>
-<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="السلة">
+<aside class="drawer" id="cartDrawer" aria-hidden="true" data-i18n-aria="cartAria" aria-label="السلة">
   <div class="drawer-head">
-    <h2>السلة</h2>
-    <button class="icon-btn" id="closeCart" aria-label="إغلاق">&times;</button>
+    <h2 data-i18n="cartTitle">السلة</h2>
+    <button class="icon-btn" id="closeCart" data-i18n-aria="cartClose" aria-label="إغلاق">&times;</button>
   </div>
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
-    <div class="total-row"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
-    <a class="btn btn-dark btn-block" id="checkoutBtn" href="#">أكمل الطلب على واتساب</a>
-    <p class="small muted center">الطلب بيتم على واتساب، مفيش دفع أونلاين.</p>
+    <div class="total-row"><span data-i18n="cartTotal">الإجمالي</span><strong id="cartTotal">0</strong></div>
+    <a class="btn btn-dark btn-block" id="checkoutBtn" href="#" data-i18n="checkoutBtn">أكمل الطلب على واتساب</a>
+    <p class="small muted center" data-i18n="checkoutNote">الطلب بيتم على واتساب، مفيش دفع أونلاين.</p>
   </div>
 </aside>
 
 <script src="assets/products.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
