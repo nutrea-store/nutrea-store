@@ -127,6 +127,13 @@
   }
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* لينكات السوشيال: لحد ما اللينكات الحقيقية توصل مش بتعمل تنقل */
+  Array.prototype.slice.call(document.querySelectorAll(".social-btn")).forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (a.getAttribute("aria-disabled") === "true") e.preventDefault();
+    });
+  });
+
   /* شريط الأقسام: يحدد القسم الظاهر ويحرّك الشريط نفسه */
   var navBar = document.getElementById("sectionNav");
   if (navBar) {
