@@ -89,19 +89,36 @@
   }
 
   /* ---------- المنتجات ---------- */
+  /* المقاس بيتكتب تحت اسم المنتج على طول: اختيار لو فيه أكتر من مقاس،
+     أو سطر ثابت لو المنتج مقاس واحد. */
+  function sizesBlock(p) {
+    if (!p.sizes || !p.sizes.length) return "";
+    if (p.sizes.length === 1) {
+      return '<p class="size-fixed">' + t(p.sizes[0].labelKey) + '</p>';
+    }
+    return '<div class="sizes">' + p.sizes.map(function (sz, i) {
+      return '<button type="button" class="size-opt' + (i === 0 ? ' active' : '') + '" data-size-opt="' + p.id + '" data-size="' + sz.id + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + t(sz.labelKey) + '</button>';
+    }).join("") + '</div>';
+  }
+  function firstSize(p) {
+    return (p.sizes && p.sizes.length) ? p.sizes[0].id : "";
+  }
+  function cartKey(p) {
+    var sz = firstSize(p);
+    return sz ? (p.id + "::" + sz) : p.id;
+  }
+
   function cardHtml(p) {
-    return '<article class="card">' +
+    return '<article class="card" data-opt-group="' + p.id + '">' +
       '<div class="card-media"><span class="badge">' + t("badge") + '</span>' +
       '<img src="' + p.img + '" alt="' + pname(p) + '" loading="lazy"></div>' +
       '<div class="card-body">' +
       '<h3>' + pname(p) + '</h3>' +
+      sizesBlock(p) +
       '<p class="desc">' + pdesc(p) + '</p>' +
-      (p.sizes ? '<div class="sizes">' + p.sizes.map(function (sz, i) {
-        return '<button type="button" class="size-opt' + (i === 0 ? ' active' : '') + '" data-size-opt="' + p.id + '" data-size="' + sz.id + '">' + t(sz.labelKey) + '</button>';
-      }).join("") + '</div>' : '') +
       '<div class="card-foot"><span class="price">' + (p.price == null ? t("priceSoon") : money(p.price)) +
       (p.note ? '<small>' + pnote(p) + '</small>' : '') + '</span>' +
-      '<button class="add-btn" data-add="' + p.id + '"' + (p.sizes ? ' data-size="' + p.sizes[0].id + '"' : '') + '>' + t("addToCart") + '</button></div>' +
+      '<button class="add-btn" data-add="' + p.id + '" data-size="' + firstSize(p) + '">' + t("addToCart") + '</button></div>' +
       '</div></article>';
   }
 
@@ -117,14 +134,15 @@
     if (fw && hero) {
       fw.innerHTML = '<figure class="featured-media"><span class="badge">' + t("badge") + '</span>' +
         '<img src="' + hero.img + '" alt="' + pname(hero) + '" loading="lazy"></figure>' +
-        '<div class="featured-body">' +
+        '<div class="featured-body" data-opt-group="' + hero.id + '">' +
         '<p class="eyebrow">' + t("featuredLabel") + '</p>' +
         '<h3>' + pname(hero) + '</h3>' +
+        sizesBlock(hero) +
         '<p class="featured-desc">' + pdesc(hero) + '</p>' +
         '<p class="featured-price">' + (hero.price == null ? t("priceSoon") : money(hero.price)) +
         (hero.note ? ' <small>' + pnote(hero) + '</small>' : '') + '</p>' +
         '<div class="featured-actions">' +
-        '<button class="btn btn-dark" data-add="' + hero.id + '">' + t("addToCart") + '</button>' +
+        '<button class="btn btn-dark" data-add="' + hero.id + '" data-size="' + firstSize(hero) + '">' + t("addToCart") + '</button>' +
         '<a class="btn btn-line" href="' + waLink(t("askAbout") + " " + pname(hero)) + '" target="_blank" rel="noopener">' + t("featuredAsk") + '</a>' +
         '</div></div>';
     }
@@ -136,7 +154,10 @@
         '<p class="eyebrow">' + t("bundleEyebrow") + '</p>' +
         '<h3>' + t("bundleTitle") + '</h3>' +
         '<p class="muted">' + t("bundleDesc") + '</p>' +
-        '<ul class="bundle-list">' + items.map(function (p) { return '<li>' + pname(p) + '</li>'; }).join("") + '</ul>' +
+        '<ul class="bundle-list">' + items.map(function (p) {
+          var lab = (p.sizes && p.sizes.length) ? t(p.sizes[0].labelKey) : "";
+          return '<li>' + pname(p) + (lab ? ' <small>' + lab + '</small>' : '') + '</li>';
+        }).join("") + '</ul>' +
         '<p class="featured-price">' + t("priceSoon") + '</p>' +
         '<button class="btn btn-dark" data-bundle="1">' + t("bundleAdd") + '</button>' +
         '</div>';
@@ -273,12 +294,15 @@
     if (!e.target.closest) return;
     var opt = e.target.closest("[data-size-opt]");
     if (opt) {
-      var card = opt.closest(".card");
-      Array.prototype.forEach.call(card.querySelectorAll("[data-size-opt]"), function (o) {
-        o.classList.toggle("active", o === opt);
-      });
-      var addBtn = card.querySelector("[data-add]");
-      if (addBtn) addBtn.setAttribute("data-size", opt.getAttribute("data-size"));
+      var grp = opt.closest("[data-opt-group]") || opt.closest(".card");
+      if (grp) {
+        Array.prototype.forEach.call(grp.querySelectorAll("[data-size-opt]"), function (o) {
+          o.classList.toggle("active", o === opt);
+          o.setAttribute("aria-pressed", o === opt ? "true" : "false");
+        });
+        var addBtn = grp.querySelector("[data-add]");
+        if (addBtn) addBtn.setAttribute("data-size", opt.getAttribute("data-size"));
+      }
       return;
     }
     var btn = e.target.closest("[data-add]");
@@ -292,7 +316,11 @@
     }
     var bun = e.target.closest("[data-bundle]");
     if (bun) {
-      BUNDLE_IDS.forEach(function (bid) { cart[bid] = (cart[bid] || 0) + 1; });
+      BUNDLE_IDS.forEach(function (bid) {
+        var bp = find(bid); if (!bp) return;
+        var key = cartKey(bp);
+        cart[key] = (cart[key] || 0) + 1;
+      });
       save(cart); renderCart(); openCart();
     }
   });
