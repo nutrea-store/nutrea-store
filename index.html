@@ -22,7 +22,7 @@
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Nutréa">
+    <a class="brand" href="#hero" aria-label="Nutréa">
       <span class="brand-name">Nutréa</span>
       <span class="brand-sub">نوتريا</span>
     </a>
@@ -34,10 +34,11 @@
   <div class="section-nav-wrap">
     <div class="wrap">
       <nav class="section-nav" id="sectionNav" aria-label="أقسام الصفحة">
-        <a href="#top" data-sec="top" class="active">الرئيسية</a>
+        <a href="#hero" data-sec="hero" class="active">الرئيسية</a>
         <a href="#why" data-sec="why">ليه نوتريا</a>
         <a href="#products" data-sec="products">المنتجات</a>
         <a href="#how" data-sec="how">طريقة الاستخدام</a>
+        <a href="#quote" data-sec="quote">رأي عميل</a>
         <a href="#faq" data-sec="faq">أسئلة</a>
         <a href="#contact" data-sec="contact">تواصل</a>
       </nav>
@@ -45,10 +46,10 @@
   </div>
 </header>
 
-<main id="home">
+<main class="pager" id="home">
 
   <!-- ١. الهيرو -->
-  <section class="hero">
+  <section class="panel hero" id="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">عناية بالبشرة مدعومة بالعلم</p>
@@ -68,19 +69,18 @@
         <img src="assets/img/hero.jpg" alt="بشرة نضرة في ضوء طبيعي" width="900" height="1125">
       </figure>
     </div>
-  </section>
-
-  <section class="strip">
-    <div class="wrap strip-inner">
-      <span>مكونات مكتوبة بوضوح</span>
-      <span>بدون قسوة على الحيوانات</span>
-      <span>معمول في مصر</span>
-      <span>تغليف قابل لإعادة التدوير</span>
+    <div class="strip">
+      <div class="wrap strip-inner">
+        <span>مكونات مكتوبة بوضوح</span>
+        <span>بدون قسوة على الحيوانات</span>
+        <span>معمول في مصر</span>
+        <span>تغليف قابل لإعادة التدوير</span>
+      </div>
     </div>
   </section>
 
   <!-- ٢. ليه نوتريا -->
-  <section class="why" id="why">
+  <section class="panel why" id="why">
     <div class="wrap">
       <figure class="why-media">
         <img src="assets/img/about.jpg" alt="روتين العناية بالبشرة في ضوء الصباح" width="960" height="720" loading="lazy">
@@ -111,7 +111,7 @@
   </section>
 
   <!-- ٣. المنتجات -->
-  <section class="products" id="products">
+  <section class="panel products" id="products">
     <div class="wrap">
       <div class="products-head">
         <div class="section-head">
@@ -128,7 +128,7 @@
   </section>
 
   <!-- ٤. طريقة الاستخدام -->
-  <section class="routine" id="how">
+  <section class="panel routine" id="how">
     <div class="wrap">
       <div class="routine-head section-head">
         <p class="eyebrow">الروتين</p>
@@ -159,7 +159,7 @@
   </section>
 
   <!-- ٥. رأي عميل -->
-  <section class="quote" id="quote">
+  <section class="panel quote" id="quote">
     <div class="wrap">
       <figure class="quote-media"><img src="assets/img/social.jpg" alt="ضحكة صافية وبشرة نضرة" width="1200" height="800" loading="lazy"></figure>
       <blockquote>«أول مرة أحس إن روتيني مش محتاج أكتر من دقيقتين.»</blockquote>
@@ -168,7 +168,7 @@
   </section>
 
   <!-- ٦. أسئلة -->
-  <section class="faq" id="faq">
+  <section class="panel faq" id="faq">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">قبل ما تطلب</p>
@@ -204,8 +204,8 @@
     </div>
   </section>
 
-  <!-- ٧. تواصل واتساب -->
-  <section class="contact" id="contact">
+  <!-- ٧. تواصل واتساب + الفوتر -->
+  <section class="panel contact" id="contact">
     <div class="wrap contact-inner">
       <p class="eyebrow">محتاج مساعدة؟</p>
       <h2>نختارلك الروتين المناسب</h2>
@@ -213,35 +213,36 @@
       <a class="btn btn-dark" id="contactBtn" href="#" rel="noopener">كلّمنا على واتساب</a>
       <p class="small muted">واتساب: <a id="waNumber" href="#" rel="noopener" dir="ltr"></a></p>
     </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">Nutréa</span>
+          <p class="small muted">عناية بالبشرة، ببساطة.</p>
+          <p class="small muted">© <span id="year"></span> Nutréa — موقع تجريبي، المنتجات والأسعار للعرض.</p>
+        </div>
+        <ul class="social" aria-label="حسابات نوتريا على السوشيال ميديا">
+          <li>
+            <a class="social-btn" href="#" data-social="facebook" aria-label="نوتريا على فيسبوك" aria-disabled="true" title="فيسبوك — اللينك لسه مش موجود">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-btn" href="#" data-social="instagram" aria-label="نوتريا على إنستجرام" aria-disabled="true" title="إنستجرام — اللينك لسه مش موجود">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-btn" href="#" data-social="tiktok" aria-label="نوتريا على تيك توك" aria-disabled="true" title="تيك توك — اللينك لسه مش موجود">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 12.6a3.4 3.4 0 1 0 3.4 3.4V3.6c.5 2.4 2.4 4.2 4.8 4.4"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <span class="brand-name">Nutréa</span>
-      <p class="small muted">عناية بالبشرة، ببساطة.</p>
-      <ul class="social" aria-label="حسابات نوتريا على السوشيال ميديا">
-        <li>
-          <a class="social-btn" href="#" data-social="facebook" aria-label="نوتريا على فيسبوك" aria-disabled="true" title="فيسبوك — اللينك لسه مش موجود">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="social-btn" href="#" data-social="instagram" aria-label="نوتريا على إنستجرام" aria-disabled="true" title="إنستجرام — اللينك لسه مش موجود">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="social-btn" href="#" data-social="tiktok" aria-label="نوتريا على تيك توك" aria-disabled="true" title="تيك توك — اللينك لسه مش موجود">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 12.6a3.4 3.4 0 1 0 3.4 3.4V3.6c.5 2.4 2.4 4.2 4.8 4.4"/></svg>
-          </a>
-        </li>
-      </ul>
-    </div>
-    <p class="small muted">© <span id="year"></span> Nutréa — موقع تجريبي، المنتجات والأسعار للعرض.</p>
-  </div>
-</footer>
+<div class="pager-dots" id="pagerDots" aria-label="أقسام الصفحة"></div>
 
 <div class="drawer-overlay" id="overlay" hidden></div>
 <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="السلة">
