@@ -535,7 +535,7 @@
     e.preventDefault();
     var lines = orderLines();
     if (!lines) return;
-    var usedDiscount = !!foPct();
+    var usedDiscount = !!(foPct() && totals().total > 0);
     window.open(waLink(lines.join("\n")), "_blank");
     if (usedDiscount) {
       try { localStorage.setItem(OKEY, "1"); } catch (err) {}
