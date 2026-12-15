@@ -66,7 +66,7 @@ window.I18N = {
     q1: "إزاي أطلب؟",
     a1: "اختار المنتجات اللي عايزها، افتح السلة، واضغط «أكمل الطلب على واتساب». الرسالة بتتفتح جاهزة فيها المنتجات والإجمالي، تبعتلها وهنأكد الطلب معاك على نفس المحادثة.",
     q2: "في دفع أونلاين على الموقع؟",
-    a2: "لأ. مفيش أي دفع على الموقع، والطلب بيتم على واتساب والدفع عند الاستلام.",
+    a2: "مفيش دفع بكارت على الموقع. بتختار بين الدفع عند الاستلام، أو تحويل على إنستاباي على رقم المتجر وتأكيده على واتساب.",
     q3: "التوصيل بياخد قد إيه؟",
     a3: "من يوم لثلاثة أيام عمل في القاهرة والجيزة، ومن يومين لأربعة أيام للمحافظات. المدة دي مؤقتة لحد ما نتأكد من شركة الشحن.",
     q4: "بتوصلوا لكل المحافظات؟",
@@ -101,7 +101,17 @@ window.I18N = {
     currency: "ج.م",
     waHello: "أهلاً، عايز أسأل عن منتجات Nutréa",
     orderIntro: "طلب من موقع Nutréa:",
-    orderTotal: "الإجمالي: "
+    orderTotal: "الإجمالي: ",
+    payTitle: "طرق الدفع",
+    payCash: "الدفع عند الاستلام",
+    payPrimary: "الأساسي",
+    payInsta: "حوّل على إنستاباي",
+    payCopy: "انسخ الرقم",
+    payCopied: "تم النسخ",
+    payInstaCta: "أرسل التحويل على واتساب",
+    payShip: "الطلب بيتشحن بعد تأكيد التحويل.",
+    instaLine: "بعت التحويل على إنستاباي على الرقم 01145257532، وهبعت صورة التحويل هنا.",
+    instaAlone: "أهلاً، عايز أحوّل على إنستاباي. الرقم 01145257532."
   },
   en: {
     pageTitle: "Nutréa — Skincare, backed by science",
@@ -169,7 +179,7 @@ window.I18N = {
     q1: "How do I order?",
     a1: "Pick the products you want, open the cart and tap \u201cComplete the order on WhatsApp\u201d. The message opens ready with your items and the total. Send it and we will confirm on the same chat.",
     q2: "Can I pay on the site?",
-    a2: "No. Nothing is paid on the site. Orders go through WhatsApp and you pay cash on delivery.",
+    a2: "No card payment on the site. You choose cash on delivery, or an InstaPay transfer to the store number confirmed on WhatsApp.",
     q3: "How long does delivery take?",
     a3: "One to three working days in Cairo and Giza, two to four for other governorates. These times are temporary until we confirm the courier.",
     q4: "Do you deliver everywhere in Egypt?",
@@ -204,6 +214,16 @@ window.I18N = {
     currency: "EGP",
     waHello: "Hello, I would like to ask about Nutréa products",
     orderIntro: "Order from the Nutréa site:",
-    orderTotal: "Total: "
+    orderTotal: "Total: ",
+    payTitle: "Payment",
+    payCash: "Cash on delivery",
+    payPrimary: "Primary",
+    payInsta: "Pay by InstaPay",
+    payCopy: "Copy number",
+    payCopied: "Copied",
+    payInstaCta: "Send the transfer on WhatsApp",
+    payShip: "Your order ships once the transfer is confirmed.",
+    instaLine: "I have sent the InstaPay transfer to 01145257532 and I will send the screenshot here.",
+    instaAlone: "Hello, I would like to pay by InstaPay. The number is 01145257532."
   }
 };
