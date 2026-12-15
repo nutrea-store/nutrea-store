@@ -127,6 +127,43 @@
   }
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* شريط الأقسام: يحدد القسم الظاهر ويحرّك الشريط نفسه */
+  var navBar = document.getElementById("sectionNav");
+  if (navBar) {
+    var navLinks = Array.prototype.slice.call(navBar.querySelectorAll("a"));
+    var secIds = ["why", "products", "how", "faq", "contact"];
+    var current = "top";
+    function setActive(id) {
+      if (id === current) return;
+      current = id;
+      navLinks.forEach(function (a) {
+        var on = a.getAttribute("data-sec") === id;
+        a.classList.toggle("active", on);
+        if (on) {
+          var left = a.offsetLeft - (navBar.clientWidth - a.offsetWidth) / 2;
+          navBar.scrollTo({ left: left, behavior: "smooth" });
+        }
+      });
+    }
+    function onScroll() {
+      var y = window.scrollY + 150;
+      var cur = "top";
+      secIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = "contact";
+      setActive(cur);
+    }
+    navBar.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (!a) return;
+      setActive(a.getAttribute("data-sec"));
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   renderProducts();
   renderCart();
 })();
