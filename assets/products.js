@@ -7,8 +7,8 @@ window.SHOP = {
   products: [
     { id: "p1", cat: "body", img: "assets/img/p2.jpg", price: null, note: null,
       name: "بودي باتر مخفوقة", name_en: "Whipped body butter",
-      desc: "ترطيب عميق بقوام مخفوق خفيف يمتص بسرعة بدون أي ملمس دهني أو تلزيق.",
-      desc_en: "Deep hydration in a light whipped texture that absorbs fast, with no greasy or sticky feel.",
+      desc: "ترطيب عميق وقوام مخفوق غني للجفاف الشديد.",
+      desc_en: "Deep hydration with a rich whipped texture for severe dryness.",
       detail: {
         fn: "تغذية وترطيب مكثف للجسم بلمسة حريرية مريحة وريحة ثابتة تدوم.",
         why: "قوامها المخفوق الهش بيخليها سهلة الفرد والامتصاص مقارنة بالزبدات التقليدية التقيلة، فترطب بعمق من غير ما تسيب أثر مزعج على الجلد أو الملابس.",
@@ -22,8 +22,8 @@ window.SHOP = {
       sizes: [{ id: "200", labelKey: "size200g" }] },
     { id: "p2", cat: "body", img: "assets/img/p4.jpg", price: null, note: null,
       name: "بودي ميست", name_en: "Body mist",
-      desc: "انتعاش وريحة لطيفة وثابتة بتكمّل روتين الترطيب طول اليوم.",
-      desc_en: "Freshness and a light scent that lasts, completing the hydration routine all day.",
+      desc: "لمسة انتعاش وريحة ثابتة للجسم والملابس.",
+      desc_en: "A touch of freshness and a lasting scent for body and clothes.",
       detail: {
         fn: "تعطير منعش للجسم بتركيبة لطيفة ومريحة للاستخدام اليومي.",
         why: "مصمم ليتناغم مع البودي لوشن والبودي باتر لمضاعفة ثبات الرائحة.",
@@ -37,8 +37,8 @@ window.SHOP = {
       sizes: [{ id: "200", labelKey: "size200ml" }] },
     { id: "p3", cat: "body", img: "assets/img/p3.jpg", price: null, note: null,
       name: "بودي لوشن", name_en: "Body lotion",
-      desc: "ترطيب يومي خفيف وسريع الامتصاص يمنح البشرة نعومة ومظهر صحي.",
-      desc_en: "Light, fast-absorbing daily hydration that leaves skin soft and healthy-looking.",
+      desc: "ترطيب يومي خفيف وسريع الامتصاص بعد الشاور.",
+      desc_en: "Light, fast-absorbing daily hydration after the shower.",
       detail: {
         fn: "ترطيب يومي عملي يحافظ على مرونة ونعومة البشرة طوال اليوم.",
         why: "قوام خفيف ينساب بسهولة ويمتص في ثواني في عبوة ضغاط عملية للاستخدام اليومي السريع بعد الشاور أو قبل الخروج.",
@@ -52,8 +52,8 @@ window.SHOP = {
       sizes: [{ id: "250", labelKey: "size250" }] },
     { id: "p4", cat: "body", img: "assets/img/p5.jpg", price: null, note: null,
       name: "بودي سكراب", name_en: "Body scrub",
-      desc: "تقشير لطيف يزيل الجلد الميت ويسيب البشرة ناعمة ومهيأة للترطيب.",
-      desc_en: "Gentle exfoliation that lifts dead skin and leaves it soft and ready for moisture.",
+      desc: "تقشير لطيف وتنعيم للبشرة قبل الترطيب.",
+      desc_en: "Gentle exfoliation and softening for the skin before moisturising.",
       detail: {
         fn: "تجديد ملمس البشرة وتنعيم الخشونة بلطف بدون تجريح أو جفاف.",
         why: "تركيبة متوازنة بتقشر بلطف وتساعد على تحسين ملمس الجسم وتهيئة البشرة لامتصاص اللوشن أو البودي باتر بشكل أفضل.",
@@ -67,8 +67,8 @@ window.SHOP = {
       sizes: [{ id: "250", labelKey: "size250g" }] },
     { id: "p5", cat: "face", img: "assets/img/p1.jpg", price: null, note: null,
       name: "سيروم هيالورونيك أسيد + B5", name_en: "Hyaluronic acid serum + B5",
-      desc: "ترطيب مركز يمنح البشرة امتلاء ونضارة صحية بدون أي تكتل.",
-      desc_en: "Concentrated hydration that gives skin fullness and a healthy glow, with no pilling.",
+      desc: "ترطيب مركز وامتلاء للبشرة.",
+      desc_en: "Concentrated hydration and fullness for the skin.",
       detail: {
         fn: "دعم ترطيب طبقات البشرة وتهدئتها والحفاظ على مظهرها المرن والممتلئ.",
         why: "قوام مائي خفيف سريع الامتصاص ينساب بسلاسة تحت المرطب أو واقي الشمس بدون ما يترك طبقة لزجة أو تكتل.",
@@ -82,8 +82,8 @@ window.SHOP = {
       sizes: [{ id: "30", labelKey: "size30ml" }] },
     { id: "p6", cat: "face", img: "assets/img/p6.jpg", price: null, note: null,
       name: "ليب بالم", name_en: "Lip balm",
-      desc: "ترطيب وحماية يومية للشفايف الجافة بلمسة ناعمة غير لزجة.",
-      desc_en: "Daily moisture and protection for dry lips with a soft, non-sticky finish.",
+      desc: "ترطيب وحماية للشفايف (متوفر بنسخة معطرة وبدون رائحة).",
+      desc_en: "Moisture and protection for the lips (available scented and unscented).",
       detail: {
         fn: "تنعيم وترطيب الشفايف وحمايتها من الجفاف والتشقق طوال اليوم.",
         why: "يغذي الشفايف بعمق ويديها مظهر صحي وناعم في عبوة عملية سهلة الاستخدام، ومتوفر بنسخة معطرة لمحبي الروائح اللطيفة ونسخة بدون رائحة للاستخدام البسيط.",
