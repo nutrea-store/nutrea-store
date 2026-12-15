@@ -123,6 +123,7 @@
   }
 
   var HERO_ID = "p1";                  // البودي باتر
+  var bundlePick = {};                 // المقاس المختار جوه الباندل لكل منتج
   var BUNDLE_IDS = ["p1", "p3", "p4", "p6"]; // باتر + لوشن + سكراب + ليب بالم
 
   function renderProducts() {
@@ -155,8 +156,18 @@
         '<h3>' + t("bundleTitle") + '</h3>' +
         '<p class="muted">' + t("bundleDesc") + '</p>' +
         '<ul class="bundle-list">' + items.map(function (p) {
-          var lab = (p.sizes && p.sizes.length) ? t(p.sizes[0].labelKey) : "";
-          return '<li>' + pname(p) + (lab ? ' <small>' + lab + '</small>' : '') + '</li>';
+          var lab = "", pills = "";
+          if (p.sizes && p.sizes.length === 1) {
+            lab = '<small class="bundle-size">' + t(p.sizes[0].labelKey) + '</small>';
+          } else if (p.sizes && p.sizes.length > 1) {
+            var chosen = bundlePick[p.id] || p.sizes[0].id;
+            pills = '<div class="sizes bundle-sizes" data-bundle-group="' + p.id + '">' +
+              p.sizes.map(function (sz) {
+                var on = (sz.id === chosen);
+                return '<button type="button" class="size-opt' + (on ? ' active' : '') + '" data-bundle-opt="' + p.id + '" data-size="' + sz.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t(sz.labelKey) + '</button>';
+              }).join("") + '</div>';
+          }
+          return '<li><span class="bundle-name">' + pname(p) + '</span>' + lab + pills + '</li>';
         }).join("") + '</ul>' +
         '<p class="featured-price">' + t("priceSoon") + '</p>' +
         '<button class="btn btn-dark" data-bundle="1">' + t("bundleAdd") + '</button>' +
@@ -292,6 +303,18 @@
 
   document.addEventListener("click", function (e) {
     if (!e.target.closest) return;
+    var bopt = e.target.closest("[data-bundle-opt]");
+    if (bopt) {
+      var bgrp = bopt.closest("[data-bundle-group]");
+      bundlePick[bopt.getAttribute("data-bundle-opt")] = bopt.getAttribute("data-size");
+      if (bgrp) {
+        Array.prototype.forEach.call(bgrp.querySelectorAll("[data-bundle-opt]"), function (o) {
+          o.classList.toggle("active", o === bopt);
+          o.setAttribute("aria-pressed", o === bopt ? "true" : "false");
+        });
+      }
+      return;
+    }
     var opt = e.target.closest("[data-size-opt]");
     if (opt) {
       var grp = opt.closest("[data-opt-group]") || opt.closest(".card");
@@ -318,7 +341,9 @@
     if (bun) {
       BUNDLE_IDS.forEach(function (bid) {
         var bp = find(bid); if (!bp) return;
-        var key = cartKey(bp);
+        var key = (bp.sizes && bp.sizes.length > 1)
+          ? (bid + "::" + (bundlePick[bid] || bp.sizes[0].id))
+          : cartKey(bp);
         cart[key] = (cart[key] || 0) + 1;
       });
       save(cart); renderCart(); openCart();
