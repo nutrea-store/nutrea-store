@@ -165,12 +165,16 @@
     });
   }
   function copyText(txt, btn) {
+    var ok = false;
     function done() {
+      if (ok) return;
+      ok = true;
       btn.textContent = t("payCopied");
       setTimeout(function () { btn.textContent = t("payCopy"); }, 1800);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+      try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+      setTimeout(function () { if (!ok) fallback(); }, 700);
     } else { fallback(); }
     function fallback() {
       var ta = document.createElement("textarea");
