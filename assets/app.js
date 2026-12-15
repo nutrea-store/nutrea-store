@@ -12,7 +12,6 @@
   var contactBtn = document.getElementById("contactBtn");
   var KEY = "nutrea-cart-v1";
 
-
   function money(n) { return n.toLocaleString("ar-EG") + " " + cur; }
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
@@ -134,43 +133,93 @@
     });
   });
 
-  /* شريط الأقسام: يحدد القسم الظاهر ويحرّك الشريط نفسه */
+  /* ================= pager: كل قسم صفحة، بتتقلب بالعرض ================= */
+  var pager = document.getElementById("home");
+  var panels = Array.prototype.slice.call(pager.querySelectorAll(".panel"));
   var navBar = document.getElementById("sectionNav");
-  if (navBar) {
-    var navLinks = Array.prototype.slice.call(navBar.querySelectorAll("a"));
-    var secIds = ["why", "products", "how", "faq", "contact"];
-    var current = "top";
-    function setActive(id) {
-      if (id === current) return;
-      current = id;
-      navLinks.forEach(function (a) {
-        var on = a.getAttribute("data-sec") === id;
-        a.classList.toggle("active", on);
-        if (on) {
-          var left = a.offsetLeft - (navBar.clientWidth - a.offsetWidth) / 2;
-          navBar.scrollTo({ left: left, behavior: "smooth" });
-        }
-      });
+  var navLinks = navBar ? Array.prototype.slice.call(navBar.querySelectorAll("a")) : [];
+  var dotsWrap = document.getElementById("pagerDots");
+  var dots = [];
+  var current = -1;
+
+  function indexOfId(id) {
+    for (var i = 0; i < panels.length; i++) if (panels[i].id === id) return i;
+    return -1;
+  }
+  function labelFor(p) {
+    for (var i = 0; i < navLinks.length; i++) {
+      if (navLinks[i].getAttribute("data-sec") === p.id) return navLinks[i].textContent.replace(/\s+/g, " ").trim();
     }
-    function onScroll() {
-      var y = window.scrollY + 150;
-      var cur = "top";
-      secIds.forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = id;
-      });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = "contact";
-      setActive(cur);
-    }
-    navBar.addEventListener("click", function (e) {
-      var a = e.target.closest("a");
-      if (!a) return;
-      setActive(a.getAttribute("data-sec"));
+    return p.id;
+  }
+  if (dotsWrap) {
+    panels.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot";
+      b.setAttribute("aria-label", "اذهب إلى " + labelFor(p));
+      b.addEventListener("click", function () { goTo(i); });
+      dotsWrap.appendChild(b);
+      dots.push(b);
     });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  }
+  function setActive(i) {
+    if (i === current || !panels[i]) return;
+    if (current > -1 && panels[current]) panels[current].scrollTop = 0;
+    current = i;
+    var id = panels[i].id;
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute("data-sec") === id;
+      a.classList.toggle("active", on);
+      if (on && navBar) {
+        var left = a.offsetLeft - (navBar.clientWidth - a.offsetWidth) / 2;
+        navBar.scrollTo({ left: left, behavior: "smooth" });
+      }
+    });
+    dots.forEach(function (d, k) {
+      d.classList.toggle("active", k === i);
+      if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    });
+  }
+  function activeIndex() {
+    var w = pager.clientWidth || 1;
+    var i = Math.round(Math.abs(pager.scrollLeft) / w);
+    if (i < 0) i = 0;
+    if (i > panels.length - 1) i = panels.length - 1;
+    return i;
+  }
+  function goTo(i) {
+    if (i < 0 || i >= panels.length) return;
+    panels[i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
   }
 
+  var tick = false;
+  pager.addEventListener("scroll", function () {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(function () { tick = false; setActive(activeIndex()); });
+  }, { passive: true });
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var i = indexOfId(a.getAttribute("href").slice(1));
+    if (i > -1) { e.preventDefault(); goTo(i); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var step = e.key === "ArrowLeft" ? 1 : -1;
+    var base = current < 0 ? 0 : current;
+    goTo(Math.max(0, Math.min(panels.length - 1, base + step)));
+  });
+
+  window.addEventListener("resize", function () {
+    var i = current < 0 ? 0 : current;
+    if (panels[i]) panels[i].scrollIntoView({ behavior: "auto", inline: "start", block: "nearest" });
+  });
+
+  setActive(0);
   renderProducts();
   renderCart();
 })();
