@@ -126,6 +126,7 @@
   var HERO_ID = "p1";                  // البودي باتر
   var bundlePick = {};                 // المقاس المختار جوه الباندل لكل منتج
   var BUNDLES = [
+    { key: "golden", ids: ["p4", "p1", "p3", "p2", "p5", "p6"], img: "assets/img/bundle3.jpg?v=1", titleKey: "bundle0Title", descKey: "bundle0Desc", altKey: "bundle0Alt" },
     { key: "spa",  ids: ["p4", "p1", "p3", "p2"], img: "assets/img/bundle.jpg?v=4",  titleKey: "bundleTitle",  descKey: "bundleDesc",  altKey: "bundleAlt" },
     { key: "glow", ids: ["p5", "p6"],             img: "assets/img/bundle2.jpg?v=1", titleKey: "bundle2Title", descKey: "bundle2Desc", altKey: "bundle2Alt" }
   ];
