@@ -690,3 +690,43 @@ html[lang="en"] .faq-group{font-size:.78rem;letter-spacing:.12em;text-transform:
 @media (max-width:380px){
   .section-nav a{font-size:.76rem;padding:.55rem .58rem}
 }
+
+/* ===================== الكتالوج: فلاتر + صفحة المنتج ===================== */
+.filters{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .1rem;margin:0 0 1.1rem;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;font:inherit;font-size:.78rem;line-height:1;
+  padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink-soft);cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.more{
+  font:inherit;font-size:.74rem;color:var(--green);background:none;border:0;
+  border-bottom:1px solid currentColor;padding:0 0 .1rem;margin:0 0 .7rem;cursor:pointer;
+}
+.card-media[data-open],h3[data-open],.featured-media[data-open]{cursor:pointer}
+[hidden]{display:none !important}
+
+.sheet-overlay{position:fixed;inset:0;background:rgba(31,42,24,.45);z-index:55}
+.sheet{
+  position:fixed;z-index:65;background:var(--paper);
+  inset-block:0;inset-inline-end:0;width:min(430px,94vw);
+  display:flex;flex-direction:column;
+  transform:translateX(105%);transition:transform .28s ease;
+  box-shadow:-18px 0 40px rgba(38,48,29,.18);
+}
+html[dir="rtl"] .sheet{transform:translateX(-105%)}
+.sheet.open{transform:translateX(0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
+.sheet-head h2{margin:0;font-size:1.1rem}
+.sheet-body{overflow-y:auto;padding:0 0 1.4rem}
+.sheet-media{margin:0;background:var(--sand)}
+.sheet-media img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.sheet-inner{padding:1rem 1.1rem 0}
+.sheet-short{font-size:.9rem;line-height:1.85;color:var(--ink)}
+.sheet-price{font-size:.9rem;font-weight:500;color:var(--ink);margin:.2rem 0 1rem}
+.sheet-detail section{border-top:1px solid var(--line);padding-top:.7rem;margin-bottom:.8rem}
+.sheet-detail h4{margin:0 0 .25rem;font-size:.76rem;letter-spacing:.04em;color:var(--green);font-weight:700}
+.sheet-detail p{margin:0;font-size:.86rem;line-height:1.9;color:var(--ink-soft)}
+body.sheet-open{overflow:hidden}
