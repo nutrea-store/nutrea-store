@@ -771,3 +771,6 @@ html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
 .pay-opt.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .btn-num{font-size:.86em;opacity:.85;white-space:nowrap}
 .hero-actions{flex-wrap:wrap}
+
+/* اللوكاب: Nutréa | نوتريا على سطر واحد */
+.brand-name{white-space:nowrap}
