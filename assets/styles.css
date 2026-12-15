@@ -668,3 +668,16 @@ html[lang="ar"] .footer-nav a{
 }
 .btn{font-size:.95rem;font-weight:500}
 html[lang="ar"] .btn{letter-spacing:0}
+
+/* ===================== الأسئلة الشائعة: مجموعتين ===================== */
+.faq-group{
+  font-size:.9rem;color:var(--green);margin:1.4rem 0 .6rem;font-weight:700;
+}
+html[lang="en"] .faq-group{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-family:"Tajawal",system-ui,sans-serif}
+.faq-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:.5rem}
+.faq-item summary{font-size:.9rem;line-height:1.6;padding:.85rem 1rem;cursor:pointer}
+.faq-item p{padding:0 1rem .9rem;font-size:.84rem;line-height:1.85;color:var(--ink-soft)}
+@media (max-width:620px){
+  .faq-item summary{font-size:.87rem;padding:.8rem .9rem}
+  .faq-item p{font-size:.82rem;padding:0 .9rem .85rem}
+}
