@@ -180,6 +180,7 @@
       d.classList.toggle("active", k === i);
       if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
     });
+    panels.forEach(function (p, k) { p.classList.toggle("is-active", k === i); });
   }
   function activeIndex() {
     var w = pager.clientWidth || 1;
@@ -219,6 +220,7 @@
     if (panels[i]) panels[i].scrollIntoView({ behavior: "auto", inline: "start", block: "nearest" });
   });
 
+  pager.classList.add("js-ready");
   setActive(0);
   renderProducts();
   renderCart();
