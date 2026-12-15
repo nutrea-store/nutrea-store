@@ -39,6 +39,23 @@
   function save(c) { try { localStorage.setItem(CKEY, JSON.stringify(c)); } catch (e) {} }
   var cart = load();
 
+  /* ---------- طريقة الدفع المختارة في السلة ---------- */
+  var PKEY = "nutrea-pay-v1";
+  var payMethod = (function () {
+    try { return localStorage.getItem(PKEY) === "insta" ? "insta" : "cash"; } catch (e) { return "cash"; }
+  })();
+  function savePay(v) { try { localStorage.setItem(PKEY, v); } catch (e) {} }
+  function payLabel(m) { return m === "insta" ? t("payInsta") : t("payCash"); }
+  function renderPayChoice() {
+    var wrap = document.getElementById("payChoice");
+    if (!wrap) return;
+    Array.prototype.forEach.call(wrap.querySelectorAll("[data-pay]"), function (b) {
+      var on = b.getAttribute("data-pay") === payMethod;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
   function splitKey(key) {
     var parts = String(key).split("::");
     return { id: parts[0], size: parts[1] || null };
@@ -285,6 +302,7 @@
     return { count: count, total: total };
   }
   function renderCart() {
+    renderPayChoice();
     var tt = totals();
     cartCount.textContent = isRTL() ? tt.count.toLocaleString("ar-EG") : String(tt.count);
     cartCount.hidden = (tt.count === 0);
@@ -328,7 +346,8 @@
   /* ---------- إنستاباي: خيار الدفع التاني بعد الكاش ---------- */
   var INSTA = "01099558025";
 
-  function orderLines() {
+  function orderLines(method) {
+    var m = method || payMethod;
     var lines = [t("orderIntro")];
     var total = 0;
     Object.keys(cart).forEach(function (id) {
@@ -339,10 +358,11 @@
     });
     if (lines.length === 1) return null;
     lines.push(total > 0 ? (t("orderTotal") + money(total)) : t("priceNote"));
+    lines.push(t("payMethodLine") + payLabel(m));
     return lines;
   }
   function instaMessage() {
-    var lines = orderLines();
+    var lines = orderLines("insta");
     if (!lines) return t("instaAlone").replace("{num}", INSTA);
     lines.push(t("instaLine").replace("{num}", INSTA));
     return lines.join("\n");
@@ -385,6 +405,15 @@
     }
   }
   document.addEventListener("click", function (e) {
+    var pb = e.target.closest ? e.target.closest("[data-pay]") : null;
+    if (pb) {
+      e.preventDefault();
+      payMethod = pb.getAttribute("data-pay") === "insta" ? "insta" : "cash";
+      savePay(payMethod);
+      renderPayChoice();
+      updateInsta();
+      return;
+    }
     var b = e.target.closest ? e.target.closest("[data-copy]") : null;
     if (!b) return;
     e.preventDefault();
