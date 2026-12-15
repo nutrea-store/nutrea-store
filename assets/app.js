@@ -42,10 +42,15 @@
   /* ---------- خصم أول طلب: النسبة من window.SHOP.firstOrderPercent (فاضي = مفيش خصم) ----------
      الخصم لصاحب الجهاز مرة واحدة: بعد ما يبعت أول أوردر على واتساب بيتقفل من المتصفح ده. */
   var OKEY = "nutrea-ordered-v1";
+  var OFFERS = (window.SHOP && window.SHOP.offers) || {};
   var FO_CFG = (function () {
-    var v = window.SHOP ? window.SHOP.firstOrderPercent : null;
+    var v = OFFERS.firstOrderPercent;
     return (typeof v === "number" && v > 0 && v < 100) ? v : null;
   })();
+  var FS_CFG = (typeof OFFERS.freeShippingOver === "number" && OFFERS.freeShippingOver > 0)
+    ? OFFERS.freeShippingOver : null;
+  function numText(n) { return isRTL() ? Number(n).toLocaleString("ar-EG") : String(n); }
+  function shippingFree(subtotal) { return !!(FS_CFG && subtotal >= FS_CFG); }
   function hasOrdered() {
     try { return localStorage.getItem(OKEY) === "1"; } catch (e) { return false; }
   }
@@ -320,7 +325,7 @@
       if (p.price != null) total += p.price * cart[id];
     });
     var discount = discountOf(total);
-    return { count: count, total: total, discount: discount, net: total - discount };
+    return { count: count, total: total, discount: discount, net: total - discount, freeShip: shippingFree(total) };
   }
   function renderCart() {
     renderPayChoice();
@@ -337,6 +342,12 @@
       document.getElementById("cartSubtotal").textContent = money(tt.total);
       document.getElementById("discountLabel").textContent = t("discountLabel").replace("{p}", pctText());
       document.getElementById("discountAmount").textContent = "−" + money(tt.discount);
+    }
+    var shipRow = document.getElementById("shippingRow");
+    var showShip = !!(FS_CFG && tt.total > 0 && tt.count > 0);
+    if (shipRow) shipRow.hidden = !showShip;
+    if (showShip) {
+      document.getElementById("cartShippingVal").textContent = tt.freeShip ? t("shipFree") : t("shipTbd");
     }
     cartTotal.textContent = tt.count === 0 ? "—" : (tt.total > 0 ? money(tt.net) : t("priceTba"));
     var ids = Object.keys(cart).filter(function (id) { return find(id) && cart[id] > 0; });
@@ -395,6 +406,9 @@
       lines.push(t("orderTotal") + money(total - disc));
     } else {
       lines.push(total > 0 ? (t("orderTotal") + money(total)) : t("priceNote"));
+    }
+    if (FS_CFG && total > 0) {
+      lines.push(t("orderShipping") + (shippingFree(total) ? t("shipFree") : t("shipTbd")));
     }
     lines.push(t("payMethodLine") + payLabel(m));
     return lines;
@@ -553,7 +567,8 @@
     if (barTimer) { clearInterval(barTimer); barTimer = null; }
     var msgs = [];
     if (foPct()) msgs.push(t("discountBar").replace("{p}", pctText()));
-    msgs.push(t("demoBar"));
+    if (FS_CFG) msgs.push(t("freeShipBar").replace("{n}", numText(FS_CFG)));
+    if (!msgs.length) msgs.push(t("demoBar"));
     msgs = msgs.filter(function (m) { return (m || "").trim(); });
     if (!msgs.length) return;
     if (msgs.length < 2) {
