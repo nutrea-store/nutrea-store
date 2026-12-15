@@ -39,6 +39,26 @@
   function save(c) { try { localStorage.setItem(CKEY, JSON.stringify(c)); } catch (e) {} }
   var cart = load();
 
+  /* ---------- خصم أول طلب: النسبة من window.SHOP.firstOrderPercent (فاضي = مفيش خصم) ----------
+     الخصم لصاحب الجهاز مرة واحدة: بعد ما يبعت أول أوردر على واتساب بيتقفل من المتصفح ده. */
+  var OKEY = "nutrea-ordered-v1";
+  var FO_CFG = (function () {
+    var v = window.SHOP ? window.SHOP.firstOrderPercent : null;
+    return (typeof v === "number" && v > 0 && v < 100) ? v : null;
+  })();
+  function hasOrdered() {
+    try { return localStorage.getItem(OKEY) === "1"; } catch (e) { return false; }
+  }
+  function foPct() { return (!FO_CFG || hasOrdered()) ? null : FO_CFG; }
+  function pctText() {
+    var v = foPct() || FO_CFG || 0;
+    return isRTL() ? Number(v).toLocaleString("ar-EG") : String(v);
+  }
+  function discountOf(total) {
+    var pc = foPct();
+    return pc ? Math.round(total * pc / 100) : 0;
+  }
+
   /* ---------- طريقة الدفع المختارة في السلة ---------- */
   var PKEY = "nutrea-pay-v1";
   var payMethod = (function () {
@@ -299,7 +319,8 @@
       count += cart[id];
       if (p.price != null) total += p.price * cart[id];
     });
-    return { count: count, total: total };
+    var discount = discountOf(total);
+    return { count: count, total: total, discount: discount, net: total - discount };
   }
   function renderCart() {
     renderPayChoice();
@@ -307,7 +328,17 @@
     cartCount.textContent = isRTL() ? tt.count.toLocaleString("ar-EG") : String(tt.count);
     cartCount.hidden = (tt.count === 0);
     if (cartBtn) cartBtn.classList.toggle("has-items", tt.count > 0);
-    cartTotal.textContent = tt.count === 0 ? "—" : (tt.total > 0 ? money(tt.total) : t("priceTba"));
+    var showDisc = !!(foPct() && tt.total > 0 && tt.count > 0);
+    var subRow = document.getElementById("subtotalRow");
+    var dRow = document.getElementById("discountRow");
+    if (subRow) subRow.hidden = !showDisc;
+    if (dRow) dRow.hidden = !showDisc;
+    if (showDisc) {
+      document.getElementById("cartSubtotal").textContent = money(tt.total);
+      document.getElementById("discountLabel").textContent = t("discountLabel").replace("{p}", pctText());
+      document.getElementById("discountAmount").textContent = "−" + money(tt.discount);
+    }
+    cartTotal.textContent = tt.count === 0 ? "—" : (tt.total > 0 ? money(tt.net) : t("priceTba"));
     var ids = Object.keys(cart).filter(function (id) { return find(id) && cart[id] > 0; });
     if (!ids.length) {
       cartItems.innerHTML = '<p class="empty">' + t("cartEmpty") + '</p>';
@@ -357,7 +388,14 @@
       if (p.price != null) total += p.price * cart[id];
     });
     if (lines.length === 1) return null;
-    lines.push(total > 0 ? (t("orderTotal") + money(total)) : t("priceNote"));
+    if (foPct() && total > 0) {
+      var disc = discountOf(total);
+      lines.push(t("orderSubtotal") + money(total));
+      lines.push(t("orderDiscount").replace("{p}", pctText()) + money(disc));
+      lines.push(t("orderTotal") + money(total - disc));
+    } else {
+      lines.push(total > 0 ? (t("orderTotal") + money(total)) : t("priceNote"));
+    }
     lines.push(t("payMethodLine") + payLabel(m));
     return lines;
   }
@@ -497,8 +535,44 @@
     e.preventDefault();
     var lines = orderLines();
     if (!lines) return;
+    var usedDiscount = !!foPct();
     window.open(waLink(lines.join("\n")), "_blank");
+    if (usedDiscount) {
+      try { localStorage.setItem(OKEY, "1"); } catch (err) {}
+      renderBar();
+      renderCart();
+    }
   });
+
+  /* ---------- شريط الإعلان: رسالتين بيتبدلوا ---------- */
+  var barTimer = null;
+  function renderBar() {
+    var msgEl = document.getElementById("barMsg");
+    if (!msgEl) return;
+    var bar = document.querySelector(".demo-bar");
+    if (barTimer) { clearInterval(barTimer); barTimer = null; }
+    var msgs = [];
+    if (foPct()) msgs.push(t("discountBar").replace("{p}", pctText()));
+    msgs.push(t("demoBar"));
+    msgs = msgs.filter(function (m) { return (m || "").trim(); });
+    if (!msgs.length) return;
+    if (msgs.length < 2) {
+      if (bar) bar.classList.remove("has-rotate");
+      msgEl.textContent = msgs[0];
+      return;
+    }
+    if (bar) bar.classList.add("has-rotate");
+    var i = 0;
+    msgEl.textContent = msgs[0];
+    barTimer = setInterval(function () {
+      i = (i + 1) % msgs.length;
+      msgEl.classList.add("fade");
+      setTimeout(function () {
+        msgEl.textContent = msgs[i];
+        msgEl.classList.remove("fade");
+      }, 260);
+    }, 6000);
+  }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -636,6 +710,7 @@
     applyStatic();
     if (langLabel) langLabel.textContent = t("langLabel");
     if (langBtn) langBtn.setAttribute("aria-label", t("langAria"));
+    renderBar();
     renderProducts();
     renderCart();
     updateContact();
