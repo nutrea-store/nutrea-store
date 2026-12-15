@@ -111,7 +111,7 @@
 
   function cardHtml(p) {
     return '<article class="card" data-opt-group="' + p.id + '" data-cat="' + (p.cat || "body") + '">' +
-      '<div class="card-media" data-open="' + p.id + '" role="button" tabindex="0"><span class="badge">' + t("badge") + '</span>' +
+      '<div class="card-media" data-open="' + p.id + '" role="button" tabindex="0">' +
       '<img src="' + p.img + '" alt="' + pname(p) + '" loading="lazy"></div>' +
       '<div class="card-body">' +
       '<h3 data-open="' + p.id + '">' + pname(p) + '</h3>' +
@@ -140,7 +140,7 @@
     var fw = document.getElementById("featuredProduct");
     if (fw && hero) {
       fw.setAttribute("data-cat", hero.cat || "body");
-      fw.innerHTML = '<figure class="featured-media" data-open="' + hero.id + '" role="button" tabindex="0"><span class="badge">' + t("badge") + '</span>' +
+      fw.innerHTML = '<figure class="featured-media" data-open="' + hero.id + '" role="button" tabindex="0">' +
         '<img src="' + hero.img + '" alt="' + pname(hero) + '" loading="lazy"></figure>' +
         '<div class="featured-body" data-opt-group="' + hero.id + '">' +
         '<p class="eyebrow">' + t("featuredLabel") + '</p>' +
