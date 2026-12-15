@@ -105,6 +105,7 @@
     if (!ids.length) {
       cartItems.innerHTML = '<p class="empty">' + t("cartEmpty") + '</p>';
       checkoutBtn.setAttribute("aria-disabled", "true");
+      updateInsta();
       return;
     }
     checkoutBtn.removeAttribute("aria-disabled");
@@ -117,6 +118,7 @@
         '<span>' + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + '</span>' +
         '<button data-inc="' + id + '" aria-label="' + t("inc") + '">+</button></div></div></div>';
     }).join("");
+    updateInsta();
   }
 
   function openCart() {
@@ -133,6 +135,56 @@
   function waLink(text) {
     return "https://wa.me/" + shop.whatsapp + "?text=" + encodeURIComponent(text);
   }
+
+  /* ---------- إنستاباي: خيار الدفع التاني بعد الكاش ---------- */
+  var INSTA = "01145257532";
+
+  function instaMessage() {
+    var lines = [t("orderIntro")];
+    var total = 0;
+    Object.keys(cart).forEach(function (id) {
+      var p = find(id); if (!p) return;
+      lines.push("• " + pname(p) + " × " + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + " = " + money(p.price * cart[id]));
+      total += p.price * cart[id];
+    });
+    if (lines.length === 1) return t("instaAlone");
+    lines.push(t("orderTotal") + money(total));
+    lines.push(t("instaLine"));
+    return lines.join("\n");
+  }
+  function updateInsta() {
+    var href = waLink(instaMessage());
+    Array.prototype.forEach.call(document.querySelectorAll("[data-insta-wa]"), function (a) {
+      a.href = href;
+    });
+  }
+  function copyText(txt, btn) {
+    function done() {
+      btn.textContent = t("payCopied");
+      setTimeout(function () { btn.textContent = t("payCopy"); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!b) return;
+    e.preventDefault();
+    copyText(b.getAttribute("data-copy"), b);
+  });
 
   function updateContact() {
     var href = waLink(t("waHello"));
@@ -303,6 +355,7 @@
     renderProducts();
     renderCart();
     updateContact();
+    updateInsta();
     labelDots();
     var i = current < 0 ? 0 : current;
     requestAnimationFrame(function () {
