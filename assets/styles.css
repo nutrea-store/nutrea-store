@@ -758,3 +758,16 @@ html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
   .how-list{columns:2;column-gap:clamp(1.5rem,3vw,2.6rem)}
   .how-list li{break-inside:avoid}
 }
+
+/* ===================== طريقة الدفع في السلة ===================== */
+.pay-choice{margin:.2rem 0 .7rem}
+.pay-choice-label{font-size:.78rem;color:var(--ink-soft);margin:0 0 .35rem}
+.pay-choice-row{display:flex;gap:.4rem}
+.pay-opt{
+  flex:1 1 0;font-family:inherit;font-size:.8rem;line-height:1.35;
+  padding:.55rem .5rem;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink-soft);cursor:pointer;
+}
+.pay-opt.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-num{font-size:.86em;opacity:.85;white-space:nowrap}
+.hero-actions{flex-wrap:wrap}
