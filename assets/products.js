@@ -23,10 +23,12 @@ window.SHOP = {
       sizes: [{ id: "250", labelKey: "size250g" }] },
     { id: "p5", img: "assets/img/p1.jpg", price: null, note: null,
       name: "سيروم هيالورونيك", desc: "سيروم هيالورونيك للترطيب وامتلاء البشرة.",
-      name_en: "Hyaluronic acid serum", desc_en: "A hyaluronic serum for hydration and plumper skin." },
+      name_en: "Hyaluronic acid serum", desc_en: "A hyaluronic serum for hydration and plumper skin.",
+      sizes: [{ id: "30", labelKey: "size30ml" }] },
     { id: "p6", img: "assets/img/p6.jpg", price: null, note: null,
       name: "ليب بالم", desc: "بلسم للشفايف الجافة، ينفع طول اليوم.",
       name_en: "Lip balm", desc_en: "A balm for dry lips, for wearing all day.",
+      sizeLabelKey: "size10g",
       sizes: [{ id: "scented", labelKey: "scented" }, { id: "unscented", labelKey: "unscented" }] }
   ]
 };
