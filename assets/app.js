@@ -137,7 +137,7 @@
   }
 
   /* ---------- إنستاباي: خيار الدفع التاني بعد الكاش ---------- */
-  var INSTA = "01145257532";
+  var INSTA = "01099558025";
 
   function instaMessage() {
     var lines = [t("orderIntro")];
@@ -147,15 +147,21 @@
       lines.push("• " + pname(p) + " × " + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + " = " + money(p.price * cart[id]));
       total += p.price * cart[id];
     });
-    if (lines.length === 1) return t("instaAlone");
+    if (lines.length === 1) return t("instaAlone").replace("{num}", INSTA);
     lines.push(t("orderTotal") + money(total));
-    lines.push(t("instaLine"));
+    lines.push(t("instaLine").replace("{num}", INSTA));
     return lines.join("\n");
   }
   function updateInsta() {
     var href = waLink(instaMessage());
     Array.prototype.forEach.call(document.querySelectorAll("[data-insta-wa]"), function (a) {
       a.href = href;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-insta-num]"), function (el) {
+      el.textContent = INSTA;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (el) {
+      el.setAttribute("data-copy", INSTA);
     });
   }
   function copyText(txt, btn) {
