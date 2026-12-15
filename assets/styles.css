@@ -461,3 +461,44 @@ img{filter:sepia(.05) saturate(.94) contrast(1.03)}
 }
 
 .contact-inner .eyebrow::before{display:none}
+
+/* ================= language switch ================= */
+.header-tools{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto}
+.lang-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:.45rem .72rem;font:inherit;font-size:.76rem;line-height:1;
+  letter-spacing:.08em;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;
+}
+.lang-btn:hover{border-color:var(--ink);background:var(--paper)}
+.lang-btn svg{display:block;opacity:.75}
+.lang-btn span{font-weight:500}
+
+/* ================= English (LTR): same restraint, Latin face ================= */
+html[lang="en"] body{font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] .brand-name,html[lang="en"] blockquote{
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:0;
+}
+html[lang="en"] h1{font-size:clamp(2.5rem,5vw,4rem);line-height:1.06;margin-bottom:.4em}
+html[lang="en"] h2{font-size:clamp(1.75rem,3.1vw,2.5rem);line-height:1.16}
+html[lang="en"] h3{font-family:"Tajawal",system-ui,sans-serif;font-weight:600;font-size:1rem;line-height:1.5;letter-spacing:.005em}
+html[lang="en"] .brand-name{font-size:1.55rem}
+html[lang="en"] .brand-sub{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase}
+html[lang="en"] .eyebrow{font-size:.63rem;letter-spacing:.17em;text-transform:uppercase;font-weight:500}
+html[lang="en"] .lead{font-size:1rem;line-height:1.75;max-width:34ch}
+html[lang="en"] blockquote{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.28;font-weight:500}
+html[lang="en"] .steps li{line-height:1.6;font-size:.86rem}
+html[lang="en"] .steps li strong{font-size:.92rem;font-weight:600}
+html[lang="en"] .hero-points{letter-spacing:.01em}
+html[lang="en"] .section-nav a{font-size:.8rem;letter-spacing:.01em}
+html[lang="en"] .demo-bar{font-size:.72rem}
+html[lang="en"] .card-body h3{font-size:1rem}
+html[lang="en"] .faq-item summary{font-size:.95rem;font-weight:600}
+html[lang="en"] .faq-item p{font-size:.88rem}
+html[lang="en"] .footer-brand .brand-name{font-size:1.3rem}
+@media (max-width:620px){
+  html[lang="en"] h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+  html[lang="en"] .section-nav a{font-size:.76rem}
+  html[lang="en"] .lang-btn{font-size:.72rem;padding:.4rem .62rem}
+}
