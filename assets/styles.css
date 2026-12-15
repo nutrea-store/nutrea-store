@@ -503,3 +503,19 @@ html[lang="en"] .footer-brand .brand-name{font-size:1.3rem}
   html[lang="en"] .section-nav a{font-size:.76rem}
   html[lang="en"] .lang-btn{font-size:.72rem;padding:.4rem .62rem}
 }
+
+/* ================= طرق الدفع: كاش أساسي، إنستاباي تاني ================= */
+.pay-block{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.85rem;text-align:start}
+.pay-title{font-size:.66rem;letter-spacing:.13em;color:var(--ink-soft);margin:0 0 .5rem;text-transform:uppercase}
+.pay-row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.82rem;margin:0 0 .4rem;color:var(--ink)}
+.pay-tag{font-size:.58rem;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:.08rem .38rem;color:var(--ink-soft)}
+.pay-num{direction:ltr;unicode-bidi:embed;letter-spacing:.05em;font-weight:500}
+.pay-copy{background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 1px;font:inherit;font-size:.72rem;color:var(--ink);cursor:pointer}
+.pay-copy:hover{opacity:.7}
+.pay-wa{display:inline-flex;align-items:center;gap:.35rem;margin:.1rem 0 .45rem;font-size:.76rem;
+  border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem;color:var(--ink);background:var(--paper)}
+.pay-wa:hover{border-color:var(--ink)}
+.pay-ship{font-size:.7rem;color:var(--ink-soft);margin:0}
+.pay-block-contact{max-width:34ch;margin:1.1rem auto 0}
+html[lang="en"] .pay-title{letter-spacing:.16em}
+html[lang="en"] .pay-row{font-size:.8rem}
