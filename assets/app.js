@@ -152,6 +152,8 @@
     if (bb) {
       var items = BUNDLE_IDS.map(find).filter(Boolean);
       bb.innerHTML = '<div class="bundle-inner">' +
+        '<figure class="bundle-media"><img src="assets/img/bundle.jpg?v=1" alt="' + t("bundleAlt") + '" loading="lazy"></figure>' +
+        '<div class="bundle-body">' +
         '<p class="eyebrow">' + t("bundleEyebrow") + '</p>' +
         '<h3>' + t("bundleTitle") + '</h3>' +
         '<p class="muted">' + t("bundleDesc") + '</p>' +
@@ -171,7 +173,7 @@
         }).join("") + '</ul>' +
         '<p class="featured-price">' + t("priceSoon") + '</p>' +
         '<button class="btn btn-dark" data-bundle="1">' + t("bundleAdd") + '</button>' +
-        '</div>';
+        '</div></div>';
     }
   }
 
