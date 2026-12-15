@@ -201,6 +201,8 @@
   function renderCart() {
     var tt = totals();
     cartCount.textContent = isRTL() ? tt.count.toLocaleString("ar-EG") : String(tt.count);
+    cartCount.hidden = (tt.count === 0);
+    if (cartBtn) cartBtn.classList.toggle("has-items", tt.count > 0);
     cartTotal.textContent = tt.count === 0 ? "—" : (tt.total > 0 ? money(tt.total) : t("priceTba"));
     var ids = Object.keys(cart).filter(function (id) { return find(id) && cart[id] > 0; });
     if (!ids.length) {
@@ -475,8 +477,21 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
-    var i = indexOfId(a.getAttribute("href").slice(1));
-    if (i > -1) { e.preventDefault(); goTo(i); }
+    var target = a.getAttribute("href").slice(1);
+    var i = indexOfId(target);
+    if (i > -1) { e.preventDefault(); goTo(i); return; }
+    // هدف جوه سيكشن (زي الباكدجات): نروح للسيكشن الأول وبعدها ننزل للبلوك
+    var el = document.getElementById(target);
+    if (!el) return;
+    var owner = el.closest ? el.closest(".panel") : null;
+    var oi = owner ? indexOfId(owner.id) : -1;
+    if (oi < 0) return;
+    e.preventDefault();
+    goTo(oi);
+    setTimeout(function () {
+      var top = el.getBoundingClientRect().top - owner.getBoundingClientRect().top + owner.scrollTop - 16;
+      owner.scrollTo({ top: top, behavior: "smooth" });
+    }, 420);
   });
 
   document.addEventListener("keydown", function (e) {
