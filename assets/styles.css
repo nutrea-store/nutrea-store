@@ -459,3 +459,5 @@ img{filter:sepia(.05) saturate(.94) contrast(1.03)}
   .pager.js-ready .panel{transition:none;opacity:1}
   html{scroll-behavior:auto}
 }
+
+.contact-inner .eyebrow::before{display:none}
