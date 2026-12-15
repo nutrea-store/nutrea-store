@@ -78,8 +78,8 @@ p{margin:0 0 1em}
   position:relative;display:grid;place-items:center;
   min-height:clamp(220px,32vw,340px);
   background:
-    radial-gradient(circle at 62% 46%, #fff3cf 0 18%, #f7d95e 30%, rgba(245,210,75,.35) 42%, rgba(245,210,75,0) 52%),
-    radial-gradient(circle at 28% 76%, rgba(143,192,165,.5) 0 16%, rgba(143,192,165,0) 26%);
+    radial-gradient(circle closest-side at 52% 50%, #fff3cf 0 22%, #f7d95e 52%, rgba(245,210,75,.28) 82%, rgba(245,210,75,0) 100%),
+    radial-gradient(circle closest-side at 22% 78%, rgba(143,192,165,.45) 0 55%, rgba(143,192,165,0) 100%);
 }
 .hero-art .lemon-art{width:clamp(160px,26vw,300px);filter:drop-shadow(0 16px 24px rgba(47,107,79,.16))}
 .hero-copy{position:relative;z-index:2}
