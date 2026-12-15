@@ -103,6 +103,10 @@ p{margin:0 0 1em}
 
 .products{padding:clamp(2.4rem,5vw,4rem) 0}
 .section-head{margin-bottom:2rem;max-width:46ch}
+.products-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3.5vw,2.6rem);align-items:center;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.products-head .section-head{margin-bottom:0}
+.products-head-media{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.products-head-media img{display:block;width:100%;height:auto}
 .section-head h2{margin-bottom:.2em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.2vw,1.8rem)}
 .card{
@@ -211,6 +215,8 @@ html[dir="rtl"] .drawer.open{transform:translateX(0)}
   .hero-inner{grid-template-columns:1fr}
   .hero-media img{aspect-ratio:5/6}
   .why-inner,.about-inner{grid-template-columns:1fr}
+  .products-head{grid-template-columns:1fr;gap:1rem}
+  .products-head-media{order:-1}
   .grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:620px){
