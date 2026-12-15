@@ -110,13 +110,14 @@
   }
 
   function cardHtml(p) {
-    return '<article class="card" data-opt-group="' + p.id + '">' +
-      '<div class="card-media"><span class="badge">' + t("badge") + '</span>' +
+    return '<article class="card" data-opt-group="' + p.id + '" data-cat="' + (p.cat || "body") + '">' +
+      '<div class="card-media" data-open="' + p.id + '" role="button" tabindex="0"><span class="badge">' + t("badge") + '</span>' +
       '<img src="' + p.img + '" alt="' + pname(p) + '" loading="lazy"></div>' +
       '<div class="card-body">' +
-      '<h3>' + pname(p) + '</h3>' +
+      '<h3 data-open="' + p.id + '">' + pname(p) + '</h3>' +
       sizesBlock(p) +
       '<p class="desc">' + pdesc(p) + '</p>' +
+      '<button class="more" type="button" data-open="' + p.id + '">' + t("moreLabel") + '</button>' +
       '<div class="card-foot"><span class="price">' + (p.price == null ? t("priceSoon") : money(p.price)) +
       (p.note ? '<small>' + pnote(p) + '</small>' : '') + '</span>' +
       '<button class="add-btn" data-add="' + p.id + '" data-size="' + firstSize(p) + '">' + t("addToCart") + '</button></div>' +
@@ -138,7 +139,8 @@
 
     var fw = document.getElementById("featuredProduct");
     if (fw && hero) {
-      fw.innerHTML = '<figure class="featured-media"><span class="badge">' + t("badge") + '</span>' +
+      fw.setAttribute("data-cat", hero.cat || "body");
+      fw.innerHTML = '<figure class="featured-media" data-open="' + hero.id + '" role="button" tabindex="0"><span class="badge">' + t("badge") + '</span>' +
         '<img src="' + hero.img + '" alt="' + pname(hero) + '" loading="lazy"></figure>' +
         '<div class="featured-body" data-opt-group="' + hero.id + '">' +
         '<p class="eyebrow">' + t("featuredLabel") + '</p>' +
@@ -149,7 +151,7 @@
         (hero.note ? ' <small>' + pnote(hero) + '</small>' : '') + '</p>' +
         '<div class="featured-actions">' +
         '<button class="btn btn-dark" data-add="' + hero.id + '" data-size="' + firstSize(hero) + '">' + t("addToCart") + '</button>' +
-        '<a class="btn btn-line" href="' + waLink(t("askAbout") + " " + pname(hero)) + '" target="_blank" rel="noopener">' + t("featuredAsk") + '</a>' +
+        '<button class="btn btn-line" type="button" data-open="' + hero.id + '">' + t("moreLabel") + '</button>' +
         '</div></div>';
     }
 
@@ -187,6 +189,90 @@
       }).join("");
     }
   }
+
+  /* ---------- صفحة المنتج (شيت التفاصيل) ---------- */
+  var sheetEl = document.getElementById("productSheet");
+  var sheetBody = document.getElementById("sheetBody");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var sheetOverlay = document.getElementById("sheetOverlay");
+
+  function openSheet(id) {
+    var p = find(id); if (!p || !sheetEl) return;
+    var det = isRTL() ? (p.detail || p.detail_en) : (p.detail_en || p.detail);
+    sheetTitle.textContent = pname(p);
+    sheetBody.innerHTML =
+      '<div data-opt-group="' + p.id + '">' +
+      '<figure class="sheet-media"><img src="' + p.img + '" alt="' + pname(p) + '"></figure>' +
+      '<div class="sheet-inner">' +
+      sizesBlock(p) +
+      '<p class="sheet-short">' + pdesc(p) + '</p>' +
+      '<p class="sheet-price">' + (p.price == null ? t("priceSoon") : money(p.price)) + '</p>' +
+      (det ? '<div class="sheet-detail">' +
+        '<section><h4>' + t("pdFn") + '</h4><p>' + det.fn + '</p></section>' +
+        '<section><h4>' + t("pdWhy") + '</h4><p>' + det.why + '</p></section>' +
+        '<section><h4>' + t("pdHow") + '</h4><p>' + det.how + '</p></section>' +
+        '</div>' : '') +
+      '<button class="btn btn-dark btn-block" data-add="' + p.id + '" data-size="' + firstSize(p) + '">' + t("addToCart") + '</button>' +
+      '</div></div>';
+    sheetEl.classList.add("open");
+    sheetEl.setAttribute("aria-hidden", "false");
+    if (sheetOverlay) { sheetOverlay.hidden = false; }
+    document.body.classList.add("sheet-open");
+  }
+  function closeSheet() {
+    if (!sheetEl) return;
+    sheetEl.classList.remove("open");
+    sheetEl.setAttribute("aria-hidden", "true");
+    if (sheetOverlay) sheetOverlay.hidden = true;
+    document.body.classList.remove("sheet-open");
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var op = e.target.closest("[data-open]");
+    if (op) { e.preventDefault(); openSheet(op.getAttribute("data-open")); return; }
+    if (e.target === sheetOverlay || e.target.closest("#closeSheet")) { closeSheet(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeSheet();
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-open]")) {
+      e.preventDefault(); openSheet(e.target.getAttribute("data-open"));
+    }
+  });
+
+  /* ---------- فلاتر الكتالوج ---------- */
+  var CATS = { p1: "body", p2: "body", p3: "body", p4: "body", p5: "face", p6: "face" };
+  var currentFilter = "all";
+  function applyFilter(cat) {
+    currentFilter = cat || "all";
+    var fw = document.getElementById("featuredProduct");
+    var gridEl = document.getElementById("productGrid");
+    var bundlesEl = document.getElementById("bundles");
+    var label = document.querySelector(".support-label");
+    var showAll = currentFilter === "all";
+    var showBundles = showAll || currentFilter === "bundles";
+    if (bundlesEl) bundlesEl.hidden = !showBundles;
+    if (gridEl) gridEl.hidden = currentFilter === "bundles";
+    if (label) label.hidden = currentFilter === "bundles";
+    if (fw) fw.hidden = !(showAll || currentFilter === "body");
+    if (gridEl) {
+      Array.prototype.forEach.call(gridEl.querySelectorAll(".card"), function (c) {
+        var pid = c.getAttribute("data-opt-group");
+        var cat2 = CATS[pid] || "body";
+        c.hidden = !(showAll || cat2 === currentFilter);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#catalogFilters .chip"), function (b) {
+      var on = b.getAttribute("data-filter") === currentFilter;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var chip = e.target.closest("#catalogFilters .chip");
+    if (!chip) return;
+    applyFilter(chip.getAttribute("data-filter"));
+  });
 
   /* ---------- السلة ---------- */
   function totals() {
