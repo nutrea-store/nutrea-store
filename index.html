@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=23">
+<link rel="stylesheet" href="assets/styles.css?v=24">
 <link rel="icon" href="assets/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 </head>
@@ -118,12 +118,18 @@
       <div class="products-head">
         <div class="section-head">
           <p class="eyebrow" data-i18n="prodEyebrow">المجموعة</p>
-          <h2 data-i18n="prodTitle">المنتجات</h2>
-          <p class="muted" data-i18n="prodMuted">أسعار مؤقتة للعرض بس، لحد ما توصل القايمة النهائية.</p>
+          <h2 data-i18n="prodTitle">تشكيلة Nutréa للعناية اليومية</h2>
+          <p class="muted" data-i18n="prodMuted">ستة منتجات أساسية بتكمّل بعض، بتركيبات واضحة وملمس مريح على البشرة — اختار اللي يناسب روتينك أو ابدأ بباكدج متكامل.</p>
         </div>
         <figure class="products-head-media">
           <img src="assets/img/lineup.jpg" data-i18n-alt="prodHeadAlt" alt="تشكيلة نوتريا: بودي باتر وسكراب ولوشن وليب بالم وميست وسيروم هيالورونيك" width="1152" height="864" loading="lazy">
         </figure>
+      </div>
+      <div class="filters" id="catalogFilters">
+        <button class="chip active" type="button" data-filter="all" data-i18n="filterAll">الكل</button>
+        <button class="chip" type="button" data-filter="body" data-i18n="filterBody">العناية بالجسم</button>
+        <button class="chip" type="button" data-filter="face" data-i18n="filterFace">العناية بالوجه والشفايف</button>
+        <button class="chip" type="button" data-filter="bundles" data-i18n="filterBundles">الباكدجات</button>
       </div>
       <article class="featured" id="featuredProduct"></article>
       <p class="support-label" data-i18n="supportLabel">باقي المجموعة</p>
@@ -275,6 +281,15 @@
 
 <div class="pager-dots" id="pagerDots" data-i18n-aria="navAria" aria-label="أقسام الصفحة"></div>
 
+<div class="sheet-overlay" id="sheetOverlay" hidden></div>
+<aside class="sheet" id="productSheet" aria-hidden="true" data-i18n-aria="sheetAria" aria-label="تفاصيل المنتج">
+  <div class="sheet-head">
+    <h2 id="sheetTitle"></h2>
+    <button class="icon-btn" id="closeSheet" data-i18n-aria="cartClose" aria-label="إغلاق">&times;</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
 <div class="drawer-overlay" id="overlay" hidden></div>
 <aside class="drawer" id="cartDrawer" aria-hidden="true" data-i18n-aria="cartAria" aria-label="السلة">
   <div class="drawer-head">
@@ -301,8 +316,8 @@
   </div>
 </aside>
 
-<script src="assets/products.js?v=15"></script>
-<script src="assets/i18n.js?v=20"></script>
-<script src="assets/app.js?v=19"></script>
+<script src="assets/products.js?v=16"></script>
+<script src="assets/i18n.js?v=21"></script>
+<script src="assets/app.js?v=20"></script>
 </body>
 </html>
