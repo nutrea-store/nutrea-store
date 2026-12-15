@@ -110,8 +110,8 @@ window.I18N = {
     payCopied: "تم النسخ",
     payInstaCta: "أرسل التحويل على واتساب",
     payShip: "الطلب بيتشحن بعد تأكيد التحويل.",
-    instaLine: "بعت التحويل على إنستاباي على الرقم 01145257532، وهبعت صورة التحويل هنا.",
-    instaAlone: "أهلاً، عايز أحوّل على إنستاباي. الرقم 01145257532."
+    instaLine: "بعت التحويل على إنستاباي على الرقم {num}، وهبعت صورة التحويل هنا.",
+    instaAlone: "أهلاً، عايز أحوّل على إنستاباي. الرقم {num}."
   },
   en: {
     pageTitle: "Nutréa — Skincare, backed by science",
@@ -223,7 +223,7 @@ window.I18N = {
     payCopied: "Copied",
     payInstaCta: "Send the transfer on WhatsApp",
     payShip: "Your order ships once the transfer is confirmed.",
-    instaLine: "I have sent the InstaPay transfer to 01145257532 and I will send the screenshot here.",
-    instaAlone: "Hello, I would like to pay by InstaPay. The number is 01145257532."
+    instaLine: "I have sent the InstaPay transfer to {num} and I will send the screenshot here.",
+    instaAlone: "Hello, I would like to pay by InstaPay. The number is {num}."
   }
 };
