@@ -27,9 +27,10 @@
       <span class="brand-sub">نوتريا</span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">
-      <a href="#products">المنتجات</a>
       <a href="#why">ليه نوتريا</a>
-      <a href="#about">عننا</a>
+      <a href="#products">المنتجات</a>
+      <a href="#how">طريقة الاستخدام</a>
+      <a href="#faq">أسئلة</a>
       <a href="#contact">تواصل</a>
     </nav>
     <button class="cart-btn" id="cartBtn" aria-label="السلة">
@@ -39,7 +40,9 @@
   </div>
 </header>
 
-<main>
+<main id="home">
+
+  <!-- ١. الهيرو -->
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
@@ -48,7 +51,7 @@
         <p class="lead">روتين قصير ومكونات مختارة، معمول في مصر ومتجرّب على بشرة حقيقية. تلات خطوات الصبح، وتلات بالليل، وبس.</p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#products">اشتري دلوقتي</a>
-          <a class="btn btn-line" href="#why">اعرف الروتين</a>
+          <a class="btn btn-line" href="#how">اعرف الروتين</a>
         </div>
         <ul class="hero-points">
           <li>توصيل لكل المحافظات</li>
@@ -71,6 +74,38 @@
     </div>
   </section>
 
+  <!-- ٢. ليه نوتريا -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <figure class="why-media">
+        <img src="assets/img/about.jpg" alt="روتين العناية بالبشرة في ضوء الصباح" width="960" height="720" loading="lazy">
+      </figure>
+      <div class="why-inner">
+        <div class="why-head">
+          <p class="eyebrow light">ليه نوتريا</p>
+          <h2>بدأنا بسؤال واحد</h2>
+          <p>ليه البشرة محتاجة عشر منتجات عشان تبان مرتاحة؟ بدأنا بثلاثة، وبنضيف بس لما يكون ليه لازمة حقيقية.</p>
+          <p>بنقول اللي في العلبة، وبنسيب النتيجة للوقت. مفيش مكونات مخفية ومفيش كلام زيادة.</p>
+        </div>
+        <div class="why-grid">
+          <article>
+            <h3>تركيبات بسيطة</h3>
+            <p>كل منتج بمكونات أقل، ووظيفة واحدة واضحة، عشان تعرف إيه اللي بتستخدمه وليه.</p>
+          </article>
+          <article>
+            <h3>مختبر على البشرة</h3>
+            <p>كل دفعة بتتجرب قبل ما تنزل، وبنكتب أي تحذير على العلبة مباشرة.</p>
+          </article>
+          <article>
+            <h3>روتين قصير</h3>
+            <p>غسول، سيروم، مرطب. تلات خطوات كفاية، والزيادة مش دايماً أحسن.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٣. المنتجات -->
   <section class="products" id="products">
     <div class="wrap">
       <div class="products-head">
@@ -87,46 +122,39 @@
     </div>
   </section>
 
-  <section class="why" id="why">
-    <div class="wrap why-inner">
-      <div class="why-head">
-        <p class="eyebrow light">فلسفتنا</p>
-        <h2>عناية واضحة،<br>بدون وعود كبيرة</h2>
-        <p>بنقول اللي في العلبة، وبنسيب النتيجة للوقت. مفيش مكونات مخفية ومفيش كلام زيادة.</p>
+  <!-- ٤. طريقة الاستخدام -->
+  <section class="routine" id="how">
+    <div class="wrap">
+      <div class="routine-head section-head">
+        <p class="eyebrow">الروتين</p>
+        <h2>طريقة الاستخدام</h2>
+        <p class="muted">دقيقتين الصبح ودقيقتين بالليل. الترتيب هو اللي بيفرق، مش عدد المنتجات.</p>
       </div>
-      <div class="why-grid">
-        <article>
-          <h3>تركيبات بسيطة</h3>
-          <p>كل منتج بمكونات أقل، ووظيفة واحدة واضحة، عشان تعرف إيه اللي بتستخدمه وليه.</p>
+      <div class="routine-grid">
+        <article class="routine-card">
+          <h3>الصبح</h3>
+          <ol class="steps">
+            <li><span class="step-n">١</span><strong>غسول لطيف</strong>غسلة خفيفة بمية فاترة، من غير فرك.</li>
+            <li><span class="step-n">٢</span><strong>سيروم فيتامين سي</strong>٣ نقط على بشرة جافة، واستنى دقيقة قبل اللي بعده.</li>
+            <li><span class="step-n">٣</span><strong>كريم مرطب</strong>طبقة رقيقة على الوش والرقبة.</li>
+            <li><span class="step-n">٤</span><strong>واقي شمس SPF 50</strong>آخر خطوة، وكل صبح حتى لو الدنيا مغيمة.</li>
+          </ol>
         </article>
-        <article>
-          <h3>مختبر على البشرة</h3>
-          <p>كل دفعة بتتجرب قبل ما تنزل، وبنكتب أي تحذير على العلبة مباشرة.</p>
-        </article>
-        <article>
-          <h3>روتين قصير</h3>
-          <p>غسول، سيروم، مرطب. تلات خطوات كفاية، والزيادة مش دايماً أحسن.</p>
+        <article class="routine-card">
+          <h3>بالليل</h3>
+          <ol class="steps">
+            <li><span class="step-n">١</span><strong>غسول لطيف</strong>نفس الغسول، عشان يشيل واقي الشمس والتراب.</li>
+            <li><span class="step-n">٢</span><strong>ماسك ليلي</strong>مرة أو مرتين في الأسبوع، مش كل يوم.</li>
+            <li><span class="step-n">٣</span><strong>كريم مرطب</strong>تقفل الترطيب قبل النوم.</li>
+          </ol>
         </article>
       </div>
+      <p class="small muted routine-note">الخطوات دي متظبطة على المنتجات اللي فوق، وبتتغير مع القايمة النهائية.</p>
     </div>
   </section>
 
-  <section class="about" id="about">
-    <div class="wrap about-inner">
-      <figure class="about-media">
-        <img src="assets/img/about.jpg" alt="روتين العناية بالبشرة في ضوء الصباح" width="960" height="720" loading="lazy">
-      </figure>
-      <div class="about-copy">
-        <p class="eyebrow">عن نوتريا</p>
-        <h2>بدأنا بسؤال واحد</h2>
-        <p>ليه البشرة محتاجة عشر منتجات عشان تبان مرتاحة؟ بدأنا بثلاثة، وبنضيف بس لما يكون ليه لازمة حقيقية.</p>
-        <p>كل حاجة بتتعمل على دفعات صغيرة، وبنكتب المكونات كاملة على العلبة والموقع.</p>
-        <a class="link-arrow" href="#products">اتفرج على المجموعة ←</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="quote">
+  <!-- ٥. رأي عميل -->
+  <section class="quote" id="quote">
     <div class="wrap">
       <figure class="quote-media"><img src="assets/img/social.jpg" alt="ضحكة صافية وبشرة نضرة" width="1200" height="800" loading="lazy"></figure>
       <blockquote>«أول مرة أحس إن روتيني مش محتاج أكتر من دقيقتين.»</blockquote>
@@ -134,6 +162,44 @@
     </div>
   </section>
 
+  <!-- ٦. أسئلة -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">قبل ما تطلب</p>
+        <h2>أسئلة شائعة</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>إزاي أطلب؟</summary>
+          <p>اختار المنتجات اللي عايزها، افتح السلة، واضغط «أكمل الطلب على واتساب». الرسالة بتتفتح جاهزة فيها المنتجات والإجمالي، تبعتلها وهنأكد الطلب معاك على نفس المحادثة.</p>
+        </details>
+        <details class="faq-item">
+          <summary>في دفع أونلاين على الموقع؟</summary>
+          <p>لأ. مفيش أي دفع على الموقع، والطلب بيتم على واتساب والدفع عند الاستلام.</p>
+        </details>
+        <details class="faq-item">
+          <summary>التوصيل بياخد قد إيه؟</summary>
+          <p>من يوم لثلاثة أيام عمل في القاهرة والجيزة، ومن يومين لأربعة أيام للمحافظات. المدة دي مؤقتة لحد ما نتأكد من شركة الشحن.</p>
+        </details>
+        <details class="faq-item">
+          <summary>بتوصلوا لكل المحافظات؟</summary>
+          <p>أيوه، لكل محافظات مصر. مصاريف التوصيل بتتحدد معاك على واتساب قبل ما نأكد الطلب.</p>
+        </details>
+        <details class="faq-item">
+          <summary>لو المنتج مش مناسب؟</summary>
+          <p>استبدال خلال ١٤ يوم من الاستلام لو العلبة لسه مقفولة زي ما وصلت. كلمنا على واتساب وهنرتبها.</p>
+        </details>
+        <details class="faq-item">
+          <summary>بشرتي حساسة، أبدأ بإيه؟</summary>
+          <p>ابعتلنا نوع بشرتك على واتساب وهنقترحلك أقل عدد منتجات تبدأ بيه. الأفضل تجرب حاجة واحدة كل مرة وتستنى أسبوعين قبل ما تضيف التانية.</p>
+        </details>
+      </div>
+      <p class="small muted faq-note">الأسعار والمدد المكتوبة هنا مؤقتة، وبتتأكد مع المورد قبل أول طلب حقيقي.</p>
+    </div>
+  </section>
+
+  <!-- ٧. تواصل واتساب -->
   <section class="contact" id="contact">
     <div class="wrap contact-inner">
       <p class="eyebrow">محتاج مساعدة؟</p>
