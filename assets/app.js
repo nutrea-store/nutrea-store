@@ -120,6 +120,11 @@
   });
 
   contactBtn.href = waLink("أهلاً، عايز أسأل عن منتجات Nutréa");
+  var waNumber = document.getElementById("waNumber");
+  if (waNumber) {
+    waNumber.href = waLink("أهلاً، عايز أسأل عن منتجات Nutréa");
+    waNumber.textContent = "0" + String(shop.whatsapp).replace(/^20/, "");
+  }
   document.getElementById("year").textContent = new Date().getFullYear();
 
   renderProducts();
