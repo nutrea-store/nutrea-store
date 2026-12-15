@@ -730,3 +730,8 @@ html[dir="rtl"] .sheet{transform:translateX(-105%)}
 .sheet-detail h4{margin:0 0 .25rem;font-size:.76rem;letter-spacing:.04em;color:var(--green);font-weight:700}
 .sheet-detail p{margin:0;font-size:.86rem;line-height:1.9;color:var(--ink-soft)}
 body.sheet-open{overflow:hidden}
+
+/* الفلاتر: تلتف في سطرين بدل ما تتقص */
+.filters{flex-wrap:wrap;overflow:visible}
+/* الشيت في العربي: لازم يفتح فعلاً (قاعدة RTL كانت بتغلب .open) */
+html[dir="rtl"] .sheet.open{transform:translateX(0)}
