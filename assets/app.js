@@ -39,9 +39,24 @@
   function save(c) { try { localStorage.setItem(CKEY, JSON.stringify(c)); } catch (e) {} }
   var cart = load();
 
+  function splitKey(key) {
+    var parts = String(key).split("::");
+    return { id: parts[0], size: parts[1] || null };
+  }
   function find(id) {
-    for (var i = 0; i < shop.products.length; i++) if (shop.products[i].id === id) return shop.products[i];
+    var base = splitKey(id).id;
+    for (var i = 0; i < shop.products.length; i++) if (shop.products[i].id === base) return shop.products[i];
     return null;
+  }
+  function sizeLabel(p, size) {
+    if (!size || !p || !p.sizes) return "";
+    for (var i = 0; i < p.sizes.length; i++) if (p.sizes[i].id === size) return t(p.sizes[i].labelKey);
+    return "";
+  }
+  function lineName(key) {
+    var p = find(key); if (!p) return "";
+    var lab = sizeLabel(p, splitKey(key).size);
+    return lab ? (pname(p) + " · " + lab) : pname(p);
   }
 
   /* ---------- النصوص الثابتة ---------- */
@@ -81,9 +96,12 @@
       '<div class="card-body">' +
       '<h3>' + pname(p) + '</h3>' +
       '<p class="desc">' + pdesc(p) + '</p>' +
+      (p.sizes ? '<div class="sizes">' + p.sizes.map(function (sz, i) {
+        return '<button type="button" class="size-opt' + (i === 0 ? ' active' : '') + '" data-size-opt="' + p.id + '" data-size="' + sz.id + '">' + t(sz.labelKey) + '</button>';
+      }).join("") + '</div>' : '') +
       '<div class="card-foot"><span class="price">' + (p.price == null ? t("priceSoon") : money(p.price)) +
       (p.note ? '<small>' + pnote(p) + '</small>' : '') + '</span>' +
-      '<button class="add-btn" data-add="' + p.id + '">' + t("addToCart") + '</button></div>' +
+      '<button class="add-btn" data-add="' + p.id + '"' + (p.sizes ? ' data-size="' + p.sizes[0].id + '"' : '') + '>' + t("addToCart") + '</button></div>' +
       '</div></article>';
   }
 
@@ -151,7 +169,7 @@
       var p = find(id);
       return '<div class="line">' +
         '<div class="line-thumb"><img src="' + p.img + '" alt=""></div>' +
-        '<div class="line-info"><strong>' + pname(p) + '</strong><span class="lp">' + (p.price == null ? t("priceSoon") : money(p.price)) + '</span>' +
+        '<div class="line-info"><strong>' + lineName(id) + '</strong><span class="lp">' + (p.price == null ? t("priceSoon") : money(p.price)) + '</span>' +
         '<div class="qty"><button data-dec="' + id + '" aria-label="' + t("dec") + '">−</button>' +
         '<span>' + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + '</span>' +
         '<button data-inc="' + id + '" aria-label="' + t("inc") + '">+</button></div></div></div>';
@@ -183,7 +201,7 @@
     Object.keys(cart).forEach(function (id) {
       var p = find(id); if (!p) return;
       var q = isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id];
-      lines.push("• " + pname(p) + " × " + q + (p.price != null ? " = " + money(p.price * cart[id]) : ""));
+      lines.push("• " + lineName(id) + " × " + q + (p.price != null ? " = " + money(p.price * cart[id]) : ""));
       if (p.price != null) total += p.price * cart[id];
     });
     if (lines.length === 1) return null;
@@ -253,9 +271,21 @@
 
   document.addEventListener("click", function (e) {
     if (!e.target.closest) return;
+    var opt = e.target.closest("[data-size-opt]");
+    if (opt) {
+      var card = opt.closest(".card");
+      Array.prototype.forEach.call(card.querySelectorAll("[data-size-opt]"), function (o) {
+        o.classList.toggle("active", o === opt);
+      });
+      var addBtn = card.querySelector("[data-add]");
+      if (addBtn) addBtn.setAttribute("data-size", opt.getAttribute("data-size"));
+      return;
+    }
     var btn = e.target.closest("[data-add]");
     if (btn) {
-      var id = btn.getAttribute("data-add");
+      var pid = btn.getAttribute("data-add");
+      var size = btn.getAttribute("data-size");
+      var id = size ? (pid + "::" + size) : pid;
       cart[id] = (cart[id] || 0) + 1;
       save(cart); renderCart(); openCart();
       return;
