@@ -157,7 +157,7 @@ p{margin:0 0 1em}
 .about{padding:clamp(2.6rem,6vw,4.5rem) 0}
 .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.5rem);align-items:center}
 .about-media{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.about-media img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.about-media img{display:block;width:100%;height:auto}
 .about-copy p{color:var(--ink-soft);font-weight:300}
 .link-arrow{display:inline-block;margin-top:.4rem;border-bottom:1px solid var(--ink);padding-bottom:2px;font-size:.9rem}
 
@@ -167,6 +167,8 @@ p{margin:0 0 1em}
   margin:0 auto 1rem;max-width:30ch;line-height:1.5;
 }
 .quote-by{font-size:.82rem;color:var(--ink-soft);margin:0}
+.quote-media{max-width:52rem;margin:0 auto clamp(1.5rem,3vw,2.3rem);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.quote-media img{display:block;width:100%;height:auto}
 
 .contact{background:var(--cream-2);border-top:1px solid var(--line);padding:clamp(2.4rem,5vw,4rem) 0}
 .contact-inner{text-align:center;max-width:46ch;margin-inline:auto}
