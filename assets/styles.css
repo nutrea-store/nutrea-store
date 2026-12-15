@@ -742,3 +742,19 @@ html[dir="rtl"] .sheet.open{transform:translateX(0)}
   .section-nav a,
   html[lang="en"] .section-nav a{font-size:.7rem;padding:.45rem .45rem}
 }
+
+/* ===================== طريقة الاستخدام: قايمة منتجات بخطواتها ===================== */
+.how-list{list-style:none;margin:0 0 1.5rem;padding:0}
+.how-list li{border-top:1px solid var(--line);padding:.85rem 0 0;margin-bottom:.85rem}
+.how-list li:first-child{border-top:0;padding-top:0}
+.how-list li:last-child{margin-bottom:0}
+.how-list strong{
+  display:block;font-family:"Tajawal",system-ui,sans-serif;font-weight:700;
+  font-size:.95rem;line-height:1.5;color:var(--ink);margin-bottom:.15rem;
+}
+.how-list span{display:block;font-size:.9rem;line-height:1.85;color:var(--ink-soft)}
+html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
+@media (min-width:900px){
+  .how-list{columns:2;column-gap:clamp(1.5rem,3vw,2.6rem)}
+  .how-list li{break-inside:avoid}
+}
