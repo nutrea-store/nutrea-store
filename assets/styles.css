@@ -235,3 +235,56 @@ html[dir="rtl"] .drawer.open{transform:translateX(0)}
   .hero-points{font-size:.8rem}
   .footer-inner{justify-content:center;text-align:center}
 }
+
+/* ---- ٢. ليه نوتريا: صورة القسم جوه السيكشن الغامق ---- */
+.why-media{margin:0 0 clamp(2rem,4vw,3rem);border-radius:var(--radius);overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.why-media img{display:block;width:100%;height:auto}
+.why-head p+p{margin-top:-.3em}
+
+/* ---- ٤. طريقة الاستخدام ---- */
+.routine{background:var(--paper);border-block:1px solid var(--line);padding:clamp(2.4rem,5vw,4rem) 0}
+.routine-head{max-width:48ch}
+.routine-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.6vw,2rem)}
+.routine-card{
+  background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.1rem,2.6vw,1.9rem);
+}
+.routine-card h3{margin-bottom:1.1rem;font-size:1.3rem}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{
+  position:relative;padding-inline-start:2.5rem;margin:0 0 1rem;
+  font-size:.88rem;color:var(--ink-soft);font-weight:300;line-height:1.6;
+}
+.steps li:last-child{margin-bottom:0}
+.steps li strong{display:block;color:var(--ink);font-weight:500;font-size:.95rem;margin-bottom:.1rem}
+.step-n{
+  position:absolute;inset-inline-start:0;top:.1rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--sand);color:#5b4a38;display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:500;
+}
+.routine-note{margin:clamp(1.2rem,2.5vw,1.8rem) 0 0}
+
+/* ---- ٦. أسئلة شائعة ---- */
+.faq{padding:clamp(2.4rem,5vw,4rem) 0}
+.faq-list{max-width:56rem;border-bottom:1px solid var(--line)}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.05rem 0;font-size:.98rem;font-weight:500;color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:var(--gold);font-size:1.25rem;line-height:1;flex:none}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:0 0 1.1rem;color:var(--ink-soft);font-weight:300;font-size:.9rem;max-width:62ch}
+.faq-note{margin:1.4rem 0 0}
+
+@media (max-width:900px){
+  .routine-grid{grid-template-columns:1fr}
+  .why-media{border-radius:12px}
+}
+@media (max-width:620px){
+  .routine-card h3{font-size:1.15rem}
+  .steps li{font-size:.84rem;padding-inline-start:2.3rem}
+  .faq-item summary{font-size:.92rem;padding:.95rem 0}
+  .faq-item p{font-size:.86rem}
+}
