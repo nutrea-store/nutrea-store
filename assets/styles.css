@@ -681,3 +681,12 @@ html[lang="en"] .faq-group{font-size:.78rem;letter-spacing:.12em;text-transform:
   .faq-item summary{font-size:.87rem;padding:.8rem .9rem}
   .faq-item p{font-size:.82rem;padding:0 .9rem .85rem}
 }
+
+/* الناف: الأربع أزرار تدخل في عرض الموبايل من غير قص */
+@media (max-width:620px){
+  .section-nav{gap:.3rem}
+  .section-nav a{font-size:.8rem;padding:.6rem .7rem}
+}
+@media (max-width:380px){
+  .section-nav a{font-size:.76rem;padding:.55rem .58rem}
+}
