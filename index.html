@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=29">
+<link rel="stylesheet" href="assets/styles.css?v=30">
 <link rel="icon" href="assets/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 </head>
 <body>
 
 <div class="demo-bar" role="status">
-  <span data-i18n="demoBar">إطلاق Nutréa — الدفع عند الاستلام لمعظم المحافظات + تحويل عبر InstaPay</span>
+  <span class="bar-sep" aria-hidden="true"></span><span class="bar-msg" id="barMsg">إطلاق Nutréa — الدفع عند الاستلام لمعظم المحافظات + تحويل عبر InstaPay</span>
 </div>
 
 <header class="site-header" id="top">
@@ -278,6 +278,8 @@
   </div>
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
+    <div class="total-row sub-row" id="subtotalRow" hidden><span data-i18n="cartSubtotal">الإجمالي الفرعي</span><strong id="cartSubtotal"></strong></div>
+    <div class="total-row sub-row discount-row" id="discountRow" hidden><span id="discountLabel"></span><strong id="discountAmount"></strong></div>
     <div class="total-row"><span data-i18n="cartTotal">الإجمالي</span><strong id="cartTotal">0</strong></div>
     <div class="pay-choice" id="payChoice">
       <p class="pay-choice-label" data-i18n="payChoose">طريقة الدفع</p>
@@ -303,8 +305,8 @@
   </div>
 </aside>
 
-<script src="assets/products.js?v=17"></script>
-<script src="assets/i18n.js?v=26"></script>
-<script src="assets/app.js?v=22"></script>
+<script src="assets/products.js?v=19"></script>
+<script src="assets/i18n.js?v=28"></script>
+<script src="assets/app.js?v=24"></script>
 </body>
 </html>
