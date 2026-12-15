@@ -4,8 +4,11 @@
    detail = الوصف التفصيلي اللي بيفتح جوه صفحة المنتج. */
 window.SHOP = {
   whatsapp: "201099558025",        // رقم المتجر بكود الدولة بدون + (01099558025)
-  /* خصم أول طلب: النسبة المئوية هنا وبس. null = مفيش خصم، ومفيش أي كلام عن خصم في الموقع. */
-  firstOrderPercent: 10,
+  /* العروض: القيمتين هنا وبس. null = العرض مقفول، ومفيش أي كلام عنه في الموقع. */
+  offers: {
+    firstOrderPercent: 10,     // خصم أول أوردر بالنسبة المئوية
+    freeShippingOver: 800      // شحن مجاني للأوردر فوق المبلغ ده (قبل الخصم)
+  },
   products: [
     { id: "p1", cat: "body", img: "assets/img/p2.jpg", price: null, note: null,
       name: "بودي باتر مخفوقة", name_en: "Whipped body butter",
