@@ -347,7 +347,7 @@ main.pager::-webkit-scrollbar{display:none}
   flex:0 0 100%;width:100%;height:100%;
   overflow-y:auto;overflow-x:hidden;
   scroll-snap-align:start;scroll-snap-stop:always;
-  padding-bottom:2.9rem;
+  padding-bottom:3.3rem;
   -webkit-overflow-scrolling:touch;
 }
 .panel.quote{display:flex;flex-direction:column;justify-content:center}
@@ -357,16 +357,16 @@ main.pager::-webkit-scrollbar{display:none}
 
 /* ===================== dots ===================== */
 .pager-dots{
-  position:fixed;bottom:9px;left:50%;transform:translateX(-50%);z-index:35;
-  display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;
+  position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:35;
+  display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;
   background:rgba(247,241,232,.92);border:1px solid var(--line);
   backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(42,35,32,.08);
 }
 .pager-dots .dot{
-  width:6px;height:6px;padding:0;border:0;border-radius:999px;
+  width:5px;height:5px;padding:0;border:0;border-radius:999px;
   background:#cdbfab;cursor:pointer;transition:width .2s ease,background .2s ease;
 }
-.pager-dots .dot.active{width:18px;background:var(--ink)}
+.pager-dots .dot.active{width:15px;background:var(--ink)}
 
 /* ===================== footer + social ===================== */
 .panel .site-footer{border-top:1px solid var(--line);padding:1.2rem 0 .9rem}
