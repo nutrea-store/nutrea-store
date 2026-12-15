@@ -82,7 +82,8 @@
         '<div class="card-body">' +
         '<h3>' + pname(p) + '</h3>' +
         '<p class="desc">' + pdesc(p) + '</p>' +
-        '<div class="card-foot"><span class="price">' + money(p.price) + '<small>' + pnote(p) + '</small></span>' +
+        '<div class="card-foot"><span class="price">' + (p.price == null ? t("priceSoon") : money(p.price)) +
+        (p.note ? '<small>' + pnote(p) + '</small>' : '') + '</span>' +
         '<button class="add-btn" data-add="' + p.id + '">' + t("addToCart") + '</button></div>' +
         '</div></article>';
     }).join("");
@@ -93,14 +94,15 @@
     var count = 0, total = 0;
     Object.keys(cart).forEach(function (id) {
       var p = find(id); if (!p) return;
-      count += cart[id]; total += p.price * cart[id];
+      count += cart[id];
+      if (p.price != null) total += p.price * cart[id];
     });
     return { count: count, total: total };
   }
   function renderCart() {
     var tt = totals();
     cartCount.textContent = isRTL() ? tt.count.toLocaleString("ar-EG") : String(tt.count);
-    cartTotal.textContent = money(tt.total);
+    cartTotal.textContent = tt.count === 0 ? "—" : (tt.total > 0 ? money(tt.total) : t("priceTba"));
     var ids = Object.keys(cart).filter(function (id) { return find(id) && cart[id] > 0; });
     if (!ids.length) {
       cartItems.innerHTML = '<p class="empty">' + t("cartEmpty") + '</p>';
@@ -113,7 +115,7 @@
       var p = find(id);
       return '<div class="line">' +
         '<div class="line-thumb"><img src="' + p.img + '" alt=""></div>' +
-        '<div class="line-info"><strong>' + pname(p) + '</strong><span class="lp">' + money(p.price) + '</span>' +
+        '<div class="line-info"><strong>' + pname(p) + '</strong><span class="lp">' + (p.price == null ? t("priceSoon") : money(p.price)) + '</span>' +
         '<div class="qty"><button data-dec="' + id + '" aria-label="' + t("dec") + '">−</button>' +
         '<span>' + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + '</span>' +
         '<button data-inc="' + id + '" aria-label="' + t("inc") + '">+</button></div></div></div>';
@@ -139,16 +141,22 @@
   /* ---------- إنستاباي: خيار الدفع التاني بعد الكاش ---------- */
   var INSTA = "01099558025";
 
-  function instaMessage() {
+  function orderLines() {
     var lines = [t("orderIntro")];
     var total = 0;
     Object.keys(cart).forEach(function (id) {
       var p = find(id); if (!p) return;
-      lines.push("• " + pname(p) + " × " + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + " = " + money(p.price * cart[id]));
-      total += p.price * cart[id];
+      var q = isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id];
+      lines.push("• " + pname(p) + " × " + q + (p.price != null ? " = " + money(p.price * cart[id]) : ""));
+      if (p.price != null) total += p.price * cart[id];
     });
-    if (lines.length === 1) return t("instaAlone").replace("{num}", INSTA);
-    lines.push(t("orderTotal") + money(total));
+    if (lines.length === 1) return null;
+    lines.push(total > 0 ? (t("orderTotal") + money(total)) : t("priceNote"));
+    return lines;
+  }
+  function instaMessage() {
+    var lines = orderLines();
+    if (!lines) return t("instaAlone").replace("{num}", INSTA);
     lines.push(t("instaLine").replace("{num}", INSTA));
     return lines.join("\n");
   }
@@ -227,15 +235,8 @@
 
   checkoutBtn.addEventListener("click", function (e) {
     e.preventDefault();
-    var lines = [t("orderIntro")];
-    var total = 0;
-    Object.keys(cart).forEach(function (id) {
-      var p = find(id); if (!p) return;
-      lines.push("• " + pname(p) + " × " + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + " = " + money(p.price * cart[id]));
-      total += p.price * cart[id];
-    });
-    if (lines.length === 1) return;
-    lines.push(t("orderTotal") + money(total));
+    var lines = orderLines();
+    if (!lines) return;
     window.open(waLink(lines.join("\n")), "_blank");
   });
 
