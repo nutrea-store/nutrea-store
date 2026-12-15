@@ -1,26 +1,26 @@
-/* بيانات المتجر — كل حاجة هنا مؤقتة وبتتغير بسهولة.
-   عشان تضيف منتج: انسخ عنصر واحد وعدّل الاسم والسعر والصورة والوصف.
-   كل منتج ليه نسخة عربية (name/desc/note) ونسخة إنجليزية (name_en/desc_en/note_en). */
+/* بيانات المتجر — الأسماء حقيقية، والمقاسات والأسعار لسه موصلتش.
+   عشان تضيف سعر: حط رقم في price (مثال 250) وحط المقاس في note.
+   لو price فاضل (null) الكارت بيقول "السعر قريباً" بدل ما يخترع رقم. */
 window.SHOP = {
   whatsapp: "201099558025",        // رقم المتجر بكود الدولة بدون + (01099558025)
   products: [
-    { id: "p1", img: "assets/img/p1.jpg", price: 250,
-      name: "سيروم فيتامين سي", desc: "سيروم مركّز للبشرة الباهتة (وصف مؤقت).", note: "٣٠ مل",
-      name_en: "Vitamin C serum", desc_en: "A concentrated serum for dull skin (sample copy).", note_en: "30 ml" },
-    { id: "p2", img: "assets/img/p2.jpg", price: 180,
-      name: "كريم مرطب بالليمون", desc: "ترطيب خفيف بريحة الليمون (وصف مؤقت).", note: "٥٠ مل",
-      name_en: "Lemon moisturiser", desc_en: "Light hydration with a lemon note (sample copy).", note_en: "50 ml" },
-    { id: "p3", img: "assets/img/p3.jpg", price: 150,
-      name: "غسول لطيف", desc: "غسول يومي مناسب لكل أنواع البشرة (وصف مؤقت).", note: "٢٠٠ مل",
-      name_en: "Gentle cleanser", desc_en: "An everyday wash for every skin type (sample copy).", note_en: "200 ml" },
-    { id: "p4", img: "assets/img/p4.jpg", price: 140,
-      name: "تونر مهدئ", desc: "توازن للبشرة بعد الغسيل (وصف مؤقت).", note: "١٥٠ مل",
-      name_en: "Calming toner", desc_en: "Balance after cleansing (sample copy).", note_en: "150 ml" },
-    { id: "p5", img: "assets/img/p5.jpg", price: 200,
-      name: "ماسك ليلي", desc: "ماسك بيتحط قبل النوم (وصف مؤقت).", note: "٧٥ مل",
-      name_en: "Night mask", desc_en: "A mask you put on before bed (sample copy).", note_en: "75 ml" },
-    { id: "p6", img: "assets/img/p6.jpg", price: 320,
-      name: "واقي شمس SPF 50", desc: "حماية يومية من الشمس (وصف مؤقت).", note: "٥٠ مل",
-      name_en: "Sunscreen SPF 50", desc_en: "Daily sun protection (sample copy).", note_en: "50 ml" }
+    { id: "p1", img: "assets/img/p2.jpg", price: null, note: null,
+      name: "بودي باتر", desc: "زبدة غنية للجسم، للبشرة الجافة والأماكن الخشنة.",
+      name_en: "Body butter", desc_en: "A rich body butter for dry skin and rough patches." },
+    { id: "p2", img: "assets/img/p4.jpg", price: null, note: null,
+      name: "بودي ميست", desc: "رشة خفيفة على الجسم، بريحة بتفضل معاك.",
+      name_en: "Body mist", desc_en: "A light body mist with a scent that stays close." },
+    { id: "p3", img: "assets/img/p3.jpg", price: null, note: null,
+      name: "لوشن", desc: "لوشن يومي سريع الامتصاص بعد الشاور.",
+      name_en: "Lotion", desc_en: "A fast-absorbing everyday lotion after the shower." },
+    { id: "p4", img: "assets/img/p5.jpg", price: null, note: null,
+      name: "سكراب", desc: "سكراب لطيف بيشيل الجلد الميت من غير ما يجرح.",
+      name_en: "Scrub", desc_en: "A gentle scrub that lifts dead skin without scratching." },
+    { id: "p5", img: "assets/img/p1.jpg", price: null, note: null,
+      name: "سيروم هيالورونيك", desc: "سيروم هيالورونيك للترطيب وامتلاء البشرة.",
+      name_en: "Hyaluronic acid serum", desc_en: "A hyaluronic serum for hydration and plumper skin." },
+    { id: "p6", img: "assets/img/p6.jpg", price: null, note: null,
+      name: "ليب بالم", desc: "بلسم للشفايف الجافة، ينفع طول اليوم.",
+      name_en: "Lip balm", desc_en: "A balm for dry lips, for wearing all day." }
   ]
 };
