@@ -152,7 +152,7 @@
     if (bb) {
       var items = BUNDLE_IDS.map(find).filter(Boolean);
       bb.innerHTML = '<div class="bundle-inner">' +
-        '<figure class="bundle-media"><img src="assets/img/bundle.jpg?v=1" alt="' + t("bundleAlt") + '" loading="lazy"></figure>' +
+        '<figure class="bundle-media"><img src="assets/img/bundle.jpg?v=2" alt="' + t("bundleAlt") + '" loading="lazy"></figure>' +
         '<div class="bundle-body">' +
         '<p class="eyebrow">' + t("bundleEyebrow") + '</p>' +
         '<h3>' + t("bundleTitle") + '</h3>' +
