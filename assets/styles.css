@@ -735,3 +735,10 @@ body.sheet-open{overflow:hidden}
 .filters{flex-wrap:wrap;overflow:visible}
 /* الشيت في العربي: لازم يفتح فعلاً (قاعدة RTL كانت بتغلب .open) */
 html[dir="rtl"] .sheet.open{transform:translateX(0)}
+
+/* ===================== very small phones (<=400px): keep the four nav pills in view ===================== */
+@media (max-width:400px){
+  .section-nav{gap:.2rem}
+  .section-nav a,
+  html[lang="en"] .section-nav a{font-size:.7rem;padding:.45rem .45rem}
+}
