@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=8">
+<link rel="stylesheet" href="assets/styles.css?v=9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232a2320'/%3E%3Ctext x='50' y='68' font-size='54' font-family='Georgia,serif' fill='%23f7f1e8' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -65,22 +65,16 @@
           <a class="btn btn-dark" href="#products" data-i18n="ctaShop">اشتري دلوقتي</a>
           <a class="btn btn-line" href="#how" data-i18n="ctaRoutine">اعرف الروتين</a>
         </div>
-        <ul class="hero-points">
-          <li data-i18n="point1">توصيل لكل المحافظات</li>
-          <li data-i18n="point2">الدفع عند الاستلام</li>
-          <li data-i18n="point3">استبدال خلال ١٤ يوم</li>
-        </ul>
       </div>
       <figure class="hero-media">
         <img src="assets/img/hero.jpg" data-i18n-alt="heroAlt" alt="بشرة نضرة في ضوء طبيعي" width="900" height="1125">
       </figure>
     </div>
-    <div class="strip">
+    <div class="strip strip-order">
       <div class="wrap strip-inner">
-        <span data-i18n="strip1">مكونات مكتوبة بوضوح</span>
-        <span data-i18n="strip2">بدون قسوة على الحيوانات</span>
-        <span data-i18n="strip3">معمول في مصر</span>
-        <span data-i18n="strip4">تغليف قابل لإعادة التدوير</span>
+        <span data-i18n="stripOrder1">الدفع عند الاستلام</span>
+        <span data-i18n="stripOrder2">توصيل سريع لكل المحافظات</span>
+        <a data-wa-order href="#" target="_blank" rel="noopener"><span data-i18n="stripOrder3">اطلب على واتساب</span> <span class="strip-num" dir="ltr">01099558025</span></a>
       </div>
     </div>
   </section>
@@ -96,6 +90,7 @@
           <h2 data-i18n="whyTitle">بدأنا بسؤال واحد</h2>
           <p data-i18n="whyP1">عشر منتجات مش شرط. بدأنا بتلاتة، وبنضيف بس لما يبقى ليه لازمة.</p>
           <p data-i18n="whyP2">المكونات والتحذير والوظيفة، كلها مكتوبة على العلبة.</p>
+          <p class="why-claims" data-i18n="whyClaims">مكونات مكتوبة بوضوح · بدون قسوة على الحيوانات · معمول في مصر · تغليف قابل لإعادة التدوير</p>
         </div>
         <div class="why-grid">
           <article>
@@ -127,7 +122,10 @@
           <img src="assets/img/story.jpg" data-i18n-alt="prodHeadAlt" alt="سيروم عناية بالبشرة في ضوء دافئ" width="1040" height="780" loading="lazy">
         </figure>
       </div>
+      <article class="featured" id="featuredProduct"></article>
+      <p class="support-label" data-i18n="supportLabel">باقي المجموعة</p>
       <div class="grid" id="productGrid"></div>
+      <section class="bundle" id="bundleBlock"></section>
     </div>
   </section>
 
@@ -272,8 +270,8 @@
   </div>
 </aside>
 
-<script src="assets/products.js?v=8"></script>
-<script src="assets/i18n.js?v=8"></script>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/products.js?v=9"></script>
+<script src="assets/i18n.js?v=9"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>
