@@ -561,3 +561,13 @@ html[lang="en"] .pay-row{font-size:.8rem}
   .featured-media img{aspect-ratio:16/10}
   .featured-body{padding:1.05rem 1.1rem 1.25rem}
 }
+
+/* ================= مقاسات البودي ميست ================= */
+.sizes{display:flex;gap:.35rem;margin:.1rem 0 .6rem}
+.size-opt{
+  font:inherit;font-size:.68rem;line-height:1;padding:.32rem .6rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.size-opt.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.size-opt:hover{border-color:var(--ink)}
