@@ -589,6 +589,55 @@
     }, 6000);
   }
 
+  /* ---------- كارت الترحيب: بيظهر أول زيارة بس ---------- */
+  var WKEY = "nutrea-welcome-v1";
+  var welcomeEl = document.getElementById("welcomeCard");
+  var welcomeShown = false;
+  function welcomeSeen() {
+    try { return localStorage.getItem(WKEY) === "1"; } catch (e) { return false; }
+  }
+  function markWelcome() { try { localStorage.setItem(WKEY, "1"); } catch (e) {} }
+  function hideWelcome() {
+    if (!welcomeEl || welcomeEl.hidden) return;
+    welcomeEl.classList.remove("show");
+    markWelcome();
+    setTimeout(function () { welcomeEl.hidden = true; }, 340);
+  }
+  function renderWelcome() {
+    if (!welcomeEl) return;
+    var msgs = [];
+    if (foPct()) msgs.push(t("discountBar").replace("{p}", pctText()));
+    if (FS_CFG) msgs.push(t("freeShipBar").replace("{n}", numText(FS_CFG)));
+    var l1 = document.getElementById("welcomeLine1");
+    var l2 = document.getElementById("welcomeLine2");
+    if (!msgs.length || welcomeSeen()) { welcomeEl.hidden = true; return; }
+    l1.textContent = msgs[0];
+    l2.textContent = msgs[1] || "";
+    l2.hidden = !msgs[1];
+    if (welcomeShown) { welcomeEl.classList.add("show"); return; }
+    welcomeShown = true;
+    welcomeEl.hidden = false;
+    setTimeout(function () {
+      if (!welcomeEl.hidden) welcomeEl.classList.add("show");
+    }, 900);
+  }
+  if (welcomeEl) {
+    var wClose = document.getElementById("welcomeClose");
+    if (wClose) wClose.addEventListener("click", function (e) { e.preventDefault(); hideWelcome(); });
+    var wCta = document.getElementById("welcomeCta");
+    if (wCta) wCta.addEventListener("click", function (e) {
+      e.preventDefault();
+      hideWelcome();
+      var prod = document.getElementById("products");
+      if (prod) prod.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    });
+    document.addEventListener("click", function (e) {
+      if (welcomeEl.hidden) return;
+      if (welcomeEl.contains(e.target)) return;
+      hideWelcome();
+    });
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* لينكات السوشيال: لحد ما اللينكات الحقيقية توصل مش بتعمل تنقل */
@@ -726,6 +775,7 @@
     if (langLabel) langLabel.textContent = t("langLabel");
     if (langBtn) langBtn.setAttribute("aria-label", t("langAria"));
     renderBar();
+    renderWelcome();
     renderProducts();
     renderCart();
     updateContact();
