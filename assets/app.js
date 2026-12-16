@@ -593,10 +593,11 @@
   var WKEY = "nutrea-welcome-v1";
   var welcomeEl = document.getElementById("welcomeCard");
   var welcomeShown = false;
+  try { localStorage.removeItem(WKEY); } catch (e) {}
   function welcomeSeen() {
-    try { return localStorage.getItem(WKEY) === "1"; } catch (e) { return false; }
+    try { return sessionStorage.getItem(WKEY) === "1"; } catch (e) { return false; }
   }
-  function markWelcome() { try { localStorage.setItem(WKEY, "1"); } catch (e) {} }
+  function markWelcome() { try { sessionStorage.setItem(WKEY, "1"); } catch (e) {} }
   function hideWelcome() {
     if (!welcomeEl || welcomeEl.hidden) return;
     welcomeEl.classList.remove("show");
