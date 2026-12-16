@@ -774,3 +774,61 @@ html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
 
 /* اللوكاب: Nutréa | نوتريا على سطر واحد */
 .brand-name{white-space:nowrap}
+
+/* ===================== شريط إعلان برسالتين بيتبدلوا ===================== */
+.demo-bar{display:flex;align-items:center;justify-content:center;gap:.42rem}
+.demo-bar .bar-sep{
+  display:none;flex:none;width:4px;height:4px;border-radius:50%;
+  background:currentColor;opacity:.5;
+}
+.demo-bar.has-rotate .bar-sep{display:inline-block}
+.bar-msg{transition:opacity .24s ease}
+.bar-msg.fade{opacity:0}
+
+/* صفوف الخصم في السلة */
+.sub-row{font-size:.82rem;color:var(--ink-soft)}
+.sub-row strong{font-weight:500;color:var(--ink-soft)}
+.discount-row strong{color:var(--green)}
+
+/* ===================== شريط الإعلان: أخضر غامق وكريمي ===================== */
+.demo-bar{
+  background:var(--green);color:var(--cream);
+  border-bottom:1px solid rgba(0,0,0,.12);
+}
+.demo-bar .bar-sep{background:var(--cream);opacity:.6}
+
+/* ===================== كارت الترحيب ===================== */
+.welcome{
+  position:fixed;left:12px;right:12px;bottom:56px;z-index:34;
+  max-width:400px;margin-inline:auto;
+  background:var(--green);color:var(--cream);
+  border-radius:16px;padding:1.05rem 1.1rem 1rem;
+  box-shadow:0 20px 44px rgba(31,42,24,.30);
+  transform:translateY(130%);opacity:0;
+  transition:transform .34s cubic-bezier(.22,.7,.3,1),opacity .28s ease;
+  will-change:transform;
+}
+.welcome.show{transform:translateY(0);opacity:1}
+.welcome-close{
+  position:absolute;top:.35rem;inset-inline-end:.4rem;
+  width:30px;height:30px;border:0;border-radius:50%;
+  background:transparent;color:var(--cream);opacity:.8;
+  font-size:1.15rem;line-height:1;cursor:pointer;
+}
+.welcome-close:hover{opacity:1;background:rgba(255,255,255,.10)}
+.welcome-line{
+  margin:0 0 .35rem;font-size:.92rem;line-height:1.6;
+  color:var(--cream);padding-inline-end:1.6rem;
+}
+.welcome-line + .welcome-line{margin-bottom:.85rem}
+.welcome-cta{
+  display:block;text-align:center;text-decoration:none;
+  background:var(--cream);color:var(--green);
+  border-radius:999px;padding:.6rem 1rem;
+  font-size:.88rem;font-weight:700;
+}
+.welcome-cta:hover{background:#fffdf9}
+@media (prefers-reduced-motion:reduce){
+  .welcome{transition:none;transform:none}
+  .welcome.show{transform:none}
+}
