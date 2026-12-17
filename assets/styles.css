@@ -844,3 +844,12 @@ html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
   .hero-media{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
   .hero-media img{height:100%}
 }
+
+/* ===== صور الموديلز: قص محسوب يحافظ على الوش كامل في كل المقاسات ===== */
+.hero-media img:first-child{object-position:50% 18%}
+.hero-media img:last-child{object-position:50% 20%}
+.why-media img{aspect-ratio:4/5;object-position:50% 18%}
+@media (min-width:901px){
+  .why-media{max-width:600px;margin-inline:auto}
+  .why-media img{aspect-ratio:4/5;max-height:none;object-position:50% 18%}
+}
