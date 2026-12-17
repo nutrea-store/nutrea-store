@@ -192,14 +192,14 @@
         '<p class="featured-price">' + (hero.price == null ? t("priceSoon") : money(hero.price)) +
         (hero.note ? ' <small>' + pnote(hero) + '</small>' : '') + '</p>' +
         '<div class="featured-actions">' +
-        '<button class="btn btn-dark" data-add="' + hero.id + '" data-size="' + firstSize(hero) + '">' + t("addToCart") + '</button>' +
+        '<button class="btn btn-accent" data-add="' + hero.id + '" data-size="' + firstSize(hero) + '">' + t("addToCart") + '</button>' +
         '<button class="btn btn-line" type="button" data-open="' + hero.id + '">' + t("moreLabel") + '</button>' +
         '</div></div>';
     }
 
     var bw = document.getElementById("bundles");
     if (bw) {
-      bw.innerHTML = BUNDLES.map(function (b) {
+      bw.innerHTML = BUNDLES.map(function (b, bi) {
         var items = b.ids.map(find).filter(Boolean);
         return '<section class="bundle">' +
           '<div class="bundle-inner">' +
@@ -226,7 +226,7 @@
             return '<li><span class="bundle-name">' + pname(p) + '</span>' + lab + pills + '</li>';
           }).join("") + '</ul>' +
           '<p class="featured-price">' + t("priceSoon") + '</p>' +
-          '<button class="btn btn-dark" data-bundle="' + b.key + '">' + t("bundleAdd") + '</button>' +
+          '<button class="btn ' + (bi === 0 ? 'btn-accent' : 'btn-dark') + '" data-bundle="' + b.key + '">' + t("bundleAdd") + '</button>' +
           '</div></div></section>';
       }).join("");
     }
