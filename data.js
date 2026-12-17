@@ -11,6 +11,15 @@ window.NUTREA = {
     freeShippingOver: 800
   },
 
+  /* الصورة الرئيسية: بوكس Nutréa نفسه، والعنوان اسم براند مش اسم منتج */
+  hero: {
+    img: "assets/img/hero-spa-ritual.jpg",
+    imgAlt: "بوكس Nutréa",
+    eyebrow: "منتجات للجسم والوجه",
+    title: "روتين واحد للجسم والوجه.",
+    line: "ستة منتجات للجسم والوجه، مقاساتها مكتوبة على كل عبوة، والطلب على واتساب."
+  },
+
   /* price: null = no price yet. Nothing is invented: a null price hides the price
      and the add-to-cart for that one product, and the rest of the store keeps working. */
   products: [
@@ -50,6 +59,8 @@ window.NUTREA = {
     items: ["p4", "p3", "p1"],
     line: "الروتين كامل في طلب واحد."
   },
+
+  routineImg: "assets/img/lineup.jpg",
 
   routine: [
     { step: "١", img: "assets/img/p5.jpg", title: "سكراب", when: "قبل الترطيب", product: "p4" },

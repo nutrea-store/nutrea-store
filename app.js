@@ -270,21 +270,17 @@
     /* ---------- home ---------- */
     function renderHome() {
         var hero = document.getElementById('hero');
-        var p1 = D.products[0];
+        var H = D.hero;
         hero.innerHTML =
-            '<img src="assets/img/p2.jpg" alt="' + p1.name + '">' +
+            '<img src="' + H.img + '" alt="' + H.imgAlt + '">' +
             '<div class="hero-body">' +
-                '<div class="t-14 muted">العناية بالجسم</div>' +
-                '<h1>' + p1.name + '</h1>' +
-                '<p class="t-16">' + p1.desc + '</p>' +
-                (hasPrice(p1) ? '<div class="price">' + money(p1.price) + '</div>' : '') +
+                '<div class="t-14 muted">' + H.eyebrow + '</div>' +
+                '<h1>' + H.title + '</h1>' +
+                '<p class="t-16">' + H.line + '</p>' +
             '</div>' +
             '<div class="hero-cta">' +
-                (hasPrice(p1)
-                    ? '<button class="btn" data-add="' + p1.id + '">أضيفي للسلة</button>' +
-                      '<a class="link" href="' + waLink('عايزة أطلب ' + p1.name) + '" target="_blank" rel="noopener">أو اطلبي على واتساب</a>'
-                    : '<a class="btn" href="' + waLink('عايزة أعرف سعر ' + p1.name) + '" target="_blank" rel="noopener">اطلبي على واتساب</a>' +
-                      '<a class="link" href="#shop">شوفي التشكيلة</a>') +
+                '<a class="btn" href="#shop">شوفي التشكيلة</a>' +
+                '<a class="link" href="' + waLink('عايزة أسأل عن منتجات Nutréa') + '" target="_blank" rel="noopener">اطلبي على واتساب</a>' +
             '</div>';
 
         /* bundle */
@@ -324,14 +320,15 @@
         });
 
         /* routine */
-        document.getElementById('steps').innerHTML = D.routine.map(function (s) {
-            return '<a class="step" href="product.html?id=' + s.product + '">' +
-                '<img src="' + s.img + '" alt="' + s.title + '">' +
-                '<div class="txt"><div class="t-20 serif">' + s.title + '</div>' +
-                '<div class="when">' + s.when + '</div></div>' +
-                '<div class="num">' + s.step + '</div>' +
-            '</a>';
-        }).join('');
+        document.getElementById('steps').innerHTML =
+            '<img class="routine-photo" src="' + D.routineImg + '" alt="منتجات Nutréa">' +
+            D.routine.map(function (s) {
+                return '<a class="step" href="product.html?id=' + s.product + '">' +
+                    '<div class="txt"><div class="t-20 serif">' + s.title + '</div>' +
+                    '<div class="when">' + s.when + '</div></div>' +
+                    '<div class="num">' + s.step + '</div>' +
+                '</a>';
+            }).join('');
 
         /* why */
         document.getElementById('whyBody').innerHTML = D.why.map(function (w) {
