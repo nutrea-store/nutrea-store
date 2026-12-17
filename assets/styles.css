@@ -853,3 +853,20 @@ html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
   .why-media{max-width:600px;margin-inline:auto}
   .why-media img{aspect-ratio:4/5;max-height:none;object-position:50% 18%}
 }
+
+/* ===== أول صفحة: صورة البنتين لوحدها، وبنت السيروم في صفحة طريقة الاستخدام ===== */
+@media (max-width:900px){
+  .hero-media img{aspect-ratio:39/56;object-position:50% 50%}
+  .routine-media{order:-1}
+}
+@media (min-width:901px){
+  .hero-media{grid-template-columns:1fr}
+  .hero-media img{aspect-ratio:4/5;object-position:50% 30%}
+}
+.routine-top{display:grid;gap:clamp(1.2rem,3vw,2.4rem)}
+.routine-media{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.routine-media img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+@media (min-width:901px){
+  .routine-top{grid-template-columns:.85fr 1.15fr;align-items:center}
+  .hero-media img{width:auto;max-width:100%;max-height:calc(100vh - 250px);margin-inline:auto}
+}
