@@ -3,9 +3,6 @@
    Cart math is real: subtotal, 10% first-order discount, free shipping over 800.
    A product with price: null hides its price and its add-to-cart; the rest of the
    store keeps working. Nothing here invents a price.
-
-   ?demo=1      fills test prices so the cart can be shown working (flagged on screen)
-   ?demo=cart   same, and opens the cart with two items
    ============================================================ */
 
 (function () {
@@ -16,7 +13,8 @@
     var WA = 'https://wa.me/' + D.whatsapp;
     var CART_KEY = 'nutrea-cart-v2';
     var params = new URLSearchParams(location.search);
-    var DEMO = params.get('demo');
+    /* no demo price mode on the live store: an invented price never appears here */
+    var DEMO = null;
     var SHOT = params.get('shot');
     var FREE = D.offers.freeShippingOver;
     var PCT = D.offers.firstOrderPercent;
@@ -29,11 +27,6 @@
     function waLink(text) { return WA + '?text=' + encodeURIComponent(text); }
     function hasPrice(p) { return typeof p.price === 'number' && p.price > 0; }
 
-    if (DEMO) {
-        /* test values for the local prototype only — never part of the store */
-        var test = { p1: 380, p2: 260, p3: 240, p4: 300, p5: 320, p6: 150 };
-        D.products.forEach(function (p) { if (!hasPrice(p)) p.price = test[p.id] || null; });
-    }
 
     /* ---------- chrome ---------- */
     var ICON = {
@@ -82,7 +75,6 @@
         '</aside>' +
         '<aside class="drawer" id="cart" aria-hidden="true">' +
             '<div class="drawer-top"><h2 style="font-size:20px;line-height:34px">السلة</h2>' +
-            (DEMO ? '<span class="demo-flag">أسعار تجريبية للعرض</span>' : '') +
             '<button class="icon-btn" data-close aria-label="إغلاق">' + ICON.close + '</button></div>' +
             '<div class="drawer-body" id="cartBody"></div>' +
             '<div class="drawer-foot" id="cartFoot"></div>' +
@@ -447,10 +439,4 @@
 
     paintCart();
 
-    if (DEMO === 'cart') {
-        cart = { p1: 2, p4: 1 };
-        saveCart();
-        paintCart();
-        setTimeout(function () { openDrawer('cart'); }, 150);
-    }
 })();
