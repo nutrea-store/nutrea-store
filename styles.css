@@ -85,6 +85,10 @@ h3 { font-size: 20px; line-height: 34px; }
     font-size: 12px; line-height: 17px; font-weight: 700; text-align: center;
 }
 
+/* ---- lifestyle band ---- */
+.band { padding: 64px 0 0; }
+.band img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
 /* ---- sections ---- */
 .sec { padding: 64px 20px 0; }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }

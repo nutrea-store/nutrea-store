@@ -11,6 +11,20 @@ window.NUTREA = {
     freeShippingOver: 800
   },
 
+  /* الهيرو: صورة موديل واحدة، خلفية هادية، مفيش حاجة بتزحم الكادر */
+  hero: {
+    img: "assets/img/hero.jpg",
+    imgAlt: "موديل Nutréa",
+    eyebrow: "منتجات للجسم والوجه",
+    title: "روتين واحد للجسم والوجه.",
+    line: "ستة منتجات للجسم والوجه، مقاساتها مكتوبة على كل عبوة، والطلب على واتساب."
+  },
+
+  band: {
+    img: "assets/img/about.jpg",
+    alt: "روتين العناية بـ Nutréa"
+  },
+
   /* price: null = no price yet. Nothing is invented: a null price hides the price
      and the add-to-cart for that one product, and the rest of the store keeps working. */
   products: [

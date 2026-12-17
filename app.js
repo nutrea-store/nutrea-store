@@ -270,21 +270,17 @@
     /* ---------- home ---------- */
     function renderHome() {
         var hero = document.getElementById('hero');
-        var p1 = D.products[0];
+        var H = D.hero;
         hero.innerHTML =
-            '<img src="assets/img/p2.jpg" alt="' + p1.name + '">' +
+            '<img src="' + H.img + '" alt="' + H.imgAlt + '">' +
             '<div class="hero-body">' +
-                '<div class="t-14 muted">العناية بالجسم</div>' +
-                '<h1>' + p1.name + '</h1>' +
-                '<p class="t-16">' + p1.desc + '</p>' +
-                (hasPrice(p1) ? '<div class="price">' + money(p1.price) + '</div>' : '') +
+                '<div class="t-14 muted">' + H.eyebrow + '</div>' +
+                '<h1>' + H.title + '</h1>' +
+                '<p class="t-16">' + H.line + '</p>' +
             '</div>' +
             '<div class="hero-cta">' +
-                (hasPrice(p1)
-                    ? '<button class="btn" data-add="' + p1.id + '">أضيفي للسلة</button>' +
-                      '<a class="link" href="' + waLink('عايزة أطلب ' + p1.name) + '" target="_blank" rel="noopener">أو اطلبي على واتساب</a>'
-                    : '<a class="btn" href="' + waLink('عايزة أعرف سعر ' + p1.name) + '" target="_blank" rel="noopener">اطلبي على واتساب</a>' +
-                      '<a class="link" href="#shop">شوفي التشكيلة</a>') +
+                '<a class="btn" href="#shop">شوفي التشكيلة</a>' +
+                '<a class="link" href="' + waLink('عايزة أسأل عن منتجات Nutréa') + '" target="_blank" rel="noopener">اطلبي على واتساب</a>' +
             '</div>';
 
         /* bundle */
