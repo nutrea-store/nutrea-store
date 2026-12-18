@@ -2,380 +2,283 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nutréa — عناية بالبشرة مدعومة بالعلم</title>
-<meta name="description" content="Nutréa: عناية بالبشرة بوضوح وبساطة. روتين واضح، مكونات مكتوبة بشفافية، معمول في مصر. الدفع عند الاستلام وتوصيل لمعظم المحافظات.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nutréa — عناية بالجسم بمكونات واضحة</title>
+<meta name="description" content="Nutréa: بودي باتر، سكراب، لوشن، ميست، سيروم هيالورونيك وليب بالم. سعر واحد واضح، دفع عند الاستلام، وشحن مجاني للأوردر فوق ٨٠٠ ج.م.">
+<meta name="theme-color" content="#F4EADB">
 <meta property="og:title" content="Nutréa">
-<meta property="og:description" content="روتين قصير للعناية بالبشرة، بمكونات مختارة.">
-<meta property="og:image" content="https://nutrea-store.github.io/nutrea-store/assets/img/og-nutrea.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="بوكس Nutréa اليومي: بودي سكراب وبودي باتر ولوشن وبودي ميست">
+<meta property="og:description" content="روتين عناية بالجسم بمكونات واضحة. دفع عند الاستلام وتوصيل لكل المحافظات.">
+<meta property="og:image" content="https://nutrea-store.github.io/nutrea-store/img/hero.jpg">
 <meta property="og:url" content="https://nutrea-store.github.io/nutrea-store/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nutréa">
-<meta name="twitter:description" content="روتين قصير للعناية بالبشرة، بمكونات مختارة.">
-<meta name="twitter:image" content="https://nutrea-store.github.io/nutrea-store/assets/img/og-nutrea.jpg">
-<script>(function(){try{var l=localStorage.getItem("nutrea-lang-v1");if(l==="en"){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("dir","ltr");}}catch(e){}})();</script>
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=37">
-<link rel="icon" href="assets/favicon.png" type="image/png" sizes="180x180">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=1">
+<script>(function(){try{var l=localStorage.getItem("nutrea-lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();</script>
 </head>
 <body>
 
-<div class="demo-bar" role="status">
-  <span class="bar-sep" aria-hidden="true"></span><span class="bar-msg" id="barMsg">إطلاق Nutréa — الدفع عند الاستلام لمعظم المحافظات + تحويل عبر InstaPay</span>
+<!-- ============ أيقونات ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 5h2.2l2 11.2a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.5z"/><path d="M8.6 8.4c.3-.6.7-.6 1-.6h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.2.7l-.5.6c-.2.2-.2.4-.1.6.5.9 1.4 1.8 2.4 2.3.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.2.4.3.4.5 0 .7-.4 1.5-1 1.8-.6.3-1.4.4-2.3.1-1.7-.5-3.3-1.6-4.4-3.2-.7-1-1.1-2-1.1-2.9 0-.7.1-1.4.5-1.9z"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1-3.6 4-5.4 7.5-5.4S18.5 16.4 19.5 20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l1.6 4-2 1.4a11 11 0 0 0 5 5L14 12.4 18 14v3a2 2 0 0 1-2.2 2A14.5 14.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6.2 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.8 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-3 8-7 9.8-4-1.8-7-5.4-7-9.8V5.6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c0 9-5.5 14-11 14a6 6 0 0 1-5-2.6C6.5 8 12 4 20 4z"/><path d="M4 20c2.5-5 6-8.5 11-11"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+</svg>
+
+<!-- ============ بار العروض ============ -->
+<div class="promo" id="promo">
+  <div class="promo-track" id="promoTrack">
+    <span class="promo-item"><svg class="ic"><use href="#i-truck"/></svg><span data-i18n="promoShipping">شحن مجاني للأوردر فوق ٨٠٠ ج.م</span></span>
+    <span class="promo-dot" aria-hidden="true"></span>
+    <span class="promo-item"><svg class="ic"><use href="#i-cash"/></svg><span data-i18n="promoPay">دفع عند الاستلام في كل المحافظات</span></span>
+    <span class="promo-dot" aria-hidden="true"></span>
+    <span class="promo-item"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="promoWa">استشارة على واتساب قبل الطلب</span></span>
+  </div>
 </div>
 
-<header class="site-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="#hero" aria-label="Nutréa">
-      <img class="brand-mark" src="assets/img/logo-nutrea.png" alt="" width="38" height="38" aria-hidden="true">
-      <span class="brand-text">
-        <span class="brand-line">
-          <span class="brand-name">Nutréa</span>
-        </span>
-        <span class="brand-tag" data-i18n="brandTag">Skin is breathing</span>
+<!-- ============ الهيدر ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <div class="hdr-start">
+      <button class="icon-btn hdr-menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menuDrawer">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="hdr-nav" id="hdrNav" aria-label="أقسام المتجر">
+        <a href="#/c/body" data-nav="body" data-i18n="catBody">العناية بالجسم</a>
+        <a href="#/c/face" data-nav="face" data-i18n="catFace">الوجه والشفايف</a>
+        <a href="#/c/bundles" data-nav="bundles" data-i18n="catBundles">الباندلات</a>
+      </nav>
+    </div>
+
+    <a class="brand" href="#/" aria-label="Nutréa">
+      <img class="brand-logo" src="img/logo.png" alt="" width="40" height="40">
+      <span class="brand-stack">
+        <span class="brand-word">Nutréa</span>
+        <span class="brand-count" id="brandCount">٩ منتجات</span>
       </span>
     </a>
-    <div class="header-tools">
-      <button class="lang-btn" id="langBtn" type="button" data-i18n-aria="langAria" aria-label="Switch to English">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg>
-        <span id="langLabel">EN</span>
+
+    <div class="hdr-tools">
+      <button class="icon-btn" id="searchBtn" type="button" aria-label="بحث" aria-controls="searchOverlay">
+        <svg class="ic"><use href="#i-search"/></svg>
       </button>
-      <button class="cart-btn" id="cartBtn" data-i18n-aria="cartAria" aria-label="السلة">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2l1.8 9.2a2 2 0 0 0 2 1.6h6.6a2 2 0 0 0 2-1.6L20 8H7"/><circle cx="10.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="السلة" aria-controls="cartDrawer">
+        <svg class="ic"><use href="#i-cart"/></svg>
+        <span class="badge" id="cartBadge" hidden>0</span>
       </button>
-    </div>
-  </div>
-  <div class="section-nav-wrap">
-    <div class="wrap">
-      <nav class="section-nav" id="sectionNav" data-i18n-aria="navAria" aria-label="أقسام الصفحة">
-        <a href="#products" data-sec="products" data-i18n="navProducts">المنتجات</a>
-        <a href="#bundles" data-sec="bundles" data-i18n="navBundles">الباكدجات</a>
-        <a href="#how" data-sec="how" data-i18n="navHow">طريقة الاستخدام</a>
-        <a href="#contact" data-sec="contact" data-i18n="navContact">تواصل</a>
-      </nav>
     </div>
   </div>
 </header>
 
-<main class="pager" id="home">
+<!-- ============ المحتوى ============ -->
+<main id="view" class="view"></main>
 
-  <section class="panel hero" id="hero">
-    <div class="strip strip-order">
-      <div class="wrap strip-inner">
-        <span data-i18n="stripOrder1">الدفع عند الاستلام</span>
-        <span data-i18n="stripOrder2">توصيل سريع لمعظم المحافظات</span>
-        <a data-wa-order href="#" target="_blank" rel="noopener"><span data-i18n="stripOrder3">اطلب على واتساب</span> <span class="strip-num" dir="ltr">01099558025</span></a>
-      </div>
+<!-- ============ الفوتر ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-feats">
+      <div class="feat"><span class="feat-ic"><svg class="ic"><use href="#i-truck"/></svg></span><b data-i18n="fShip">شحن لكل المحافظات</b><span data-i18n="fShipSub">مجاني فوق ٨٠٠ ج.م</span></div>
+      <div class="feat"><span class="feat-ic"><svg class="ic"><use href="#i-cash"/></svg></span><b data-i18n="fPay">دفع عند الاستلام</b><span data-i18n="fPaySub">أو انستاباي وفودافون كاش</span></div>
+      <div class="feat"><span class="feat-ic"><svg class="ic"><use href="#i-wa"/></svg></span><b data-i18n="fSupport">دعم على واتساب</b><span data-i18n="fSupportSub">نساعدك تختار روتينك</span></div>
+      <div class="feat"><span class="feat-ic"><svg class="ic"><use href="#i-leaf"/></svg></span><b data-i18n="fMade">معمول في مصر</b><span data-i18n="fMadeSub">مكونات مكتوبة بوضوح</span></div>
     </div>
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i18n="heroEyebrow">عناية بالبشرة بوضوح وبساطة</p>
-        <h1 data-i18n-html="heroTitleHtml">بشرة نضرة،<br> من غير مبالغة</h1>
-        <p class="lead" data-i18n="heroLead">روتين واضح، مكونات مكتوبة بشفافية، ومعمول في مصر — خطوات بسيطة تناسب يومك بدون تعقيد.</p>
-        <div class="hero-actions">
-          <a class="btn btn-accent" href="#products" data-i18n="ctaShop">اشتري دلوقتي</a>
-          <a class="btn btn-line" href="#how" data-i18n="ctaRoutine">اعرف الروتين</a>
-          <a class="btn btn-line" data-wa-order href="#" target="_blank" rel="noopener"><span data-i18n="ctaWa">اطلب على واتساب</span> <span class="btn-num" dir="ltr">01099558025</span></a>
-        </div>
-      </div>
-      <figure class="hero-media">
-        <img src="assets/img/model-duo.jpg" alt="موديلز Nutréa" width="864" height="1152">
-      </figure>
-    </div>
-  </section>
 
-  <section class="panel products" id="products">
-    <div class="wrap">
-      <div class="products-head">
-        <div class="section-head">
-          <p class="eyebrow" data-i18n="prodEyebrow">المجموعة</p>
-          <h2 data-i18n="prodTitle">تشكيلة Nutréa للعناية اليومية</h2>
-          <p class="muted" data-i18n="prodMuted">ستة منتجات أساسية بتكمّل بعض، بتركيبات واضحة وملمس مريح على البشرة — اختار اللي يناسب روتينك أو ابدأ بباكدج متكامل.</p>
+    <div class="ftr-grid">
+      <div class="ftr-col ftr-brand">
+        <div class="ftr-logo"><img src="img/logo.png" alt="Nutréa" width="44" height="44"><span>Nutréa</span></div>
+        <p data-i18n="ftrAbout">عناية بالجسم بمكونات واضحة وروتين بسيط. بنكتب اللي جوه العبوة، وبنسيب الباقي لبشرتك.</p>
+        <div class="ftr-social">
+          <a href="#" data-social="instagram" aria-label="Instagram"><svg class="ic"><use href="#i-star"/></svg><span>Instagram</span></a>
+          <a href="#" data-social="tiktok" aria-label="TikTok"><svg class="ic"><use href="#i-star"/></svg><span>TikTok</span></a>
+          <a href="#" data-social="facebook" aria-label="Facebook"><svg class="ic"><use href="#i-star"/></svg><span>Facebook</span></a>
         </div>
-        <figure class="products-head-media">
-          <img src="assets/img/lineup.jpg" data-i18n-alt="prodHeadAlt" alt="تشكيلة Nutréa: بودي باتر وسكراب ولوشن وليب بالم وميست وسيروم هيالورونيك" width="1152" height="864" loading="lazy">
-        </figure>
       </div>
-      <div class="filters" id="catalogFilters">
-        <button class="chip active" type="button" data-filter="all" data-i18n="filterAll">الكل</button>
-        <button class="chip" type="button" data-filter="body" data-i18n="filterBody">العناية بالجسم</button>
-        <button class="chip" type="button" data-filter="face" data-i18n="filterFace">العناية بالوجه والشفايف</button>
-        <button class="chip" type="button" data-filter="bundles" data-i18n="filterBundles">الباكدجات</button>
-      </div>
-      <article class="featured" id="featuredProduct"></article>
-      <p class="support-label" data-i18n="supportLabel">باقي المجموعة</p>
-      <div class="grid" id="productGrid"></div>
-      <div id="bundles"></div>
-    </div>
-  </section>
 
-  <section class="panel why" id="why">
-    <div class="wrap">
-      <figure class="why-media">
-        <img src="assets/img/model-portrait.jpg" data-i18n-alt="whyAlt" alt="بورتريه لموديل Nutréa" width="864" height="1152" loading="lazy">
-      </figure>
-      <div class="why-inner">
-        <div class="why-head">
-          <p class="eyebrow light" data-i18n="whyEyebrow">ليه Nutréa</p>
-          <h2 data-i18n="whyTitle">بدأنا بسؤال واحد</h2>
-          <p data-i18n="whyP1">مش لازم عشر منتجات ملهمش لازمة. اخترنا تشكيلة مدروسة بعناية، كل منتج فيها ليه وظيفة واضحة ومكان حقيقي في روتينك اليومي. المكونات، طريقة الاستخدام، والتنبيهات مكتوبة بوضوح — تركيبات لطيفة، معمول في مصر، وتغليف أنيق وقابل لإعادة التدوير.</p>
-        </div>
-        <div class="why-grid">
-          <article>
-            <h3 data-i18n="whyG1T">تركيبات مدروسة</h3>
-            <p data-i18n="whyG1P">مكونات فعالة وواضحة لكل منتج ووظيفة محددة بدون تعقيد.</p>
-          </article>
-          <article>
-            <h3 data-i18n="whyG2T">مختبر قبل الإطلاق</h3>
-            <p data-i18n="whyG2P">كل دفعة بتتراجع وتتجرب عشان تضمن قوام وملمس مريح على البشرة.</p>
-          </article>
-          <article>
-            <h3 data-i18n="whyG3T">روتين متكامل</h3>
-            <p data-i18n="whyG3P">ست منتجات بتكمّل بعض في العناية بالبشرة والشفايف والجسم.</p>
-          </article>
-        </div>
+      <div class="ftr-col">
+        <h3 data-i18n="ftrShop">المتجر</h3>
+        <a href="#/c/all" data-i18n="navShopAll">كل المنتجات</a>
+        <a href="#/c/body" data-i18n="catBody">العناية بالجسم</a>
+        <a href="#/c/face" data-i18n="catFace">الوجه والشفايف</a>
+        <a href="#/c/bundles" data-i18n="catBundles">الباندلات</a>
       </div>
-    </div>
-  </section>
 
-  <section class="panel routine" id="how">
-    <div class="wrap">
-      <div class="routine-top">
-        <div class="routine-head section-head">
-          <p class="eyebrow" data-i18n="howEyebrow">الروتين</p>
-          <h2 data-i18n="howTitle">الترتيب الصح بيفرق، مش كتر المنتجات.</h2>
-          <p class="muted" data-i18n="howMuted">دقيقتين الصبح ودقيقتين بالليل.</p>
-        </div>
-        <figure class="routine-media">
-          <img src="assets/img/model-single.jpg" alt="موديل Nutréa ماسكة قطارة السيروم" width="864" height="1152" loading="lazy">
-        </figure>
+      <div class="ftr-col">
+        <h3 data-i18n="ftrHelp">محتاج مساعدة؟</h3>
+        <a href="#" id="ftrWa"><svg class="ic"><use href="#i-wa"/></svg><span class="phone-num">01099558025</span></a>
+        <a href="#/account" data-i18n="navAccount">طلباتي</a>
+        <a href="#/checkout" data-i18n="ftrHowOrder">طريقة الطلب</a>
+        <p class="ftr-hours" id="ftrHours"></p>
       </div>
-      <h3 class="faq-group" data-i18n="howG1">روتين الجسم (بعد الشاور)</h3>
-      <ul class="how-list">
-        <li><strong data-i18n="howB1T">البودي سكراب:</strong> <span data-i18n="howB1D">يُستخدم على بشرة مبللة بحركات دائرية لطيفة، ثم يُشطف بالماء الفاتر ويُجفف بلطف.</span></li>
-        <li><strong data-i18n="howB2T">البودي لوشن أو البودي باتر:</strong> <span data-i18n="howB2D">ضع طبقة مناسبة بعد تجفيف البشرة بلطف؛ اللوشن للاستخدام اليومي السريع، والبودي باتر لترطيب أعمق أو للجفاف الشديد.</span></li>
-        <li><strong data-i18n="howB3T">البودي ميست:</strong> <span data-i18n="howB3D">رشة خفيفة على الملابس أو الجسم من مسافة مناسبة لتعزيز الانتعاش وثبات الرائحة.</span></li>
-      </ul>
-      <h3 class="faq-group" data-i18n="howG2">روتين الوجه والشفايف</h3>
-      <ul class="how-list">
-        <li><strong data-i18n="howF1T">سيروم الهيالورونيك أسيد:</strong> <span data-i18n="howF1D">ضع كمية صغيرة على بشرة مبللة قليلاً (وليس جافة تماماً)، واتركه ليمتص ثم اتبعه بمرطب مناسب لحبس الترطيب.</span></li>
-        <li><strong data-i18n="howF2T">الليب بالم (10 جم):</strong> <span data-i18n="howF2D">طبقة رقيقة على الشفايف حسب الحاجة طوال اليوم (معطر أو بدون رائحة).</span></li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="panel faq" id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="faqEyebrow">قبل ما تطلب</p>
-        <h2 data-i18n="faqTitle">الأسئلة الشائعة</h2>
-      </div>
-      <h3 class="faq-group" data-i18n="faqG1">أسئلة عن المنتجات والتركيبة</h3>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary data-i18n="fq1q">إيه اللي بيميز منتجات Nutréa عن غيرها؟</summary>
-          <p data-i18n="fq1a">بنركز على تركيبات عملية ومريحة في الاستخدام اليومي بدون تعقيد أو مبالغة؛ قوام خفيف أو مخفوق سريع الامتصاص، مكونات واضحة لكل منتج وظيفة محددة، وتشكيلة متكاملة بتكمّل بعض في الترطيب والتعطير.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="fq2q">هل المنتجات مناسبة للبشرة الحساسة؟</summary>
-          <p data-i18n="fq2a">منتجاتنا مصممة لتكون لطيفة على البشرة مع مكونات مرطبة ومهدئة، لكن لو بشرتك شديدة الحساسية أو عندك حالة جلدية خاصة، بننصح دايماً بعمل اختبار على جزء صغير من الجلد (Patch Test) لمدة 24 ساعة قبل الاستخدام الكامل.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="fq3q">إزاي أستخدم سيروم الهيالورونيك أسيد صح عشان يديني أفضل ترطيب؟</summary>
-          <p data-i18n="fq3a">الأفضل استخدامه على بشرة رطبة أو مبللة قليلاً (مش جافة تماماً)، وبعد ما يمتص بنقطة أو اتنين، يتقفل بمرطب مناسب للحفاظ على الترطيب داخل البشرة.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="fq4q">إيه الفرق بين البودي لوشن والبودي باتر وإمتى أختار كل واحد؟</summary>
-          <p data-i18n="fq4a">البودي لوشن قوامه أخف ومناسب للاستخدام اليومي السريع بعد الشاور، بينما البودي باتر ترطيبها أغنى وأعمق وبتناسب الجفاف الشديد أو الأوقات اللي محتاج فيها نعومة وريحة ثابتة أكتر.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="fq5q">الليب بالم متوفر بإيه؟</summary>
-          <p data-i18n="fq5a">متوفر بنسخة معطرة ونسخة بدون رائحة بحجم 10 جم، عشان تختار اللي يناسب ذوقك واستخدامك اليومي.</p>
-        </details>
-      </div>
-      <h3 class="faq-group" data-i18n="faqG2">أسئلة عن الطلب، الدفع، والشحن</h3>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary data-i18n="fq6q">إيه طرق الدفع المتاحة؟</summary>
-          <p data-i18n="fq6a">بندعم الدفع عند الاستلام لمعظم المحافظات بعد تأكيد الطلب على واتساب، وكمان التحويل عبر InstaPay.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="fq7q">التوصيل بياخد قد إيه وبيوصل لمعظم المحافظات؟</summary>
-          <p data-i18n="fq7a">بنوصل لمعظم المحافظات، ومدة التوصيل بتختلف حسب المنطقة وشركة الشحن وبتتوضحلك وقت تأكيد الأوردر.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="fq8q">أقدر أطلب مساعدة لو مش عارف أختار منتج أو باكدج مناسب؟</summary>
-          <p data-i18n="fq8a">أكيد، تقدر تبعتلنا على واتساب بنوع بشرتك أو احتياجك وهنرشحلك الروتين أو الباكدج الأنسب ليك ببساطة.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel contact" id="contact">
-    <div class="wrap contact-inner">
-      <p class="eyebrow" data-i18n="contactEyebrow">محتاج مساعدة؟</p>
-      <h2 data-i18n="contactTitle">نختارلك الروتين المناسب</h2>
-      <p class="muted" data-i18n="contactMuted">ابعت نوع بشرتك أو احتياجك على واتساب، وهنرشحلك الأنسب ليك ببساطة.</p>
-      <a class="btn btn-dark" id="contactBtn" href="#" rel="noopener" data-i18n="contactBtn">كلّمنا على واتساب</a>
-      <p class="small muted"><span data-i18n="waLabel">واتساب:</span> <a id="waNumber" href="#" rel="noopener" dir="ltr"></a></p>
-      <div class="pay-block pay-block-contact">
-        <p class="pay-title" data-i18n="payTitle">طرق الدفع</p>
-        <div class="pay-item">
-          <p class="pay-name" data-i18n="payCash">الدفع عند الاستلام</p>
-          <p class="pay-note" data-i18n="payCashNote">متاح لمعظم المحافظات بعد تأكيد الطلب على واتساب.</p>
-        </div>
-        <div class="pay-item">
-          <p class="pay-name" data-i18n="payInsta">التحويل عبر InstaPay</p>
-          <p class="pay-note" data-i18n="payInstaNote">متاح، ويُرجى إرسال صورة التحويل على واتساب.</p>
-          <p class="pay-line"><span class="pay-num" dir="ltr" data-insta-num>01099558025</span><button class="pay-copy" type="button" data-copy data-i18n="payCopy">انسخ الرقم</button></p>
-          <a class="pay-wa" data-insta-wa href="#" target="_blank" rel="noopener" data-i18n="payInstaCta">أرسل التحويل على واتساب</a>
-        </div>
-    </div>
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div class="footer-brand">
-          <span class="brand-name">Nutréa</span>
-          <p class="small muted" data-i18n="footerTagline">عناية بالبشرة، ببساطة.</p>
-          <p class="small muted">© <span id="year"></span> <span data-i18n="footerCopy">Nutréa — عناية بالبشرة بوضوح وبساطة.</span></p>
-        </div>
-        <nav class="footer-nav" data-i18n-aria="navAria" aria-label="أقسام الصفحة">
-          <a href="#hero" data-i18n="navHero">الرئيسية</a>
-          <a href="#why" data-i18n="navWhy">ليه Nutréa</a>
-          <a href="#faq" data-i18n="navFaq">أسئلة</a>
-        </nav>
-        <ul class="social" data-i18n-aria="socialAria" aria-label="حسابات Nutréa على السوشيال ميديا">
-          <li>
-            <a class="social-btn" href="https://www.facebook.com/share/14t4gjhZiJD/" data-social="facebook" data-i18n-aria="socialFb" aria-label="Nutréa على فيسبوك" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a class="social-btn" href="https://www.instagram.com/nutrea_skin" data-social="instagram" data-i18n-aria="socialIg" aria-label="Nutréa على إنستجرام" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
-          </li>
-          <li>
-            <a class="social-btn" href="https://www.tiktok.com/@nutrea_skin" data-social="tiktok" data-i18n-aria="socialTt" aria-label="Nutréa على تيك توك" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 12.6a3.4 3.4 0 1 0 3.4 3.4V3.6c.5 2.4 2.4 4.2 4.8 4.4"/></svg>
-            </a>
-          </li>
+      <div class="ftr-col">
+        <h3 data-i18n="ftrPay">طرق الدفع</h3>
+        <ul class="paylist">
+          <li><svg class="ic"><use href="#i-cash"/></svg><span data-i18n="payCod">كاش عند الاستلام</span></li>
+          <li><svg class="ic"><use href="#i-arrow"/></svg><span>InstaPay</span></li>
+          <li><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="payVodafone">فودافون كاش</span></li>
         </ul>
+        <p class="ftr-note" data-i18n="ftrPayNote">الدفع بيتم على رقم المتجر، وبنتأكد من الأوردر على واتساب قبل الشحن.</p>
       </div>
-    </footer>
-  </section>
-</main>
+    </div>
 
-<aside class="welcome" id="welcomeCard" hidden role="dialog" aria-modal="false" data-i18n-aria="welcomeAria" aria-label="عرض الترحيب">
-  <button class="welcome-close" id="welcomeClose" type="button" data-i18n-aria="cartClose" aria-label="إغلاق">&times;</button>
-  <p class="welcome-line" id="welcomeLine1"></p>
-  <p class="welcome-line" id="welcomeLine2"></p>
-  <a class="welcome-cta" id="welcomeCta" href="#products" data-i18n="welcomeCta">اتفرج على المنتجات</a>
-</aside>
-
-<div class="pager-dots" id="pagerDots" data-i18n-aria="navAria" aria-label="أقسام الصفحة"></div>
-
-<div class="sheet-overlay" id="sheetOverlay" hidden></div>
-<aside class="sheet" id="productSheet" aria-hidden="true" data-i18n-aria="sheetAria" aria-label="تفاصيل المنتج">
-  <div class="sheet-head">
-    <h2 id="sheetTitle"></h2>
-    <button class="icon-btn" id="closeSheet" data-i18n-aria="cartClose" aria-label="إغلاق">&times;</button>
+    <div class="ftr-bottom">
+      <span>© <span id="year"></span> Nutréa</span>
+      <span data-i18n="ftrRights">كل الحقوق محفوظة</span>
+    </div>
   </div>
-  <div class="sheet-body" id="sheetBody"></div>
-</aside>
+</footer>
 
-<div class="drawer-overlay" id="overlay" hidden></div>
-<aside class="drawer" id="cartDrawer" aria-hidden="true" data-i18n-aria="cartAria" aria-label="السلة">
+<!-- ============ شريط التنقل السفلي ============ -->
+<nav class="tabbar" id="tabbar" aria-label="تنقل سريع">
+  <a href="#/c/all" class="tab" data-tab="shop"><svg class="ic"><use href="#i-shop"/></svg><span data-i18n="tabShop">المتجر</span></a>
+  <button class="tab" id="tabCart" type="button"><svg class="ic"><use href="#i-cart"/></svg><span data-i18n="tabCart">السلة</span><span class="badge badge-tab" id="cartBadgeTab" hidden>0</span></button>
+  <a href="#/account" class="tab" data-tab="account"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="tabAccount">حسابي</span></a>
+  <button class="tab" id="tabSearch" type="button"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="tabSearch">بحث</span></button>
+</nav>
+
+<!-- ============ زرار واتساب ============ -->
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg class="ic"><use href="#i-wa"/></svg>
+</a>
+
+<!-- ============ الطبقات ============ -->
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- منيو -->
+<aside class="drawer drawer-start" id="menuDrawer" aria-hidden="true" aria-label="القائمة">
   <div class="drawer-head">
-    <h2 data-i18n="cartTitle">السلة</h2>
-    <button class="icon-btn" id="closeCart" data-i18n-aria="cartClose" aria-label="إغلاق">&times;</button>
+    <span class="drawer-title" data-i18n="menuTitle">القائمة</span>
+    <button class="icon-btn" data-close type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
-  <div class="drawer-body">
-    <div id="cartItems"></div>
-    <form class="order-form" id="orderForm" novalidate>
-      <p class="order-form-title" data-i18n="orderFormTitle">بيانات الأوردر</p>
-      <label class="field"><span data-i18n="fName">الاسم</span>
-        <input id="f_name" type="text" autocomplete="name" data-i18n-ph="fNamePh">
-        <em class="field-err" id="err_name" hidden></em>
-      </label>
-      <label class="field"><span data-i18n="fPhone">الموبايل</span>
-        <input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" data-i18n-ph="fPhonePh">
-        <em class="field-err" id="err_phone" hidden></em>
-      </label>
-      <label class="field"><span data-i18n="fGov">المحافظة</span>
-        <select id="f_gov"></select>
-        <em class="field-err" id="err_gov" hidden></em>
-      </label>
-      <label class="field"><span data-i18n="fAddress">العنوان بالتفصيل</span>
-        <textarea id="f_address" rows="2" autocomplete="street-address" data-i18n-ph="fAddressPh"></textarea>
-        <em class="field-err" id="err_address" hidden></em>
-      </label>
-      <label class="field"><span data-i18n="fNote">ملاحظة (اختياري)</span>
-        <input id="f_note" type="text" data-i18n-ph="fNotePh">
-      </label>
-    </form>
-    <div class="order-done" id="orderPending" hidden>
-      <p class="order-done-title" data-i18n="pendingTitle">خطوة أخيرة في واتساب</p>
-      <p class="order-done-ref"><span data-i18n="orderRefLabel">رقم الأوردر</span>&nbsp;<strong id="pendingRef">—</strong></p>
-      <p class="order-done-note" data-i18n="pendingBody">فتحنا واتساب وجواه رسالة الأوردر. لازم تدوس Send جوه واتساب — الأوردر مش بيتسجل عندنا غير لما الرسالة توصلك.</p>
-      <div class="order-done-actions">
-        <button type="button" class="btn btn-line btn-sm" id="confirmSent" data-i18n="pendingConfirm">أنا بعت الرسالة</button>
-        <a class="btn btn-line btn-sm" id="reopenWa" href="#" target="_blank" rel="noopener" data-i18n="openWhatsAppAgain">افتح واتساب تاني</a>
-      </div>
+  <div class="drawer-body menu-body">
+    <p class="menu-label" data-i18n="menuShop">تسوقي حسب القسم</p>
+    <a class="menu-row" href="#/c/body"><span data-i18n="catBody">العناية بالجسم</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+    <a class="menu-row" href="#/c/face"><span data-i18n="catFace">الوجه والشفايف</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+    <a class="menu-row" href="#/c/bundles"><span data-i18n="catBundles">الباندلات</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+    <a class="menu-row" href="#/c/bundles"><span data-i18n="menuGifts">بوكسات الهدايا</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+    <a class="menu-row" href="#/c/all"><span data-i18n="navShopAll">كل المنتجات</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+
+    <p class="menu-label" data-i18n="menuHelp">معلومات ومساعدة</p>
+    <a class="menu-row" href="#/checkout"><span data-i18n="ftrHowOrder">طريقة الطلب</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+    <a class="menu-row" href="#/account"><span data-i18n="menuLogin">تسجيل الدخول</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+    <a class="menu-row" href="#" id="menuWa"><span data-i18n="menuContact">تواصل معنا</span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+
+    <div class="menu-contact">
+      <a href="#" class="contact-line" id="menuWa2"><svg class="ic"><use href="#i-wa"/></svg><span class="phone-num">01099558025</span></a>
+      <p class="contact-line"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="menuShipAll">شحن لكل محافظات مصر</span></p>
+      <p class="contact-line"><svg class="ic"><use href="#i-cash"/></svg><span data-i18n="menuPayAll">كاش عند الاستلام · انستاباي · فودافون كاش</span></p>
     </div>
-    <div class="order-done" id="orderDone" hidden>
-      <p class="order-done-title" data-i18n="doneTitle">اتسجل في طلباتي</p>
-      <p class="order-done-ref"><span data-i18n="orderRefLabel">رقم الأوردر</span>&nbsp;<strong id="orderRef">—</strong></p>
-      <p class="order-done-note" data-i18n="doneBody">استنى تأكيد مننا على واتساب. لو حبيت تتابع، قولنا رقم الأوردر ده.</p>
-      <div class="order-done-actions">
-        <button type="button" class="btn btn-line btn-sm" id="copyRef" data-i18n="orderCopy">انسخ رقم الأوردر</button>
-      </div>
-    </div>
-    <div class="my-orders" id="myOrders" hidden>
-      <p class="my-orders-title" data-i18n="myOrders">طلباتي</p>
-      <div id="myOrdersList"></div>
-      <p class="privacy-note" data-i18n="privacyNote">مفيش بيانات شخصية محفوظة على الجهاز.</p>
-      <button type="button" class="clear-saved" id="clearSaved" data-i18n="clearSaved">امسح طلباتي من الجهاز</button>
-    </div>
-    <div class="pay-block">
-      <p class="pay-title" data-i18n="payTitle">طرق الدفع</p>
-      <div class="pay-item">
-        <p class="pay-name" data-i18n="payCash">الدفع عند الاستلام</p>
-        <p class="pay-note" data-i18n="payCashNote">متاح لمعظم المحافظات بعد تأكيد الطلب على واتساب.</p>
-      </div>
-      <div class="pay-item">
-        <p class="pay-name" data-i18n="payInsta">التحويل عبر InstaPay</p>
-        <p class="pay-note" data-i18n="payInstaNote">متاح، ويُرجى إرسال صورة التحويل على واتساب.</p>
-        <p class="pay-line"><span class="pay-num" dir="ltr" data-insta-num>01099558025</span><button class="pay-copy" type="button" data-copy data-i18n="payCopy">انسخ الرقم</button></p>
-        <a class="pay-wa" data-insta-wa href="#" target="_blank" rel="noopener" data-i18n="payInstaCta">أرسل التحويل على واتساب</a>
-      </div>
   </div>
-  <div class="drawer-foot">
-    <div class="total-row sub-row" id="subtotalRow" hidden><span data-i18n="cartSubtotal">الإجمالي الفرعي</span><strong id="cartSubtotal"></strong></div>
-    <div class="total-row sub-row discount-row" id="discountRow" hidden><span id="discountLabel"></span><strong id="discountAmount"></strong></div>
-    <div class="total-row sub-row" id="shippingRow" hidden><span data-i18n="cartShipping">الشحن</span><strong id="cartShippingVal"></strong></div>
-    <div class="total-row"><span data-i18n="cartTotal">الإجمالي</span><strong id="cartTotal">0</strong></div>
-    <div class="pay-choice" id="payChoice">
-      <p class="pay-choice-label" data-i18n="payChoose">طريقة الدفع</p>
-      <div class="pay-choice-row">
-        <button type="button" class="pay-opt active" data-pay="cash" aria-pressed="true" data-i18n="payCash">الدفع عند الاستلام</button>
-        <button type="button" class="pay-opt" data-pay="insta" aria-pressed="false" data-i18n="payInsta">التحويل عبر InstaPay</button>
-      </div>
-    </div>
-    <a class="btn btn-accent btn-block" id="checkoutBtn" href="#" data-i18n="checkoutBtn">أكمل الطلب على واتساب</a>
-    <p class="small muted center" data-i18n="checkoutNote">الطلب بيتم على واتساب، مفيش دفع أونلاين.</p>
+  <div class="drawer-foot lang-foot">
+    <button class="lang-switch" id="langSwitch" type="button">
+      <svg class="ic"><use href="#i-leaf"/></svg>
+      <span id="langSwitchLabel">English</span>
+      <svg class="ic chev"><use href="#i-chev"/></svg>
+    </button>
   </div>
 </aside>
 
-<script src="assets/products.js?v=21"></script>
-<script src="assets/i18n.js?v=33"></script>
-<script src="assets/app.js?v=31"></script>
+<!-- كارِت -->
+<aside class="drawer drawer-end" id="cartDrawer" aria-hidden="true" aria-label="السلة">
+  <div class="drawer-head">
+    <span class="drawer-title" data-i18n="cartTitle">سلة المشتريات</span>
+    <button class="icon-btn" data-close type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="cart-ship" id="cartShip"></div>
+  <div class="drawer-body cart-body" id="cartBody"></div>
+  <div class="drawer-foot cart-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ورقة الترتيب -->
+<div class="sheet" id="sortSheet" aria-hidden="true" role="dialog" aria-label="ترتيب المنتجات">
+  <div class="sheet-head">
+    <span data-i18n="sortTitle">ترتيب حسب</span>
+    <button class="icon-btn" data-close type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sortList"></div>
+</div>
+
+<!-- لوحة الفلتر -->
+<aside class="panel panel-start" id="filterPanel" aria-hidden="true" aria-label="فلتر">
+  <div class="drawer-head">
+    <span class="drawer-title" data-i18n="filterTitle">فلتر</span>
+    <button class="icon-btn" data-close type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body filter-body">
+    <div class="fblock">
+      <h4 data-i18n="fAvail">التوفر</h4>
+      <label class="check"><input type="checkbox" id="fInStock"><span data-i18n="fInStock">متوفر في المخزن</span></label>
+    </div>
+    <div class="fblock">
+      <h4 data-i18n="fPrice">السعر</h4>
+      <div class="range" id="rangeWrap">
+        <div class="range-rail"><div class="range-fill" id="rangeFill"></div></div>
+        <input type="range" id="rMin" step="10">
+        <input type="range" id="rMax" step="10">
+      </div>
+      <p class="range-label"><span id="rangeText">—</span></p>
+    </div>
+    <div class="fblock fblock-actions">
+      <button class="btn btn-solid" id="applyFilter" type="button" data-i18n="fApply">تطبيق</button>
+      <button class="btn btn-ghost" id="resetFilter" type="button" data-i18n="fReset">إلغاء الفلتر</button>
+    </div>
+  </div>
+</aside>
+
+<!-- البحث -->
+<div class="search-ov" id="searchOverlay" aria-hidden="true" role="dialog" aria-label="بحث">
+  <div class="search-head">
+    <h2 data-i18n="searchTitle">ابحث في المتجر</h2>
+    <button class="icon-btn" data-close type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="search-body">
+    <label class="select-wrap">
+      <select id="searchCat">
+        <option value="all" data-i18n="searchAllCats">كل الأقسام</option>
+      </select>
+      <svg class="ic chev"><use href="#i-chev"/></svg>
+    </label>
+    <div class="search-field">
+      <input type="search" id="searchInput" placeholder="ابحث عن منتج…" data-i18n-ph="searchPh" autocomplete="off">
+      <button class="search-go" id="searchGo" type="button" aria-label="بحث"><svg class="ic"><use href="#i-search"/></svg></button>
+    </div>
+    <p class="chip-label" data-i18n="searchPopular">الأكثر طلبًا</p>
+    <div class="chips" id="searchChips"></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- عرض سريع -->
+<div class="modal" id="quickView" aria-hidden="true" role="dialog" aria-label="عرض سريع">
+  <div class="modal-card" id="quickCard"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js?v=1"></script>
+<script src="assets/i18n.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
 </body>
 </html>
