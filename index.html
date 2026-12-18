@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=36">
+<link rel="stylesheet" href="assets/styles.css?v=37">
 <link rel="icon" href="assets/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 </head>
@@ -321,18 +321,28 @@
         <input id="f_note" type="text" data-i18n-ph="fNotePh">
       </label>
     </form>
+    <div class="order-done" id="orderPending" hidden>
+      <p class="order-done-title" data-i18n="pendingTitle">خطوة أخيرة في واتساب</p>
+      <p class="order-done-ref"><span data-i18n="orderRefLabel">رقم الأوردر</span>&nbsp;<strong id="pendingRef">—</strong></p>
+      <p class="order-done-note" data-i18n="pendingBody">فتحنا واتساب وجواه رسالة الأوردر. لازم تدوس Send جوه واتساب — الأوردر مش بيتسجل عندنا غير لما الرسالة توصلك.</p>
+      <div class="order-done-actions">
+        <button type="button" class="btn btn-line btn-sm" id="confirmSent" data-i18n="pendingConfirm">أنا بعت الرسالة</button>
+        <a class="btn btn-line btn-sm" id="reopenWa" href="#" target="_blank" rel="noopener" data-i18n="openWhatsAppAgain">افتح واتساب تاني</a>
+      </div>
+    </div>
     <div class="order-done" id="orderDone" hidden>
-      <p class="order-done-title" data-i18n="orderSentTitle">الأوردر اتسجل عندك</p>
+      <p class="order-done-title" data-i18n="doneTitle">اتسجل في طلباتي</p>
       <p class="order-done-ref"><span data-i18n="orderRefLabel">رقم الأوردر</span>&nbsp;<strong id="orderRef">—</strong></p>
-      <p class="order-done-note" data-i18n="orderSentBody">ابعت الرسالة على واتساب عشان نأكد الأوردر.</p>
+      <p class="order-done-note" data-i18n="doneBody">استنى تأكيد مننا على واتساب. لو حبيت تتابع، قولنا رقم الأوردر ده.</p>
       <div class="order-done-actions">
         <button type="button" class="btn btn-line btn-sm" id="copyRef" data-i18n="orderCopy">انسخ رقم الأوردر</button>
-        <a class="btn btn-line btn-sm" id="reopenWa" href="#" target="_blank" rel="noopener" data-i18n="openWhatsAppAgain">افتح واتساب تاني</a>
       </div>
     </div>
     <div class="my-orders" id="myOrders" hidden>
       <p class="my-orders-title" data-i18n="myOrders">طلباتي</p>
       <div id="myOrdersList"></div>
+      <p class="privacy-note" data-i18n="privacyNote">مفيش بيانات شخصية محفوظة على الجهاز.</p>
+      <button type="button" class="clear-saved" id="clearSaved" data-i18n="clearSaved">امسح طلباتي من الجهاز</button>
     </div>
     <div class="pay-block">
       <p class="pay-title" data-i18n="payTitle">طرق الدفع</p>
@@ -365,7 +375,7 @@
 </aside>
 
 <script src="assets/products.js?v=21"></script>
-<script src="assets/i18n.js?v=32"></script>
-<script src="assets/app.js?v=30"></script>
+<script src="assets/i18n.js?v=33"></script>
+<script src="assets/app.js?v=31"></script>
 </body>
 </html>
