@@ -38,6 +38,12 @@
     $$("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     var lbl = $("#langSwitchLabel");
     if (lbl) lbl.textContent = lang === "ar" ? "English" : "العربية";
+    var hl = $("#hdrLang");
+    if (hl) {
+      hl.textContent = lang === "ar" ? "EN" : "ع";
+      hl.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل للعربية");
+      hl.setAttribute("lang", lang === "ar" ? "en" : "ar");
+    }
     var hours = $("#ftrHours");
     if (hours) hours.textContent = L(D.contact.hours);
     var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
@@ -775,6 +781,7 @@
     var sb = $("#searchBtn"); if (sb) sb.addEventListener("click", openSearch);
     var ts = $("#tabSearch"); if (ts) ts.addEventListener("click", openSearch);
     var ls = $("#langSwitch"); if (ls) ls.addEventListener("click", toggleLang);
+    var hls = $("#hdrLang"); if (hls) hls.addEventListener("click", toggleLang);
 
     var scrim = $("#scrim"); if (scrim) scrim.addEventListener("click", closeAll);
 
