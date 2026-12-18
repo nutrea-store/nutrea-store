@@ -575,6 +575,7 @@
   var SEQ_KEY = "nutrea-order-seq-v1";
   var orderForm = document.getElementById("orderForm");
   var orderDone = document.getElementById("orderDone");
+  var orderPending = document.getElementById("orderPending");
   var myOrdersBox = document.getElementById("myOrders");
   var myOrdersList = document.getElementById("myOrdersList");
   var lastOrder = null;
@@ -603,13 +604,13 @@
     if (keep) sel.value = keep;
   }
 
-  function readDraft() { try { return JSON.parse(localStorage.getItem(DKEY)) || {}; } catch (e) { return {}; } }
+  function readDraft() { try { return JSON.parse(sessionStorage.getItem(DKEY)) || {}; } catch (e) { return {}; } }
   function saveDraft() {
     var d = {};
     ["name", "phone", "gov", "address", "note"].forEach(function (k) {
       var f = el("f_" + k); if (f) d[k] = f.value;
     });
-    try { localStorage.setItem(DKEY, JSON.stringify(d)); } catch (e) {}
+    try { sessionStorage.setItem(DKEY, JSON.stringify(d)); } catch (e) {}
   }
   var draftRestored = false;
   function restoreDraft() {
@@ -626,15 +627,13 @@
   }
   function saveOrders(a) { try { localStorage.setItem(ORDERS_KEY, JSON.stringify(a)); } catch (e) {} }
   function nextRef() {
-    var max = 0;
-    try { max = parseInt(localStorage.getItem(SEQ_KEY) || "0", 10) || 0; } catch (e) {}
-    readOrders().forEach(function (o) {
-      var m = String(o.ref || "").match(/(\d+)$/);
-      if (m) max = Math.max(max, parseInt(m[1], 10));
-    });
-    var n = max + 1;
-    try { localStorage.setItem(SEQ_KEY, String(n)); } catch (e) {}
-    return "NT-" + pad4(n);
+    var d = new Date();
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return "NT-" + String(d.getFullYear()).slice(2) + p2(d.getMonth() + 1) + p2(d.getDate()) +
+      "-" + p2(d.getHours()) + p2(d.getMinutes());
+  }
+  function cartSignature() {
+    return Object.keys(cart).sort().map(function (k) { return k + "x" + cart[k]; }).join("|");
   }
 
   function orderItems() {
@@ -711,14 +710,29 @@
     return { name: name, phone: phone, gov: gov, address: address, note: note };
   }
 
-  function showDone(ref, text) {
+  function showPending(ref, text) {
+    if (orderPending) {
+      el("pendingRef").textContent = ref;
+      var re = el("reopenWa");
+      if (re) re.href = waLink(text);
+      orderPending.hidden = false;
+      if (orderDone) orderDone.hidden = true;
+      try { orderPending.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+  }
+  function showDone(ref) {
     if (!orderDone) return;
     el("orderRef").textContent = ref;
-    var re = el("reopenWa");
-    if (re) re.href = waLink(text);
     orderDone.hidden = false;
-    if (cartItems) cartItems.hidden = true;
+    if (orderPending) orderPending.hidden = true;
     try { orderDone.scrollIntoView({ block: "nearest" }); } catch (e) {}
+  }
+  function clearForm() {
+    ["name", "phone", "gov", "address", "note"].forEach(function (k) {
+      var f = el("f_" + k); if (f) { f.value = ""; showErr(k, ""); }
+    });
+    draftRestored = true;
+    try { sessionStorage.removeItem(DKEY); } catch (e) {}
   }
 
   function renderOrders() {
@@ -731,13 +745,15 @@
       try { d = new Date(o.at).toLocaleDateString(isRTL() ? "ar-EG" : "en-GB", { day: "numeric", month: "long" }); } catch (e) {}
       var n = (o.items || []).length;
       var amount = (o.total != null) ? money(o.total) : t("priceTba");
-      var msg = o.text || "";
+      var ping = waLink(t("msgFollowUp") + o.ref);
       return '<div class="ord"><div class="ord-main"><span class="ord-ref">' + o.ref + '</span>' +
-        '<span class="ord-meta">' + d + ' · ' + numText(n) + " " + t("ordItems") + ' · ' + amount + '</span></div>' +
-        '<div class="ord-side"><a href="' + waLink(msg) + '" target="_blank" rel="noopener">' + t("ordSendAgain") + '</a></div></div>';
+        '<span class="ord-meta">' + d + ' · ' + numText(n) + " " + t("ordItems") + ' · ' + amount + '</span>' +
+        '<span class="ord-status">' + t("ordStatusSent") + '</span></div>' +
+        '<div class="ord-side"><a href="' + ping + '" target="_blank" rel="noopener">' + t("ordFollowUp") + '</a></div></div>';
     }).join("");
   }
 
+  var pending = null;   // { ref, sig, text, cust } — في الذاكرة بس، مش بيتخزن
   function submitOrder() {
     if (!Object.keys(cart).length) return;
     var cust = collectCustomer();
@@ -746,30 +762,46 @@
       if (bad) { try { bad.focus({ preventScroll: true }); bad.scrollIntoView({ block: "center" }); } catch (e) {} }
       return;
     }
-    saveDraft();
-    var ref = nextRef();
+    var sig = cartSignature();
+    if (!pending || pending.sig !== sig) pending = { ref: nextRef(), sig: sig };
+    var text = orderMessage(pending.ref, cust, payMethod);
+    pending.text = text; pending.cust = cust;
+    window.open(waLink(text), "_blank");
+    showPending(pending.ref, text);
+  }
+
+  function confirmSent() {
+    if (!pending || !pending.cust) return;
     var s = summaryTotals();
-    var text = orderMessage(ref, cust, payMethod);
-    var usedDiscount = !!(foPct() && s.priced && s.disc > 0);
     var orders = readOrders();
     orders.unshift({
-      ref: ref, at: new Date().toISOString(), items: s.items,
-      subtotal: (s.priced ? s.sub : null), discount: (s.priced ? s.disc : null),
-      shipping: (s.priced ? s.fee : null), total: s.total,
-      customer: cust, method: payMethod, text: text
+      ref: pending.ref, at: new Date().toISOString(), status: "sent",
+      items: s.items.map(function (it) { return { name: it.name, qty: it.qty }; }),
+      total: s.total
     });
     saveOrders(orders);
-    lastOrder = { ref: ref, text: text };
-    window.open(waLink(text), "_blank");
-    if (usedDiscount) { try { localStorage.setItem(OKEY, "1"); } catch (err) {} }
-    cart = {}; save(cart); renderCart(); renderOrders(); renderBar();
-    showDone(ref, text);
+    try { localStorage.setItem(OKEY, "1"); } catch (e) {}
+    var ref = pending.ref;
+    pending = null;
+    cart = {}; save(cart);
+    clearForm();
+    renderCart(); renderOrders(); renderBar();
+    showDone(ref);
   }
 
   if (orderForm) {
     orderForm.addEventListener("input", saveDraft);
     orderForm.addEventListener("change", saveDraft);
     orderForm.addEventListener("submit", function (e) { e.preventDefault(); submitOrder(); });
+  }
+  var confirmBtn = el("confirmSent");
+  if (confirmBtn) confirmBtn.addEventListener("click", confirmSent);
+  var clearSavedBtn = el("clearSaved");
+  if (clearSavedBtn) {
+    clearSavedBtn.addEventListener("click", function () {
+      try { localStorage.removeItem(ORDERS_KEY); localStorage.removeItem(SEQ_KEY); } catch (e) {}
+      renderOrders();
+    });
   }
   var copyRefBtn = el("copyRef");
   if (copyRefBtn) {

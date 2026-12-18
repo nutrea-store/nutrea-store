@@ -910,3 +910,7 @@ html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
 .ord-meta{font-size:.72rem;color:var(--ink-soft)}
 .ord-side{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;flex:none}
 .ord-side a{color:var(--green);text-decoration:underline;font-size:.74rem}
+.ord-status{font-size:.7rem;color:var(--green);font-weight:500}
+.privacy-note{font-size:.7rem;color:var(--ink-soft);margin:.6rem 0 .3rem}
+.clear-saved{background:none;border:0;padding:0;font:inherit;font-size:.74rem;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
+.clear-saved:hover{color:var(--ink)}
