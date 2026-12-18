@@ -118,6 +118,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-alt]"), function (el) {
       el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+    });
     localizeStepNumbers();
   }
   function localizeStepNumbers() {
@@ -354,10 +357,13 @@
     if (!ids.length) {
       cartItems.innerHTML = '<p class="empty">' + t("cartEmpty") + '</p>';
       checkoutBtn.setAttribute("aria-disabled", "true");
+      setFormVisible(false);
       updateInsta();
       return;
     }
     checkoutBtn.removeAttribute("aria-disabled");
+    setFormVisible(true);
+    if (cartItems) cartItems.hidden = false;
     cartItems.innerHTML = ids.map(function (id) {
       var p = find(id);
       return '<div class="line">' +
@@ -365,7 +371,9 @@
         '<div class="line-info"><strong>' + lineName(id) + '</strong><span class="lp">' + (p.price == null ? t("priceSoon") : money(p.price)) + '</span>' +
         '<div class="qty"><button data-dec="' + id + '" aria-label="' + t("dec") + '">−</button>' +
         '<span>' + (isRTL() ? cart[id].toLocaleString("ar-EG") : cart[id]) + '</span>' +
-        '<button data-inc="' + id + '" aria-label="' + t("inc") + '">+</button></div></div></div>';
+        '<button data-inc="' + id + '" aria-label="' + t("inc") + '">+</button></div>' +
+        (p.price == null ? '' : '<span class="line-total">' + t("lineTotal") + money(p.price * cart[id]) + '</span>') +
+        '</div></div>';
     }).join("");
     updateInsta();
   }
@@ -547,16 +555,231 @@
 
   checkoutBtn.addEventListener("click", function (e) {
     e.preventDefault();
-    var lines = orderLines();
-    if (!lines) return;
-    var usedDiscount = !!(foPct() && totals().total > 0);
-    window.open(waLink(lines.join("\n")), "_blank");
-    if (usedDiscount) {
-      try { localStorage.setItem(OKEY, "1"); } catch (err) {}
-      renderBar();
-      renderCart();
-    }
+    submitOrder();
   });
+
+  /* ===================== أوردر منظم: فورم + رقم أوردر + طلباتي ===================== */
+  var GOVS = [
+    ["القاهرة", "Cairo"], ["الجيزة", "Giza"], ["الإسكندرية", "Alexandria"],
+    ["القليوبية", "Qalyubia"], ["الدقهلية", "Dakahlia"], ["الشرقية", "Sharqia"],
+    ["الغربية", "Gharbia"], ["المنوفية", "Monufia"], ["البحيرة", "Beheira"],
+    ["كفر الشيخ", "Kafr El Sheikh"], ["دمياط", "Damietta"], ["بورسعيد", "Port Said"],
+    ["الإسماعيلية", "Ismailia"], ["السويس", "Suez"], ["شمال سيناء", "North Sinai"],
+    ["جنوب سيناء", "South Sinai"], ["الفيوم", "Fayoum"], ["بني سويف", "Beni Suef"],
+    ["المنيا", "Minya"], ["أسيوط", "Asyut"], ["سوهاج", "Sohag"],
+    ["قنا", "Qena"], ["الأقصر", "Luxor"], ["أسوان", "Aswan"],
+    ["البحر الأحمر", "Red Sea"], ["الوادي الجديد", "New Valley"], ["مطروح", "Matrouh"]
+  ];
+  var DKEY = "nutrea-order-draft-v1";
+  var ORDERS_KEY = "nutrea-orders-v1";
+  var SEQ_KEY = "nutrea-order-seq-v1";
+  var orderForm = document.getElementById("orderForm");
+  var orderDone = document.getElementById("orderDone");
+  var myOrdersBox = document.getElementById("myOrders");
+  var myOrdersList = document.getElementById("myOrdersList");
+  var lastOrder = null;
+
+  function el(id) { return document.getElementById(id); }
+  function setFormVisible(on) { if (orderForm) orderForm.hidden = !on; }
+  function pad4(n) { var s = String(n); while (s.length < 4) s = "0" + s; return s; }
+
+  function normPhone(v) {
+    var d = String(v || "").replace(/[^\d]/g, "");
+    if (d.indexOf("0020") === 0) d = d.slice(4);
+    else if (d.indexOf("20") === 0 && d.length >= 12) d = d.slice(2);
+    if (d.length === 10 && d.charAt(0) === "1") d = "0" + d;
+    return d;
+  }
+  function validPhone(d) { return /^01[0125][0-9]{8}$/.test(d); }
+
+  function renderGovs() {
+    var sel = el("f_gov");
+    if (!sel) return;
+    var keep = sel.value;
+    sel.innerHTML = '<option value="">' + t("fGovPh") + '</option>' + GOVS.map(function (g) {
+      var lab = isRTL() ? g[0] : g[1];
+      return '<option value="' + g[0] + '">' + lab + '</option>';
+    }).join("");
+    if (keep) sel.value = keep;
+  }
+
+  function readDraft() { try { return JSON.parse(localStorage.getItem(DKEY)) || {}; } catch (e) { return {}; } }
+  function saveDraft() {
+    var d = {};
+    ["name", "phone", "gov", "address", "note"].forEach(function (k) {
+      var f = el("f_" + k); if (f) d[k] = f.value;
+    });
+    try { localStorage.setItem(DKEY, JSON.stringify(d)); } catch (e) {}
+  }
+  var draftRestored = false;
+  function restoreDraft() {
+    if (draftRestored) return;
+    var d = readDraft();
+    ["name", "phone", "gov", "address", "note"].forEach(function (k) {
+      var f = el("f_" + k); if (f && d[k]) f.value = d[k];
+    });
+    draftRestored = true;
+  }
+
+  function readOrders() {
+    try { var a = JSON.parse(localStorage.getItem(ORDERS_KEY)); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function saveOrders(a) { try { localStorage.setItem(ORDERS_KEY, JSON.stringify(a)); } catch (e) {} }
+  function nextRef() {
+    var max = 0;
+    try { max = parseInt(localStorage.getItem(SEQ_KEY) || "0", 10) || 0; } catch (e) {}
+    readOrders().forEach(function (o) {
+      var m = String(o.ref || "").match(/(\d+)$/);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    var n = max + 1;
+    try { localStorage.setItem(SEQ_KEY, String(n)); } catch (e) {}
+    return "NT-" + pad4(n);
+  }
+
+  function orderItems() {
+    var out = [];
+    Object.keys(cart).forEach(function (id) {
+      var p = find(id); if (!p || !cart[id]) return;
+      var unit = (p.price == null ? null : p.price);
+      out.push({ key: id, name: lineName(id), qty: cart[id], unit: unit, line: (unit == null ? null : unit * cart[id]) });
+    });
+    return out;
+  }
+  function summaryTotals() {
+    var items = orderItems(), sub = 0, priced = false;
+    items.forEach(function (it) { if (it.line != null) { sub += it.line; priced = true; } });
+    var disc = priced ? discountOf(sub) : 0;
+    var net = sub - disc;
+    var freeShip = !!(priced && FS_CFG && sub >= FS_CFG);
+    var fee = null;
+    if (priced) {
+      if (freeShip) fee = 0;
+      else if (typeof OFFERS.shippingFee === "number") fee = OFFERS.shippingFee;
+    }
+    var total = (priced && fee != null) ? net + fee : null;
+    return { items: items, sub: sub, priced: priced, disc: disc, net: net, freeShip: freeShip, fee: fee, total: total };
+  }
+  function shippingText(s) {
+    if (!s.priced) return t("shipTbd");
+    if (s.freeShip) return t("shipFree");
+    return s.fee == null ? t("shipTbd") : money(s.fee);
+  }
+
+  function orderMessage(ref, cust, method) {
+    var s = summaryTotals();
+    var L = [];
+    L.push(t("msgTitle"));
+    L.push(t("msgRef") + ref);
+    L.push("");
+    s.items.forEach(function (it) {
+      L.push(numText(it.qty) + " × " + it.name + " — " + (it.unit == null ? t("priceSoon") : money(it.line)));
+    });
+    L.push("");
+    L.push(t("orderSubtotal") + (s.priced ? money(s.sub) : t("priceTba")));
+    if (s.priced && foPct()) L.push(t("orderDiscount").replace("{p}", pctText()) + money(s.disc));
+    L.push(t("orderShipping") + shippingText(s));
+    L.push(t("orderTotal") + (s.total != null ? money(s.total) : t("priceTba")));
+    L.push("");
+    L.push(t("msgName") + cust.name);
+    L.push(t("msgPhone") + cust.phone);
+    L.push(t("msgGov") + cust.gov);
+    L.push(t("msgAddr") + cust.address);
+    if (cust.note) L.push(t("msgNote") + cust.note);
+    L.push(t("payMethodLine") + payLabel(method));
+    return L.join("\n");
+  }
+
+  function showErr(k, msg) {
+    var e = el("err_" + k), f = el("f_" + k);
+    if (e) { e.textContent = msg || ""; e.hidden = !msg; }
+    if (f && f.parentNode) f.parentNode.classList.toggle("invalid", !!msg);
+  }
+  function collectCustomer() {
+    var name = (el("f_name").value || "").trim();
+    var phone = normPhone(el("f_phone").value);
+    var gov = el("f_gov").value || "";
+    var address = (el("f_address").value || "").trim();
+    var note = (el("f_note").value || "").trim();
+    var ok = true;
+    showErr("name", name.length < 2 ? t("errName") : ""); if (name.length < 2) ok = false;
+    showErr("phone", validPhone(phone) ? "" : t("errPhone")); if (!validPhone(phone)) ok = false;
+    showErr("gov", gov ? "" : t("errGov")); if (!gov) ok = false;
+    showErr("address", address.length < 6 ? t("errAddress") : ""); if (address.length < 6) ok = false;
+    if (!ok) return null;
+    el("f_phone").value = phone;
+    return { name: name, phone: phone, gov: gov, address: address, note: note };
+  }
+
+  function showDone(ref, text) {
+    if (!orderDone) return;
+    el("orderRef").textContent = ref;
+    var re = el("reopenWa");
+    if (re) re.href = waLink(text);
+    orderDone.hidden = false;
+    if (cartItems) cartItems.hidden = true;
+    try { orderDone.scrollIntoView({ block: "nearest" }); } catch (e) {}
+  }
+
+  function renderOrders() {
+    if (!myOrdersBox || !myOrdersList) return;
+    var list = readOrders();
+    if (!list.length) { myOrdersBox.hidden = true; myOrdersList.innerHTML = ""; return; }
+    myOrdersBox.hidden = false;
+    myOrdersList.innerHTML = list.slice(0, 8).map(function (o) {
+      var d = "";
+      try { d = new Date(o.at).toLocaleDateString(isRTL() ? "ar-EG" : "en-GB", { day: "numeric", month: "long" }); } catch (e) {}
+      var n = (o.items || []).length;
+      var amount = (o.total != null) ? money(o.total) : t("priceTba");
+      var msg = o.text || "";
+      return '<div class="ord"><div class="ord-main"><span class="ord-ref">' + o.ref + '</span>' +
+        '<span class="ord-meta">' + d + ' · ' + numText(n) + " " + t("ordItems") + ' · ' + amount + '</span></div>' +
+        '<div class="ord-side"><a href="' + waLink(msg) + '" target="_blank" rel="noopener">' + t("ordSendAgain") + '</a></div></div>';
+    }).join("");
+  }
+
+  function submitOrder() {
+    if (!Object.keys(cart).length) return;
+    var cust = collectCustomer();
+    if (!cust) {
+      var bad = orderForm && orderForm.querySelector(".field.invalid input, .field.invalid select, .field.invalid textarea");
+      if (bad) { try { bad.focus({ preventScroll: true }); bad.scrollIntoView({ block: "center" }); } catch (e) {} }
+      return;
+    }
+    saveDraft();
+    var ref = nextRef();
+    var s = summaryTotals();
+    var text = orderMessage(ref, cust, payMethod);
+    var usedDiscount = !!(foPct() && s.priced && s.disc > 0);
+    var orders = readOrders();
+    orders.unshift({
+      ref: ref, at: new Date().toISOString(), items: s.items,
+      subtotal: (s.priced ? s.sub : null), discount: (s.priced ? s.disc : null),
+      shipping: (s.priced ? s.fee : null), total: s.total,
+      customer: cust, method: payMethod, text: text
+    });
+    saveOrders(orders);
+    lastOrder = { ref: ref, text: text };
+    window.open(waLink(text), "_blank");
+    if (usedDiscount) { try { localStorage.setItem(OKEY, "1"); } catch (err) {} }
+    cart = {}; save(cart); renderCart(); renderOrders(); renderBar();
+    showDone(ref, text);
+  }
+
+  if (orderForm) {
+    orderForm.addEventListener("input", saveDraft);
+    orderForm.addEventListener("change", saveDraft);
+    orderForm.addEventListener("submit", function (e) { e.preventDefault(); submitOrder(); });
+  }
+  var copyRefBtn = el("copyRef");
+  if (copyRefBtn) {
+    copyRefBtn.addEventListener("click", function () {
+      var ref = el("orderRef").textContent || "";
+      function done() { copyRefBtn.textContent = t("orderCopied"); setTimeout(function () { copyRefBtn.textContent = t("orderCopy"); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ref).then(done, done);
+      else done();
+    });
+  }
 
   /* ---------- شريط الإعلان: رسالتين بيتبدلوا ---------- */
   var barTimer = null;
@@ -779,6 +1002,9 @@
     renderWelcome();
     renderProducts();
     renderCart();
+    renderGovs();
+    restoreDraft();
+    renderOrders();
     updateContact();
     updateInsta();
     labelDots();

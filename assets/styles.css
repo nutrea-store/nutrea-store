@@ -875,3 +875,38 @@ html[lang="en"] .how-list span{line-height:1.7;font-size:.88rem}
   .routine-top{grid-template-columns:.85fr 1.15fr;align-items:center}
   .hero-media img{width:auto;max-width:100%;max-height:calc(100vh - 250px);margin-inline:auto}
 }
+
+/* ===================== أوردر منظم: فورم + رقم أوردر + طلباتي ===================== */
+#cartItems{display:flex;flex-direction:column;gap:1rem}
+#cartItems[hidden]{display:none}
+.line-total{display:block;font-size:.76rem;color:var(--ink-soft);margin-top:.2rem}
+.order-form{display:flex;flex-direction:column;gap:.55rem;border-top:1px solid var(--line);padding-top:.9rem}
+.order-form[hidden]{display:none}
+.order-form-title{margin:0 0 .1rem;font-size:.82rem;font-weight:700;color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:.2rem}
+.field > span{font-size:.75rem;color:var(--ink-soft)}
+.field input,.field select,.field textarea{
+  font:inherit;font-size:.88rem;color:var(--ink);background:var(--cream);
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem;width:100%;
+}
+.field textarea{resize:vertical;min-height:2.7rem;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.field-err{font-size:.72rem;color:var(--ink);font-style:normal;font-weight:500}
+.order-done{border:1px solid var(--green);background:var(--cream);border-radius:12px;padding:.85rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+.order-done-title{margin:0;font-size:.88rem;font-weight:700;color:var(--green)}
+.order-done-ref{margin:0;font-size:.82rem;color:var(--ink-soft)}
+.order-done-ref strong{font-size:1rem;color:var(--ink);letter-spacing:.04em;display:inline-block;direction:ltr;margin-inline-start:.35rem}
+.order-done-note{margin:0;font-size:.76rem;color:var(--ink-soft)}
+.order-done-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.2rem}
+.btn-sm{padding:.42rem .75rem;font-size:.76rem}
+.my-orders{border-top:1px solid var(--line);padding-top:.9rem}
+.my-orders[hidden]{display:none}
+.my-orders-title{margin:0 0 .4rem;font-size:.82rem;font-weight:700;color:var(--ink)}
+.ord{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.8rem;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+.ord:last-child{border-bottom:0}
+.ord-main{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.ord-ref{font-weight:700;direction:ltr;letter-spacing:.03em}
+.ord-meta{font-size:.72rem;color:var(--ink-soft)}
+.ord-side{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;flex:none}
+.ord-side a{color:var(--green);text-decoration:underline;font-size:.74rem}
