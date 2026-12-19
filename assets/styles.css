@@ -171,7 +171,7 @@ html[lang="ar"] .eyebrow { letter-spacing: .04em; font-size: 12px; }
   letter-spacing: .06em; color: var(--olive);
   background: transparent;
   border: 1px solid rgba(78, 92, 47, .38);
-  border-radius: 999px; padding: 0 10px; height: 38px; min-width: 40px;
+  border-radius: 999px; padding: 0 10px; height: 40px; min-width: 40px;
   display: inline-flex; align-items: center; justify-content: center;
   position: relative; z-index: 3; touch-action: manipulation;
   -webkit-tap-highlight-color: transparent; cursor: pointer;
