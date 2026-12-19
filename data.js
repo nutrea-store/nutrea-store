@@ -62,20 +62,20 @@ window.NUTREA = {
                en: "Gentle exfoliation that smooths skin before moisturising." },
       desc: { ar: "حبيبات سكر ناعمة بتشيل الجلد الميت بلطف وتنعّم ملمس الجسم، وبتجهّز البشرة تمتص اللوشن أو البودي باتر بعدها بشكل أفضل.",
               en: "Fine sugar grains lift dead skin gently and smooth the body's texture, preparing skin to absorb lotion or body butter better afterwards." },
-      how: { ar: "مرتين في الأسبوع أثناء الشاور على بشرة مبللة، حركات دائرية لطيفة، اشطف بماء فاتر وتبعه بمرطب.",
-             en: "Twice a week in the shower on wet skin, in gentle circular motions. Rinse with lukewarm water and follow with a moisturiser." },
+      how: { ar: "أثناء الشاور على بشرة مبللة، حركات دائرية لطيفة، اشطف بماء فاتر وتبعه بمرطب.",
+             en: "In the shower on wet skin, in gentle circular motions. Rinse with lukewarm water and follow with a moisturiser." },
       rank: 2, added: "2026-12-01", inStock: true
     },
     {
       id: "lotion", cat: "body", img: "img/lotion.jpg", price: 260,
       size: { ar: "250 مل", en: "250 ml" },
       name: { ar: "بودي لوشن", en: "Body Lotion" },
-      short: { ar: "ترطيب يومي خفيف وسريع الامتصاص.",
-               en: "Light, fast-absorbing daily hydration." },
-      desc: { ar: "قوام خفيف بينساب على الجسم ويمتص في ثواني، في عبوة ضغاط عملية للاستخدام اليومي بعد الشاور أو قبل الخروج.",
-              en: "A light texture that glides on and absorbs in seconds, in a practical pump bottle for daily use after the shower or before heading out." },
-      how: { ar: "اضغط كمية مناسبة ووزّعها على الجسم يوميًا، خاصة بعد الاستحمام.",
-             en: "Press out a suitable amount and spread over the body daily, especially after showering." },
+      short: { ar: "ترطيب خفيف وسريع الامتصاص.",
+               en: "Light, fast-absorbing hydration." },
+      desc: { ar: "قوام خفيف بينساب على الجسم ويمتص في ثواني، في عبوة ضغاط عملية بعد الشاور أو قبل الخروج.",
+              en: "A light texture that glides on and absorbs in seconds, in a practical pump bottle for after the shower or before heading out." },
+      how: { ar: "اضغط كمية مناسبة ووزّعها على الجسم، خاصة بعد الاستحمام.",
+             en: "Press out a suitable amount and spread over the body, especially after showering." },
       rank: 3, added: "2026-12-01", inStock: true
     },
     {
@@ -98,7 +98,7 @@ window.NUTREA = {
                en: "Concentrated hydration with a light watery finish." },
       desc: { ar: "قوام مائي خفيف سريع الامتصاص، بيدعم ترطيب البشرة ويهدّي مظهرها، وبيتحرك تحت المرطب أو واقي الشمس من غير لزوجة أو تكتل.",
               en: "A light, fast-absorbing watery texture that supports the skin's hydration and calms its look, layering under moisturiser or sunscreen without stickiness or pilling." },
-      how: { ar: "٢–٣ قطرات صباحًا ومساءً على بشرة نظيفة ورطبة شوية، وبعدها المرطب مباشرة.",
+      how: { ar: "بضع قطرات على بشرة نظيفة ورطبة شوية، وبعدها المرطب مباشرة.",
              en: "2–3 drops morning and evening on clean, slightly damp skin, then moisturiser straight after." },
       rank: 5, added: "2026-12-01", inStock: true
     },
@@ -126,8 +126,8 @@ window.NUTREA = {
       name: { ar: "إحساس السبا اليومي", en: "Daily Spa Ritual" },
       short: { ar: "بتر + سكراب + لوشن — روتين جسم كامل.",
                en: "Butter + scrub + lotion — a complete body ritual." },
-      desc: { ar: "التلاتة اللي بيكملوا بعض: سكراب بيهيّئ البشرة، لوشن خفيف للترطيب اليومي، وبودي باتر للترطيب الغني. الباندل ده هو الروتين الكامل للجسم.",
-              en: "Three that work together: the scrub preps the skin, the light lotion hydrates daily, and the body butter brings the rich finish. This bundle is the full body routine." },
+      desc: { ar: "التلاتة اللي بيكملوا بعض: سكراب بيهيّئ البشرة، لوشن خفيف للترطيب، وبودي باتر للترطيب الغني. الباندل ده هو الروتين الكامل للجسم.",
+              en: "Three that work together: the scrub preps the skin, the light lotion hydrates, and the body butter brings the rich finish. This bundle is the full body routine." },
       includes: ["butter", "scrub", "lotion"],
       rank: 1, added: "2026-12-10", inStock: true
     },
