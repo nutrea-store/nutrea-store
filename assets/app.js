@@ -609,9 +609,9 @@
               '<label class="pay-opt is-on" data-pay="cod"><input type="radio" name="pay" value="cod" checked>' +
                 "<span>" + esc(t("payCod")) + "<small>" + esc(lang === "ar" ? "تدفع للمندوب عند الاستلام" : "Pay the courier on delivery") + "</small></span></label>" +
               '<label class="pay-opt" data-pay="instapay"><input type="radio" name="pay" value="instapay">' +
-                "<span>" + esc(t("payInstapay")) + "<small>" + esc(lang === "ar" ? "على " + D.contact.instapay : "To " + D.contact.instapay) + "</small></span></label>" +
+                "<span>" + esc(t("payInstapay")) + "<small>" + esc(t("walletNote")) + "</small></span></label>" +
               '<label class="pay-opt" data-pay="vodafone"><input type="radio" name="pay" value="vodafone">' +
-                "<span>" + esc(t("payVodafone")) + "<small>" + esc(lang === "ar" ? "على " + D.contact.vodafoneCash : "To " + D.contact.vodafoneCash) + "</small></span></label>" +
+                "<span>" + esc(t("payVodafone")) + "<small>" + esc(t("walletNote")) + "</small></span></label>" +
             "</div></div>" +
           '<button class="btn btn-solid btn-block" type="submit">' + esc(t("coSend")) + "</button>" +
           '<p class="sum-ship" style="margin-top:10px">' + esc(t("coAgree")) + "</p>" +
@@ -701,6 +701,7 @@
     zone.innerHTML = '<div class="handoff">' +
       "<h3>" + esc(t("pendingTitle")) + "</h3>" +
       "<p>" + esc(t("pendingText")) + "</p>" +
+      '<p class="ref-lbl">' + esc(t("refLabel")) + "</p>" +
       '<div class="ref">' + esc(ref) + "</div>" +
       '<div class="handoff-actions">' +
         '<a class="btn btn-solid" href="' + waLink(text) + '" target="_blank" rel="noopener">' + esc(t("pendingOpen")) + "</a>" +
@@ -735,6 +736,7 @@
     view.innerHTML = '<div class="wrap page"><div class="page-head"><h1>' + esc(t("doneTitle")) + "</h1></div>" +
       '<div class="handoff done-card"><span class="ok-ic"><svg class="ic"><use href="#i-check"/></svg></span>' +
       "<h3>" + esc(t("doneTitle")) + "</h3><p>" + esc(t("doneText")) + "</p>" +
+      '<p class="ref-lbl">' + esc(t("refLabel")) + "</p>" +
       '<div class="ref">' + esc(doneRef) + "</div>" +
       '<div class="handoff-actions"><a class="btn btn-olive" href="#/account">' + esc(t("doneOrders")) + "</a>" +
       '<a class="btn btn-ghost" href="#/c/all">' + esc(t("continueShopping")) + "</a></div></div></div>";
